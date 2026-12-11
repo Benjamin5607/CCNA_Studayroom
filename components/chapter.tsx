@@ -11,6 +11,17 @@ import { OsiPlate } from "@/components/osi-plate";
 import { Flashcards, Quiz } from "@/components/quiz-panel";
 import { EncapsulationWalk, ProtocolMap } from "@/components/stack-figures";
 
+// Unoptimized next/image leaves a string src as written. On GitHub Pages the
+// site lives under /CCNA_Studayroom, so public files need that prefix or the
+// browser requests them from the domain root and gets a 404.
+function figureSrc(src: string) {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  if (!base || !src.startsWith("/") || src.startsWith("//") || src.startsWith(`${base}/`)) {
+    return src;
+  }
+  return `${base}${src}`;
+}
+
 const FIGURE_SIZE: Record<string, [number, number]> = {
   "/figures/cover-network.jpg": [1280, 720],
   "/figures/lan-wan.jpg": [1280, 720],
@@ -38,7 +49,7 @@ function Figure({
   return (
     <figure id={id} className={`my-6 ${className}`}>
       <Image
-        src={src}
+        src={figureSrc(src)}
         alt={alt}
         width={width}
         height={height}
