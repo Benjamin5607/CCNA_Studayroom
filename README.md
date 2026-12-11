@@ -13,6 +13,8 @@ npm run dev
 
 개발 서버는 `http://127.0.0.1:3457` 에서 연다.
 
+GitHub Pages로 올릴 때는 저장소 이름이 `CCNA_Studayroom`이어야 한다. `main`에 푸시하면 Actions가 정적 사이트를 빌드하고, 페이지 주소는 `https://benjamin5607.github.io/CCNA_Studayroom/` 이다.
+
 ```bash
 npm run build
 npm start
