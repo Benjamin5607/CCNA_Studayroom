@@ -1,18 +1,14 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useEffect, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { Chapter } from "@/components/chapter";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import {
-  clearSeen,
-  getSeen,
-  getServerSeen,
-  markSeen,
-  subscribeProgress,
-} from "@/lib/progress";
+import { progressStore } from "@/lib/progress";
 
-const SECTIONS = [
+const DAY1_SECTIONS = [
   { id: "open", label: "오늘의 지도" },
   { id: "bones", label: "네트워크의 뼈대" },
   { id: "devices", label: "장비 세 가지" },
@@ -22,28 +18,46 @@ const SECTIONS = [
   { id: "quiz", label: "1일차 퀴즈" },
 ];
 
-export function StudyApp() {
-  const seen = useSyncExternalStore(subscribeProgress, getSeen, getServerSeen);
+const DAYS = [
+  { id: "day1", href: "/", label: "1일차" },
+  { id: "day2", href: "/day/2", label: "2일차" },
+];
+
+export function StudyApp({
+  day = "day1",
+  kicker = "1일차 교재",
+  shortTitle = "1일차",
+  sections = DAY1_SECTIONS,
+  children,
+}: {
+  day?: string;
+  kicker?: string;
+  shortTitle?: string;
+  sections?: { id: string; label: string }[];
+  children?: ReactNode;
+}) {
+  const store = progressStore(day);
+  const seen = useSyncExternalStore(store.subscribe, store.getSeen, store.getServerSeen);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting && entry.target.id) {
-            markSeen(entry.target.id);
+            store.markSeen(entry.target.id);
           }
         }
       },
       { threshold: 0.28 },
     );
-    for (const section of SECTIONS) {
+    for (const section of sections) {
       const element = document.getElementById(section.id);
       if (element) observer.observe(element);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [sections, store]);
 
-  const progress = Math.round((seen.length / SECTIONS.length) * 100);
+  const progress = Math.round((seen.length / sections.length) * 100);
 
   return (
     <div className="min-h-screen">
@@ -58,13 +72,29 @@ export function StudyApp() {
           <div className="sticky top-6 space-y-4">
             <div>
               <p className="text-xs font-semibold tracking-wide text-[#9a4e10]">CCNA 200-301</p>
-              <p className="text-lg font-bold">1일차 교재</p>
+              <p className="text-lg font-bold">{kicker}</p>
             </div>
+            <nav aria-label="일차" className="flex gap-2">
+              {DAYS.map((item) => (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className={`rounded-full px-3 py-1 text-sm font-semibold ${
+                    item.id === day ? "bg-primary text-primary-foreground" : "bg-paper"
+                  }`}
+                  aria-current={item.id === day ? "page" : undefined}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
             <Progress value={progress} aria-label="읽은 절">
-              <span className="text-xs text-muted-foreground">{seen.length} / {SECTIONS.length} 절</span>
+              <span className="text-xs text-muted-foreground">
+                {seen.length} / {sections.length} 절
+              </span>
             </Progress>
             <nav aria-label="교재 목차" className="flex flex-col gap-1">
-              {SECTIONS.map((section, index) => (
+              {sections.map((section, index) => (
                 <a
                   key={section.id}
                   href={`#${section.id}`}
@@ -87,12 +117,28 @@ export function StudyApp() {
         </aside>
         <main className="min-w-0">
           <div className="sticky top-0 z-20 -mx-4 mb-5 border-b border-border/80 bg-desk/95 px-4 py-3 backdrop-blur lg:hidden">
-            <div className="mb-2 flex items-center justify-between text-sm">
-              <p className="font-bold">1일차</p>
-              <p className="text-muted-foreground">{seen.length} / {SECTIONS.length}</p>
+            <div className="mb-2 flex items-center justify-between gap-3 text-sm">
+              <p className="font-bold">{shortTitle}</p>
+              <nav aria-label="일차" className="flex gap-2">
+                {DAYS.map((item) => (
+                  <Link
+                    key={item.id}
+                    href={item.href}
+                    className={`rounded-full px-3 py-1 font-semibold ${
+                      item.id === day ? "bg-primary text-primary-foreground" : "bg-paper"
+                    }`}
+                    aria-current={item.id === day ? "page" : undefined}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+              <p className="text-muted-foreground">
+                {seen.length} / {sections.length}
+              </p>
             </div>
             <nav aria-label="교재 목차" className="flex gap-2 overflow-x-auto pb-1">
-              {SECTIONS.map((section) => (
+              {sections.map((section) => (
                 <a
                   key={section.id}
                   href={`#${section.id}`}
@@ -105,15 +151,9 @@ export function StudyApp() {
               ))}
             </nav>
           </div>
-          <Chapter />
+          {children ?? <Chapter />}
           <div className="mt-10 flex justify-end">
-            <Button
-              type="button"
-              variant="ghost"
-              onClick={() => {
-                clearSeen();
-              }}
-            >
+            <Button type="button" variant="ghost" onClick={() => store.clearSeen()}>
               읽은 표시 지우기
             </Button>
           </div>
