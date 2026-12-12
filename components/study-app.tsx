@@ -88,7 +88,7 @@ export function StudyApp({
               <p className="text-xs font-semibold tracking-wide text-[#9a4e10]">CCNA 200-301</p>
               <p className="text-lg font-bold">{page.kicker}</p>
             </div>
-            <nav aria-label={copy.daysNav} className="flex gap-2">
+            <nav aria-label={copy.daysNav} className="flex flex-wrap gap-2">
               {copy.days.map((item) => (
                 <Link
                   key={item.id}
@@ -101,6 +101,9 @@ export function StudyApp({
                   {item.label}
                 </Link>
               ))}
+              <Link href={day === "day2" ? "/day/2/sheet" : "/day/1/sheet"} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
+                {copy.worksheet}
+              </Link>
             </nav>
             <LanguageSwitch locale={locale} label={copy.language} />
             <Progress value={progress} aria-label={copy.progress}>
@@ -139,7 +142,7 @@ export function StudyApp({
               </p>
             </div>
             <div className="mb-2 flex flex-wrap items-center gap-2">
-              <nav aria-label={copy.daysNav} className="flex gap-2">
+              <nav aria-label={copy.daysNav} className="flex flex-wrap gap-2">
                 {copy.days.map((item) => (
                   <Link
                     key={item.id}
@@ -152,6 +155,9 @@ export function StudyApp({
                     {item.label}
                   </Link>
                 ))}
+                <Link href={day === "day2" ? "/day/2/sheet" : "/day/1/sheet"} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
+                  {copy.worksheet}
+                </Link>
               </nav>
               <LanguageSwitch locale={locale} label={copy.language} />
             </div>

@@ -10,6 +10,7 @@ export type ShellCopy = {
   progress: string;
   sectionCount: (seen: number, total: number) => string;
   clear: string;
+  worksheet: string;
   days: { id: "day1" | "day2"; href: string; label: string }[];
   day1: { kicker: string; short: string; title: string; sections: Section[] };
   day2: { kicker: string; short: string; title: string; sections: Section[] };
@@ -39,6 +40,7 @@ const ko: ShellCopy = {
   progress: "읽은 절",
   sectionCount: (seen, total) => `${seen} / ${total} 절`,
   clear: "읽은 표시 지우기",
+  worksheet: "학습지",
   days: [
     { id: "day1", href: "/", label: "1일차" },
     { id: "day2", href: "/day/2", label: "2일차" },
@@ -100,6 +102,7 @@ const en: ShellCopy = {
   progress: "Sections read",
   sectionCount: (seen, total) => `${seen} / ${total} sections`,
   clear: "Clear read marks",
+  worksheet: "Sheet",
   days: [
     { id: "day1", href: "/", label: "Day 1" },
     { id: "day2", href: "/day/2", label: "Day 2" },
