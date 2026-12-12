@@ -8,6 +8,7 @@ import { useLocale, type Locale } from "@/lib/locale";
 type Choice = { key: string; ko: string; en: string };
 type SheetQuestion = {
   id: string;
+  day?: string;
   source: "bank" | "drill";
   stem: { ko: string; en: string };
   choices: Choice[];
@@ -17,6 +18,7 @@ type SheetQuestion = {
 
 type SheetPayload = {
   ok: boolean;
+  day?: string;
   pickedBy?: "nvidia" | "shuffle";
   model?: string | null;
   summary?: { ko: string; en: string };
@@ -107,7 +109,8 @@ export function Worksheet({ day }: { day: SheetDay }) {
     })
       .then(async (response) => {
         const body = (await response.json()) as SheetPayload;
-        if (!response.ok || !body.ok || !body.questions || body.questions.length < 50) {
+        const otherDay = (body.questions || []).some((question) => question.day && question.day !== day);
+        if (!response.ok || !body.ok || !body.questions || body.questions.length < 50 || body.day !== day || otherDay) {
           setNeedsKey(Boolean(body.accessKeyRequired || body.code === "INVALID_STUDY_KEY"));
           setPayload(body);
           setStatus("error");
