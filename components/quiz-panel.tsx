@@ -2,13 +2,19 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
-import { cards, questions } from "@/lib/day1";
+import { cardsFor as day1Cards, questionsFor as day1Questions } from "@/lib/day1";
+import { cardsFor as day2Cards, questionsFor as day2Questions } from "@/lib/day2";
+import { shellCopy } from "@/lib/i18n/shell";
+import { useLocale } from "@/lib/locale";
 import { progressStore } from "@/lib/progress";
 
-export function Flashcards({ deck = cards }: { deck?: typeof cards }) {
+export function Flashcards({ day = "day1" }: { day?: string }) {
+  const { locale } = useLocale();
+  const copy = shellCopy(locale).quiz;
+  const deck = day === "day2" ? day2Cards(locale) : day1Cards(locale);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
-  const card = deck[index];
+  const card = deck[index] ?? deck[0];
 
   return (
     <div>
@@ -19,7 +25,7 @@ export function Flashcards({ deck = cards }: { deck?: typeof cards }) {
         aria-pressed={flipped}
       >
         <p className="text-xs font-semibold tracking-wide text-muted-foreground">
-          {flipped ? "뒷면" : "앞면"} · {index + 1} / {deck.length}
+          {flipped ? copy.back : copy.front} · {index + 1} / {deck.length}
         </p>
         <p className="mt-3 text-lg leading-8 font-semibold">
           {flipped ? card.back : card.front}
@@ -34,7 +40,7 @@ export function Flashcards({ deck = cards }: { deck?: typeof cards }) {
             setIndex((value) => (value + deck.length - 1) % deck.length);
           }}
         >
-          이전 카드
+          {copy.prevCard}
         </Button>
         <Button
           type="button"
@@ -44,26 +50,17 @@ export function Flashcards({ deck = cards }: { deck?: typeof cards }) {
             setIndex((value) => (value + 1) % deck.length);
           }}
         >
-          다음 카드
+          {copy.nextCard}
         </Button>
       </div>
     </div>
   );
 }
 
-export function Quiz({
-  bank = questions,
-  day = "day1",
-  scoreLabel = "1일차 점수",
-  perfect = "이번 라운드를 모두 맞혔다. 도메인 개수와 PDU 이름만 내일 한 번 더 말하면 된다.",
-  again = "틀린 문항의 해설이 오늘 장의 핵심이다. 오답만 다시 풀면 그 문장이 남는다.",
-}: {
-  bank?: typeof questions;
-  day?: string;
-  scoreLabel?: string;
-  perfect?: string;
-  again?: string;
-}) {
+export function Quiz({ day = "day1" }: { day?: string }) {
+  const { locale } = useLocale();
+  const copy = shellCopy(locale).quiz;
+  const bank = day === "day2" ? day2Questions(locale) : day1Questions(locale);
   const store = progressStore(day);
   const fullDeck = bank.map((_, index) => index);
   const [deck, setDeck] = useState<number[]>(fullDeck);
@@ -113,24 +110,24 @@ export function Quiz({
   if (done) {
     return (
       <div className="rounded-2xl bg-paper p-5 ring-1 ring-foreground/10">
-        <p className="text-sm text-muted-foreground">{scoreLabel}</p>
+        <p className="text-sm text-muted-foreground">{copy.score(day)}</p>
         <p className="mt-1 text-4xl font-bold tabular-nums">
           {correct}
           <span className="text-xl font-semibold text-muted-foreground"> / {total}</span>
         </p>
         <p className="mt-3 text-sm leading-6">
-          {correct === total ? perfect : again}
+          {correct === total ? copy.perfect(day) : copy.again}
         </p>
         {best !== null ? (
-          <p className="mt-2 text-sm text-muted-foreground">이 브라우저에서 가장 높았던 점수 {best} / {total}</p>
+          <p className="mt-2 text-sm text-muted-foreground">{copy.best(best, total)}</p>
         ) : null}
         <div className="mt-4 flex flex-wrap gap-2">
           <Button type="button" onClick={() => retry(false)}>
-            처음부터 다시
+            {copy.restart}
           </Button>
           {missed.length > 0 ? (
             <Button type="button" variant="outline" onClick={() => retry(true)}>
-              오답만 다시
+              {copy.wrongOnly}
             </Button>
           ) : null}
         </div>
@@ -142,10 +139,10 @@ export function Quiz({
     <div className="rounded-2xl bg-paper p-4 ring-1 ring-foreground/10 sm:p-5">
       <p className="text-sm text-muted-foreground">
         {cursor + 1} / {total}
-        <span className="ml-3">맞힌 개수 {correct}</span>
+        <span className="ml-3">{copy.correctCount(correct)}</span>
       </p>
       <h3 className="mt-2 text-lg leading-7 font-bold">{question.prompt}</h3>
-      <div className="mt-4 grid gap-2" role="group" aria-label="보기">
+      <div className="mt-4 grid gap-2" role="group" aria-label={copy.choices}>
         {question.choices.map((choice, index) => {
           const revealed = picked !== null;
           const isAnswer = index === question.answer;
@@ -175,7 +172,7 @@ export function Quiz({
         <div className="mt-4">
           <p className="text-sm leading-7">{question.why}</p>
           <Button type="button" className="mt-3" onClick={next}>
-            {cursor + 1 === total ? "점수 보기" : "다음 문제"}
+            {cursor + 1 === total ? copy.seeScore : copy.nextQuestion}
           </Button>
         </div>
       ) : null}

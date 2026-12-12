@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/locale";
+
 export type Question = {
   id: string;
   prompt: string;
@@ -169,3 +171,175 @@ export const cards: { front: string; back: string }[] = [
     back: "Runts는 64바이트보다 작은 프레임이라 충돌이나 듀플렉스 불일치를 의심한다. administratively down은 shutdown 상태이고 no shutdown으로 연다.",
   },
 ];
+
+const enQuestions: Question[] = [
+  {
+    id: "gw-mac",
+    prompt:
+      "Host A (192.168.1.10/24) sends a packet to 8.8.8.8 on another network. Whose MAC is the destination of the Ethernet frame A builds?",
+    choices: [
+      "The 8.8.8.8 server's MAC",
+      "The default gateway's MAC",
+      "Only the broadcast MAC FF:FF:FF:FF:FF:FF is allowed",
+      "A's own MAC",
+    ],
+    answer: 1,
+    why: "On another subnet, A does not ARP for Google's MAC. It asks for the default gateway, the exit on this link, and puts that MAC on the frame. The destination IP stays 8.8.8.8. Only the MAC changes at each hop.",
+  },
+  {
+    id: "fiber-3km",
+    prompt: "You must connect two buildings 3 km apart with fiber. Which fiber and light source do you choose?",
+    choices: [
+      "Multimode (MMF) and an LED",
+      "Single-mode (SMF) and a laser",
+      "UTP and an RJ-45",
+      "Single-mode (SMF) and an LED",
+    ],
+    answer: 1,
+    why: "Single-mode is a yellow cable and a laser, with a core of about 9 µm, and it reaches several kilometers to 40 km and beyond. 3 km is past multimode's roughly 550 m. Multimode is orange or aqua, uses an LED, and stays inside a building or data center.",
+  },
+  {
+    id: "duplex-mismatch",
+    prompt:
+      "One side of a switch port is full duplex and the other is half duplex. Which errors usually climb in show interfaces?",
+    choices: [
+      "Only giants",
+      "Late collisions and CRC errors",
+      "The port becomes administratively down",
+      "PoE power locks at 0 W",
+    ],
+    answer: 1,
+    why: "A duplex mismatch causes late collisions, and CRC and input errors climb. Runts, frames under 64 bytes, can show up with the collisions. Match both sides with speed and duplex.",
+  },
+  {
+    id: "frame-size",
+    prompt: "Ignoring the preamble, what are the minimum and maximum sizes of a whole Ethernet frame?",
+    choices: ["46 to 1500 bytes", "64 to 1518 bytes", "1522 bytes is the normal maximum", "8 to 1518 bytes"],
+    answer: 1,
+    why: "A 14-byte header (destination MAC 6, source MAC 6, Type 2) plus 46–1500 bytes of data plus a 4-byte FCS is 64–1518. An 802.1Q tag adds 4 bytes and the maximum becomes 1522. The 7-byte preamble and 1-byte SFD are usually left out of the size.",
+  },
+  {
+    id: "ethertype-arp",
+    prompt: "If the Type field is 0x0806, what is inside the frame?",
+    choices: ["IPv4", "IPv6", "ARP", "A VLAN tag"],
+    answer: 2,
+    why: "Type is 2 bytes. 0x0800 is IPv4, 0x0806 is ARP, and 0x86DD is IPv6. The address a switch uses to pick a port is the destination MAC, not this value.",
+  },
+  {
+    id: "payload",
+    prompt: "What is the allowed range of the Ethernet Data field, and what is the MTU?",
+    choices: [
+      "Minimum 64, maximum 1518. The MTU is 1518",
+      "Minimum 46, maximum 1500. The MTU is 1500",
+      "It is always fixed at 1500",
+      "64–1518, and that already includes the 4-byte FCS",
+    ],
+    answer: 1,
+    why: "The real payload is 46–1500 bytes. 1500 is the MTU. Anything under 46 is padded. 64 and 1518 are the whole frame, FCS included.",
+  },
+  {
+    id: "oui",
+    prompt: "In the MAC address AA:BB:CC:11:22:33, which part is the OUI?",
+    choices: [
+      "The last 24 bits, 11:22:33, the device serial",
+      "The first 24 bits, AA:BB:CC, the manufacturer code",
+      "The middle 16 bits, CC:11",
+      "The 4 bytes inside the FCS",
+    ],
+    answer: 1,
+    why: "A MAC is 48 bits, 12 hex digits. The first 24 bits are the manufacturer OUI. The last 24 bits are the NIC number that device received. The broadcast address is separate: FF:FF:FF:FF:FF:FF.",
+  },
+  {
+    id: "arp-reply",
+    prompt: "After an ARP request, how is the MAC answer delivered?",
+    choices: [
+      "The whole room shouts its MAC as a broadcast",
+      "Only the host that owns that IP unicasts the answer to the requester",
+      "The switch invents a MAC from the IP and answers for it",
+      "There is no reply. Only the request is cached",
+    ],
+    answer: 1,
+    why: "The request uses destination MAC FF:FF:FF:FF:FF:FF, a shout. The reply is unicast from the owner of that IP back to the requester. A writes the IP and MAC pair into the ARP cache and does not ask again next time.",
+  },
+  {
+    id: "aging",
+    prompt: "What is the default aging time of a Cisco switch MAC address table?",
+    choices: ["30 seconds", "300 seconds", "No aging. Entries last forever", "5 seconds"],
+    answer: 1,
+    why: "300 seconds, which is 5 minutes. If that MAC is not seen again as a source address, the switch deletes the entry. A later frame for that destination is an unknown unicast and gets flooded.",
+  },
+  {
+    id: "crossover",
+    prompt: "Which cable do you need to connect a switch directly to another switch with copper?",
+    choices: [
+      "Straight-through. Pin 1 goes to pin 1 and pin 2 to pin 2",
+      "Crossover. Pins 1 and 2 cross with pins 3 and 6",
+      "Only single-mode fiber is allowed",
+      "A rollover that ties pin 1 to pin 8",
+    ],
+    answer: 1,
+    why: "Switch-to-switch, router-to-router, PC-to-PC, and router-to-PC all transmit on pins 1–2 and receive on 3–6, so they need a crossover. Different kinds, such as router-to-switch and switch-to-PC, use a straight-through cable. Auto-MDIX matches the cable for you when it is on.",
+  },
+  {
+    id: "poe-at",
+    prompt: "Under IEEE 802.3at PoE+, how much power is guaranteed at the powered device (PD)?",
+    choices: ["15.4 W", "12.95 W", "25.5 W", "71 W"],
+    answer: 2,
+    why: "802.3af PoE puts up to 15.4 W on the wire and guarantees 12.95 W at the device. 802.3at PoE+ puts in 30 W and guarantees 25.5 W. 802.3bt PoE++ Type 3/4 puts in 60 W/100 W and guarantees 51 W/71 W.",
+  },
+  {
+    id: "admin-down",
+    prompt: "show interfaces says administratively down / down. What fixes it?",
+    choices: [
+      "Replace the cable with fiber",
+      "Enter no shutdown on the interface",
+      "Clear the MAC table with show arp",
+      "Lower the port with duplex half",
+    ],
+    answer: 1,
+    why: "administratively down / down means an administrator shut the interface with shutdown. no shutdown turns it back on. up / down is different: the physical link is up, but Layer 2 is not.",
+  },
+];
+
+const enCards: { front: string; back: string }[] = [
+  {
+    front: "Ethernet frame size, preamble excluded",
+    back: "Minimum 64, maximum 1518 bytes. Header 14 + data 46–1500 + FCS 4. With an 802.1Q tag the maximum is 1522. The data alone tops out at the MTU, 1500.",
+  },
+  {
+    front: "ARP in one line",
+    back: "You know the IP and need the MAC on this link. The request is a broadcast, the reply is a unicast, and the result sits in the ARP cache.",
+  },
+  {
+    front: "Destination MAC when the network is remote",
+    back: "It is the default gateway, not the final server. The destination IP goes all the way. The MAC becomes the next device on each hop.",
+  },
+  {
+    front: "The switch's five actions",
+    back: "Learning, Flooding, Forwarding, Filtering, Aging. Record the source, flood if unknown, send only to that port if known, block if both are on the same port, and delete it when it goes quiet.",
+  },
+  {
+    front: "MAC aging",
+    back: "Cisco's default is 300 seconds. If the source MAC is not seen again in that time, the switch deletes the table entry.",
+  },
+  {
+    front: "Straight-through and crossover",
+    back: "Router-switch and switch-PC are straight (1-1, 2-2). Switch-switch, router-router, PC-PC, and router-PC cross pins 1–2 with 3–6. Auto-MDIX does this for you.",
+  },
+  {
+    front: "SMF and MMF",
+    back: "SMF is yellow, a laser, a core of about 9 µm, and several km to 40 km. MMF is orange or aqua, an LED, 50/62.5 µm, and about 550 m. Copper UTP uses RJ-45 and stops at 100 m.",
+  },
+  {
+    front: "Runts and administratively down",
+    back: "A runt is a frame under 64 bytes, so suspect a collision or a duplex mismatch. administratively down means shutdown. Open it with no shutdown.",
+  },
+];
+
+export function questionsFor(locale: Locale) {
+  return locale === "en" ? enQuestions : questions;
+}
+
+export function cardsFor(locale: Locale) {
+  return locale === "en" ? enCards : cards;
+}

@@ -6,38 +6,52 @@ import Link from "next/link";
 import { Chapter } from "@/components/chapter";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { shellCopy } from "@/lib/i18n/shell";
+import { useLocale, type Locale } from "@/lib/locale";
 import { progressStore } from "@/lib/progress";
 
-const DAY1_SECTIONS = [
-  { id: "open", label: "오늘의 지도" },
-  { id: "bones", label: "네트워크의 뼈대" },
-  { id: "devices", label: "장비 세 가지" },
-  { id: "osi", label: "OSI 7계층" },
-  { id: "tcpip", label: "TCP/IP와 포장" },
-  { id: "address", label: "주소의 첫걸음" },
-  { id: "quiz", label: "1일차 퀴즈" },
-];
-
-const DAYS = [
-  { id: "day1", href: "/", label: "1일차" },
-  { id: "day2", href: "/day/2", label: "2일차" },
-];
+function LanguageSwitch({ locale, label }: { locale: Locale; label: string }) {
+  const { setLocale } = useLocale();
+  const options: { id: Locale; name: string }[] = [
+    { id: "ko", name: "한국어" },
+    { id: "en", name: "English" },
+  ];
+  return (
+    <div role="group" aria-label={label} className="flex gap-1">
+      {options.map((option) => (
+        <button
+          key={option.id}
+          type="button"
+          aria-pressed={locale === option.id}
+          onClick={() => setLocale(option.id)}
+          className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+            locale === option.id ? "bg-[#9a4e10] text-white" : "bg-paper text-foreground"
+          }`}
+        >
+          {option.name}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export function StudyApp({
   day = "day1",
-  kicker = "1일차 교재",
-  shortTitle = "1일차",
-  sections = DAY1_SECTIONS,
   children,
 }: {
-  day?: string;
-  kicker?: string;
-  shortTitle?: string;
-  sections?: { id: string; label: string }[];
+  day?: "day1" | "day2";
   children?: ReactNode;
 }) {
+  const { locale } = useLocale();
+  const copy = shellCopy(locale);
+  const page = day === "day2" ? copy.day2 : copy.day1;
   const store = progressStore(day);
   const seen = useSyncExternalStore(store.subscribe, store.getSeen, store.getServerSeen);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.title = page.title;
+  }, [locale, page.title]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -50,14 +64,14 @@ export function StudyApp({
       },
       { threshold: 0.28 },
     );
-    for (const section of sections) {
+    for (const section of page.sections) {
       const element = document.getElementById(section.id);
       if (element) observer.observe(element);
     }
     return () => observer.disconnect();
-  }, [sections, store]);
+  }, [page.sections, store]);
 
-  const progress = Math.round((seen.length / sections.length) * 100);
+  const progress = Math.round((seen.length / page.sections.length) * 100);
 
   return (
     <div className="min-h-screen">
@@ -65,17 +79,17 @@ export function StudyApp({
         href="#open"
         className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-paper focus:px-3 focus:py-2"
       >
-        본문으로
+        {copy.skip}
       </a>
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-5 sm:px-6 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:px-8 lg:py-8">
         <aside className="hidden lg:block">
           <div className="sticky top-6 space-y-4">
             <div>
               <p className="text-xs font-semibold tracking-wide text-[#9a4e10]">CCNA 200-301</p>
-              <p className="text-lg font-bold">{kicker}</p>
+              <p className="text-lg font-bold">{page.kicker}</p>
             </div>
-            <nav aria-label="일차" className="flex gap-2">
-              {DAYS.map((item) => (
+            <nav aria-label={copy.daysNav} className="flex gap-2">
+              {copy.days.map((item) => (
                 <Link
                   key={item.id}
                   href={item.href}
@@ -88,13 +102,14 @@ export function StudyApp({
                 </Link>
               ))}
             </nav>
-            <Progress value={progress} aria-label="읽은 절">
+            <LanguageSwitch locale={locale} label={copy.language} />
+            <Progress value={progress} aria-label={copy.progress}>
               <span className="text-xs text-muted-foreground">
-                {seen.length} / {sections.length} 절
+                {copy.sectionCount(seen.length, page.sections.length)}
               </span>
             </Progress>
-            <nav aria-label="교재 목차" className="flex flex-col gap-1">
-              {sections.map((section, index) => (
+            <nav aria-label={copy.toc} className="flex flex-col gap-1">
+              {page.sections.map((section, index) => (
                 <a
                   key={section.id}
                   href={`#${section.id}`}
@@ -117,14 +132,19 @@ export function StudyApp({
         </aside>
         <main className="min-w-0">
           <div className="sticky top-0 z-20 -mx-4 mb-5 border-b border-border/80 bg-desk/95 px-4 py-3 backdrop-blur lg:hidden">
-            <div className="mb-2 flex items-center justify-between gap-3 text-sm">
-              <p className="font-bold">{shortTitle}</p>
-              <nav aria-label="일차" className="flex gap-2">
-                {DAYS.map((item) => (
+            <div className="mb-2 flex items-center justify-between gap-2 text-sm">
+              <p className="font-bold">{page.short}</p>
+              <p className="text-muted-foreground">
+                {seen.length} / {page.sections.length}
+              </p>
+            </div>
+            <div className="mb-2 flex flex-wrap items-center gap-2">
+              <nav aria-label={copy.daysNav} className="flex gap-2">
+                {copy.days.map((item) => (
                   <Link
                     key={item.id}
                     href={item.href}
-                    className={`rounded-full px-3 py-1 font-semibold ${
+                    className={`rounded-full px-3 py-1 text-sm font-semibold ${
                       item.id === day ? "bg-primary text-primary-foreground" : "bg-paper"
                     }`}
                     aria-current={item.id === day ? "page" : undefined}
@@ -133,12 +153,10 @@ export function StudyApp({
                   </Link>
                 ))}
               </nav>
-              <p className="text-muted-foreground">
-                {seen.length} / {sections.length}
-              </p>
+              <LanguageSwitch locale={locale} label={copy.language} />
             </div>
-            <nav aria-label="교재 목차" className="flex gap-2 overflow-x-auto pb-1">
-              {sections.map((section) => (
+            <nav aria-label={copy.toc} className="flex gap-2 overflow-x-auto pb-1">
+              {page.sections.map((section) => (
                 <a
                   key={section.id}
                   href={`#${section.id}`}
@@ -154,7 +172,7 @@ export function StudyApp({
           {children ?? <Chapter />}
           <div className="mt-10 flex justify-end">
             <Button type="button" variant="ghost" onClick={() => store.clearSeen()}>
-              읽은 표시 지우기
+              {copy.clear}
             </Button>
           </div>
         </main>
