@@ -1,3 +1,5 @@
+import type { Locale } from "@/lib/locale";
+
 export type Question = {
   id: string;
   prompt: string;
@@ -163,3 +165,169 @@ export const cards: { front: string; back: string }[] = [
     back: "3-way handshake는 전송 계층의 일이다. 세션 계층은 '대화를 열고 유지하고 닫는다'는 역할 설명으로 외운다.",
   },
 ];
+
+const enQuestions: Question[] = [
+  {
+    id: "hub",
+    prompt: "A unicast signal arrives on one port of a hub. What does the hub do?",
+    choices: [
+      "Forwards it only to the port with the destination MAC",
+      "Repeats the signal out every port",
+      "Blocks broadcasts and passes only unicasts",
+      "Reads the IP address and routes it to another network",
+    ],
+    answer: 1,
+    why: "A hub is a Layer 1 device. It does not read address fields. Bits in one port are repeated out the other ports, so every device on the hub shares one collision domain and one broadcast domain.",
+  },
+  {
+    id: "switch-count",
+    prompt: "An 8-port switch has a single VLAN. How many collision domains and broadcast domains does it have?",
+    choices: ["1 and 1", "8 and 1", "8 and 8", "1 and 8"],
+    answer: 1,
+    why: "Each switch port is its own collision domain, so eight ports make eight. A broadcast stays inside the VLAN, so one VLAN means one broadcast domain.",
+  },
+  {
+    id: "router-bd",
+    prompt: "A router has two interfaces on different networks. How many broadcast domains is that?",
+    choices: [
+      "0. A router never creates a broadcast",
+      "1. One router is always one domain",
+      "2. Each interface splits broadcasts",
+      "The switch decides, regardless of port count",
+    ],
+    answer: 2,
+    why: "A router does not forward a broadcast frame out another interface. Each interface on its own network is one broadcast domain. Two interfaces means two.",
+  },
+  {
+    id: "port-layer",
+    prompt: "Which OSI layer uses port numbers to tell applications apart?",
+    choices: ["Network", "Transport", "Data Link", "Session"],
+    answer: 1,
+    why: "Transport puts a port number on a segment (TCP) or datagram (UDP). HTTP is usually 80 and HTTPS is 443. Network addresses are IP. Data Link addresses are MAC.",
+  },
+  {
+    id: "pdu",
+    prompt: "What is the PDU name at OSI Layer 3?",
+    choices: ["Segment", "Frame", "Packet", "Bits"],
+    answer: 2,
+    why: "Layers 5–7 are Data, Layer 4 is a Segment (a Datagram for UDP), Layer 3 is a Packet, Layer 2 is a Frame, and Layer 1 is Bits. The address on a packet is IP.",
+  },
+  {
+    id: "tcpip",
+    prompt: "In the four-layer TCP/IP model Cisco teaches, which OSI layers match Network Access?",
+    choices: ["Layers 7, 6, and 5", "Layer 4", "Layer 3", "Layers 2 and 1"],
+    answer: 3,
+    why: "TCP/IP Application is OSI 5–7, Transport is 4, Internet is 3, and Network Access is 2 and 1. Ethernet, wireless LAN, and cables sit in Network Access. Materials that say 'link layer' mean the same place.",
+  },
+  {
+    id: "bcast-mac",
+    prompt: "What is the destination MAC of an Ethernet broadcast?",
+    choices: [
+      "00:00:00:00:00:00",
+      "FF:FF:FF:FF:FF:FF",
+      "01:00:5E:00:00:01",
+      "The default gateway's MAC",
+    ],
+    answer: 1,
+    why: "FF:FF:FF:FF:FF:FF, all bits 1, is the broadcast MAC. Every device in the broadcast domain receives it. An address starting 01:00:5E is an example of an IPv4 multicast MAC.",
+  },
+  {
+    id: "encap",
+    prompt: "In which direction does encapsulation run on a sending host?",
+    choices: [
+      "Up from Layer 1 to Layer 7, stripping headers",
+      "Down from Layer 7 to Layer 1, adding headers",
+      "Only Layer 3 adds an IP header, then it stops",
+      "It starts only after the packet reaches a router",
+    ],
+    answer: 1,
+    why: "The sender packs from the top down. A transport header, an IP header, then an Ethernet header and FCS are added, and the result becomes bits. The receiver unwraps in the opposite order.",
+  },
+  {
+    id: "gw-mac",
+    prompt:
+      "PC 192.168.1.10 sends an IP packet to 8.8.8.8 on another network. Whose address is the destination MAC of the first Ethernet frame?",
+    choices: [
+      "The 8.8.8.8 server's MAC",
+      "The default gateway's MAC",
+      "Only the broadcast MAC is allowed",
+      "It must be the MAC of the switch management IP",
+    ],
+    answer: 1,
+    why: "The destination IP stays 8.8.8.8 the whole way. The Ethernet destination MAC is not the final server. It is the next hop on the same LAN, the default gateway. Each router rewrites the Layer 2 header to the next-hop MAC on that link.",
+  },
+  {
+    id: "flood",
+    prompt: "What does a switch do when the destination MAC is not in the MAC address table?",
+    choices: [
+      "Drops the frame",
+      "Sends it only to the router",
+      "Floods it out every port except the one it arrived on",
+      "Rewrites the IP address as a broadcast",
+    ],
+    answer: 2,
+    why: "An unknown unicast is flooded out every port except the incoming one. That is unknown unicast flooding. While receiving the frame, the switch records the source MAC on that port. Broadcasts go out the same way, to every port.",
+  },
+  {
+    id: "dhcp",
+    prompt: "Which layer is DHCP classified in?",
+    choices: [
+      "Network, because it hands out IP addresses",
+      "Application, and it uses UDP 67/68",
+      "Data Link, because it tells you a MAC",
+      "Physical, because it runs when a cable is plugged in",
+    ],
+    answer: 1,
+    why: "DHCP hands out IP addresses, but the protocol itself is application layer. The client uses UDP 68 and the server uses UDP 67. DNS is the same kind of trap: it is application layer and mostly UDP 53.",
+  },
+  {
+    id: "mesh",
+    prompt: "How many links does a full mesh of 6 routers need?",
+    choices: ["6", "12", "15", "30"],
+    answer: 2,
+    why: "A full mesh has n(n-1)/2 links. 6×5/2 = 15. 30 counts each direction separately, which is not how you count links. WANs often drop some links and become a partial mesh because of cost.",
+  },
+];
+
+const enCards: { front: string; back: string }[] = [
+  {
+    front: "Collision domain in one line",
+    back: "The range where signals can collide if two devices send at once. A hub makes one domain for everyone. A switch and a router split one per port.",
+  },
+  {
+    front: "Broadcast domain in one line",
+    back: "How far a shout (FF:FF:FF:FF:FF:FF) travels. A switch forwards it inside the VLAN. A router stops it at the boundary.",
+  },
+  {
+    front: "Five PDU names, top down",
+    back: "Data, Segment, Packet, Frame, Bits. If the question is only about UDP, the answer is Datagram.",
+  },
+  {
+    front: "What MAC and IP each do",
+    back: "MAC is the next device on this link. IP is the network address that stays to the end. Even a far-away packet gets a new MAC at every hop.",
+  },
+  {
+    front: "OUI",
+    back: "The first 24 bits of a 48-bit MAC. It names the manufacturer. The last 24 bits are the number that manufacturer assigned.",
+  },
+  {
+    front: "If you have not learned VLANs yet",
+    back: "Count a default switch as one broadcast domain. A VLAN is how a switch splits that domain. Today, remember it only as the exception.",
+  },
+  {
+    front: "Full duplex and collisions",
+    back: "Switch ports in full duplex almost never collide in real life. On the exam's counting questions, it is still one collision domain per port.",
+  },
+  {
+    front: "TCP connections and the session layer",
+    back: "The 3-way handshake belongs to transport. Memorize the session layer as the role that opens, holds, and closes a conversation.",
+  },
+];
+
+export function questionsFor(locale: Locale) {
+  return locale === "en" ? enQuestions : questions;
+}
+
+export function cardsFor(locale: Locale) {
+  return locale === "en" ? enCards : cards;
+}

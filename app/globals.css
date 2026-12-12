@@ -168,3 +168,24 @@
 ::selection {
   background: #f3c98a;
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  .sheet {
+    max-width: none !important;
+    background: white !important;
+    padding: 0 !important;
+  }
+  .answer-key {
+    break-before: page;
+  }
+}

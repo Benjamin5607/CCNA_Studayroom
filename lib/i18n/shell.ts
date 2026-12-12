@@ -1,0 +1,161 @@
+import type { Locale } from "@/lib/locale";
+
+export type Section = { id: string; label: string };
+
+export type ShellCopy = {
+  language: string;
+  skip: string;
+  daysNav: string;
+  toc: string;
+  progress: string;
+  sectionCount: (seen: number, total: number) => string;
+  clear: string;
+  worksheet: string;
+  days: { id: "day1" | "day2"; href: string; label: string }[];
+  day1: { kicker: string; short: string; title: string; sections: Section[] };
+  day2: { kicker: string; short: string; title: string; sections: Section[] };
+  quiz: {
+    front: string;
+    back: string;
+    prevCard: string;
+    nextCard: string;
+    correctCount: (n: number) => string;
+    choices: string;
+    seeScore: string;
+    nextQuestion: string;
+    restart: string;
+    wrongOnly: string;
+    best: (best: number, total: number) => string;
+    score: (day: string) => string;
+    perfect: (day: string) => string;
+    again: string;
+  };
+};
+
+const ko: ShellCopy = {
+  language: "언어",
+  skip: "본문으로",
+  daysNav: "일차",
+  toc: "교재 목차",
+  progress: "읽은 절",
+  sectionCount: (seen, total) => `${seen} / ${total} 절`,
+  clear: "읽은 표시 지우기",
+  worksheet: "학습지",
+  days: [
+    { id: "day1", href: "/", label: "1일차" },
+    { id: "day2", href: "/day/2", label: "2일차" },
+  ],
+  day1: {
+    kicker: "1일차 교재",
+    short: "1일차",
+    title: "CCNA 200-301 1일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "bones", label: "네트워크의 뼈대" },
+      { id: "devices", label: "장비 세 가지" },
+      { id: "osi", label: "OSI 7계층" },
+      { id: "tcpip", label: "TCP/IP와 포장" },
+      { id: "address", label: "주소의 첫걸음" },
+      { id: "quiz", label: "1일차 퀴즈" },
+    ],
+  },
+  day2: {
+    kicker: "2일차 교재",
+    short: "2일차",
+    title: "CCNA 200-301 2일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "frame", label: "이더넷 프레임" },
+      { id: "arp", label: "ARP" },
+      { id: "switch", label: "스위치 다섯 동작" },
+      { id: "media", label: "케이블과 PoE" },
+      { id: "cli", label: "CLI와 오류" },
+      { id: "quiz", label: "2일차 퀴즈" },
+    ],
+  },
+  quiz: {
+    front: "앞면",
+    back: "뒷면",
+    prevCard: "이전 카드",
+    nextCard: "다음 카드",
+    correctCount: (n) => `맞힌 개수 ${n}`,
+    choices: "보기",
+    seeScore: "점수 보기",
+    nextQuestion: "다음 문제",
+    restart: "처음부터 다시",
+    wrongOnly: "오답만 다시",
+    best: (best, total) => `이 브라우저에서 가장 높았던 점수 ${best} / ${total}`,
+    score: (day) => (day === "day2" ? "2일차 점수" : "1일차 점수"),
+    perfect: (day) =>
+      day === "day2"
+        ? "이번 라운드를 모두 맞혔다. 64~1518, 게이트웨이 MAC, 300초만 내일 한 번 더 말하면 된다."
+        : "이번 라운드를 모두 맞혔다. 도메인 개수와 PDU 이름만 내일 한 번 더 말하면 된다.",
+    again: "틀린 문항의 해설이 오늘 장의 핵심이다. 오답만 다시 풀면 그 문장이 남는다.",
+  },
+};
+
+const en: ShellCopy = {
+  language: "Language",
+  skip: "Skip to content",
+  daysNav: "Day",
+  toc: "Contents",
+  progress: "Sections read",
+  sectionCount: (seen, total) => `${seen} / ${total} sections`,
+  clear: "Clear read marks",
+  worksheet: "Sheet",
+  days: [
+    { id: "day1", href: "/", label: "Day 1" },
+    { id: "day2", href: "/day/2", label: "Day 2" },
+  ],
+  day1: {
+    kicker: "Day 1 notes",
+    short: "Day 1",
+    title: "CCNA 200-301 Day 1",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "bones", label: "Network basics" },
+      { id: "devices", label: "Three devices" },
+      { id: "osi", label: "OSI layers" },
+      { id: "tcpip", label: "TCP/IP and packing" },
+      { id: "address", label: "First addresses" },
+      { id: "quiz", label: "Day 1 quiz" },
+    ],
+  },
+  day2: {
+    kicker: "Day 2 notes",
+    short: "Day 2",
+    title: "CCNA 200-301 Day 2",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "frame", label: "Ethernet frame" },
+      { id: "arp", label: "ARP" },
+      { id: "switch", label: "Five switch actions" },
+      { id: "media", label: "Cables and PoE" },
+      { id: "cli", label: "CLI and errors" },
+      { id: "quiz", label: "Day 2 quiz" },
+    ],
+  },
+  quiz: {
+    front: "Front",
+    back: "Back",
+    prevCard: "Previous card",
+    nextCard: "Next card",
+    correctCount: (n) => `Correct ${n}`,
+    choices: "Choices",
+    seeScore: "See score",
+    nextQuestion: "Next question",
+    restart: "Start over",
+    wrongOnly: "Retry missed",
+    best: (best, total) => `Best score in this browser: ${best} / ${total}`,
+    score: (day) => (day === "day2" ? "Day 2 score" : "Day 1 score"),
+    perfect: (day) =>
+      day === "day2"
+        ? "You got this round. Say 64–1518, gateway MAC, and 300 seconds once more tomorrow."
+        : "You got this round. Say the domain counts and PDU names once more tomorrow.",
+    again: "The explanation on a miss is today's point. Retry only those and the sentence sticks.",
+  },
+};
+
+export function shellCopy(locale: Locale) {
+  return locale === "en" ? en : ko;
+}

@@ -13,9 +13,9 @@ const pretendard = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "CCNA 200-301 1일차",
+  title: "CCNA 200-301",
   description:
-    "허브·스위치·라우터, 충돌 도메인과 브로드캐스트 도메인, OSI 7계층과 캡슐화를 익히는 CCNA 1일차 교재.",
+    "CCNA day 1 and day 2 study notes in Korean and English. 허브·스위치·라우터, 이더넷 프레임, ARP, 케이블.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
