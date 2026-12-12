@@ -1,82 +1,117 @@
-const SEEN_KEY = "ccna-day1-seen";
-const BEST_KEY = "ccna-day1-quiz-best";
+type Bucket = {
+  seen: string[];
+  best: number | null;
+  hydrated: boolean;
+};
 
-let seenCache: string[] = [];
-let bestCache: number | null = null;
-let hydrated = false;
-const listeners = new Set<() => void>();
+export type ProgressStore = {
+  subscribe: (listener: () => void) => () => void;
+  getSeen: () => string[];
+  getServerSeen: () => string[];
+  getBest: () => number | null;
+  getServerBest: () => number | null;
+  markSeen: (id: string) => void;
+  clearSeen: () => void;
+  saveBest: (score: number) => void;
+};
 
-function hydrate() {
-  if (hydrated || typeof window === "undefined") return;
-  hydrated = true;
-  try {
-    const raw = window.localStorage.getItem(SEEN_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as unknown;
-      if (Array.isArray(parsed)) {
-        seenCache = parsed.filter((item) => typeof item === "string");
+const emptySeen: string[] = [];
+const stores = new Map<string, ProgressStore>();
+
+function makeStore(day: string): ProgressStore {
+  const seenKey = `ccna-${day}-seen`;
+  const bestKey = `ccna-${day}-quiz-best`;
+  let bucket: Bucket = { seen: [], best: null, hydrated: false };
+  const listeners = new Set<() => void>();
+
+  function hydrate() {
+    if (bucket.hydrated || typeof window === "undefined") return;
+    bucket = { ...bucket, hydrated: true };
+    try {
+      const raw = window.localStorage.getItem(seenKey);
+      if (raw) {
+        const parsed = JSON.parse(raw) as unknown;
+        if (Array.isArray(parsed)) {
+          bucket = {
+            ...bucket,
+            seen: parsed.filter((item) => typeof item === "string"),
+          };
+        }
       }
+    } catch {
+      bucket = { ...bucket, seen: [] };
     }
-  } catch {
-    seenCache = [];
+    const best = window.localStorage.getItem(bestKey);
+    if (best !== null && best !== "" && !Number.isNaN(Number(best))) {
+      bucket = { ...bucket, best: Number(best) };
+    }
   }
-  const best = window.localStorage.getItem(BEST_KEY);
-  if (best !== null && best !== "" && !Number.isNaN(Number(best))) {
-    bestCache = Number(best);
+
+  function emit() {
+    for (const listener of listeners) listener();
   }
-}
 
-function emit() {
-  for (const listener of listeners) listener();
-}
-
-export function subscribeProgress(listener: () => void) {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
+  return {
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => {
+        listeners.delete(listener);
+      };
+    },
+    getSeen() {
+      hydrate();
+      return bucket.seen;
+    },
+    getServerSeen() {
+      return emptySeen;
+    },
+    getBest() {
+      hydrate();
+      return bucket.best;
+    },
+    getServerBest() {
+      return null;
+    },
+    markSeen(id) {
+      hydrate();
+      if (bucket.seen.includes(id)) return;
+      bucket = { ...bucket, seen: [...bucket.seen, id] };
+      window.localStorage.setItem(seenKey, JSON.stringify(bucket.seen));
+      emit();
+    },
+    clearSeen() {
+      hydrate();
+      bucket = { ...bucket, seen: [] };
+      window.localStorage.removeItem(seenKey);
+      emit();
+    },
+    saveBest(score) {
+      hydrate();
+      const next = bucket.best === null ? score : Math.max(bucket.best, score);
+      if (next === bucket.best) return;
+      bucket = { ...bucket, best: next };
+      window.localStorage.setItem(bestKey, String(next));
+      emit();
+    },
   };
 }
 
-export function getSeen() {
-  hydrate();
-  return seenCache;
+export function progressStore(day: string) {
+  let store = stores.get(day);
+  if (!store) {
+    store = makeStore(day);
+    stores.set(day, store);
+  }
+  return store;
 }
 
-export function getBest() {
-  hydrate();
-  return bestCache;
-}
+const day1 = progressStore("day1");
 
-const emptySeen: string[] = [];
-
-export function getServerSeen(): string[] {
-  return emptySeen;
-}
-
-export function getServerBest(): number | null {
-  return null;
-}
-
-export function markSeen(id: string) {
-  hydrate();
-  if (seenCache.includes(id)) return;
-  seenCache = [...seenCache, id];
-  window.localStorage.setItem(SEEN_KEY, JSON.stringify(seenCache));
-  emit();
-}
-
-export function clearSeen() {
-  hydrate();
-  seenCache = [];
-  window.localStorage.removeItem(SEEN_KEY);
-  emit();
-}
-
-export function saveBest(score: number) {
-  hydrate();
-  const next = bestCache === null ? score : Math.max(bestCache, score);
-  if (next === bestCache) return;
-  bestCache = next;
-  window.localStorage.setItem(BEST_KEY, String(next));
-  emit();
-}
+export const subscribeProgress = day1.subscribe;
+export const getSeen = day1.getSeen;
+export const getServerSeen = day1.getServerSeen;
+export const getBest = day1.getBest;
+export const getServerBest = day1.getServerBest;
+export const markSeen = day1.markSeen;
+export const clearSeen = day1.clearSeen;
+export const saveBest = day1.saveBest;
