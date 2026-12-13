@@ -22,6 +22,8 @@ const FIGURE_SIZE: Record<string, [number, number]> = {
   "/figures/packing-layers.jpg": [864, 1152],
   "/figures/ethernet-arp.jpg": [1024, 576],
   "/figures/cables-poe.jpg": [1024, 576],
+  "/figures/ipv4-apartment.jpg": [1024, 576],
+  "/figures/pizza-subnet.jpg": [1024, 576],
 };
 
 export function Figure({

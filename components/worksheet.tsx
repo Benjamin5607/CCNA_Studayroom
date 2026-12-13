@@ -138,7 +138,7 @@ export function Worksheet({ day }: { day: SheetDay }) {
     <div className="min-h-screen bg-desk text-foreground">
       <div className="no-print sticky top-0 z-20 border-b border-border/80 bg-desk/95 px-4 py-3 backdrop-blur">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-2">
-          <Link href={day === "2" ? "/day/2" : "/"} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
+          <Link href={day === "1" ? "/" : `/day/${day}`} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
             {copy.back}
           </Link>
           <div role="group" aria-label={locale === "en" ? "Language" : "언어"} className="flex gap-1">

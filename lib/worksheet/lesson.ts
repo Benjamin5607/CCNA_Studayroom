@@ -1,4 +1,4 @@
-export type SheetDay = "1" | "2";
+export type SheetDay = "1" | "2" | "3";
 
 export type Lesson = {
   title: { ko: string; en: string };
@@ -98,6 +98,55 @@ export const lessons: Record<SheetDay, Lesson> = {
         ["Type", "0x0800 IPv4, 0x0806 ARP, 0x86DD IPv6"],
         ["Aging", "300 seconds"],
         ["PoE af / at", "15.4·12.95 W / 30·25.5 W"],
+      ],
+    },
+  },
+  "3": {
+    title: { ko: "주소, 피자, 그리고 IP 명령", en: "Addresses, pizza, and the IP commands" },
+    bullets: {
+      ko: [
+        "IPv4는 32비트, 옥텟 네 칸이다. 한 칸은 0~255. 앞은 네트워크 ID, 뒤는 호스트 ID다.",
+        "마법 숫자는 128, 64, 32, 16, 8, 4, 2, 1이고 합은 255다.",
+        "사설은 10.0.0.0/8, 172.16.0.0~172.31.255.255, 192.168.0.0/16이다. 172.15와 172.32는 공인이다.",
+        "127.0.0.1은 루프백, 169.254.0.0/16은 APIPA, 0.0.0.0/0은 기본 경로, 255.255.255.255는 제한 브로드캐스트다.",
+        "Class D 224~239는 멀티캐스트다. 224.0.0.5는 OSPF의 예다. Class E 240~255는 실험용이다.",
+        "서브넷의 첫 주소는 네트워크 ID, 마지막은 브로드캐스트다. 가용 호스트는 2^h − 2다.",
+        "/24는 254, /25는 126, /26은 62, /27은 30, /28은 14, /29는 6, /30은 2다. /30은 라우터끼리의 선이다.",
+        "192.168.10.75/26의 네트워크는 .64, 브로드캐스트는 .127, 가용은 .65~.126이다.",
+        "10.1.1.135/27의 네트워크는 .128, 브로드캐스트는 .159다. 25명에게는 /28(14)이 부족하고 /27(30)이 맞다.",
+        "VLSM은 큰 부서부터다. 50명은 /26으로 0~63, 20명은 /27로 64~95, 링크 2개는 /30으로 96~99다.",
+        "라우터 물리 포트는 기본이 administratively down이다. ip address 다음에 no shutdown을 친다.",
+        "루프백은 /32면 스스로 up이다. 스위치 관리 주소는 interface vlan 1이고, 다른 네트워크로 나가려면 ip default-gateway가 필요하다.",
+        "show ip interface brief는 up/up을 보고, show ip route connected에서 C는 연결 서브넷, L은 /32다. ping의 ! 는 성공, . 는 타임아웃, U는 도달 불가다.",
+      ],
+      en: [
+        "IPv4 is 32 bits and four octets. One octet is 0–255. The front is the network ID and the back is the host ID.",
+        "The magic numbers are 128, 64, 32, 16, 8, 4, 2, 1, and they add up to 255.",
+        "Private ranges are 10.0.0.0/8, 172.16.0.0–172.31.255.255, and 192.168.0.0/16. 172.15 and 172.32 are public.",
+        "127.0.0.1 is loopback, 169.254.0.0/16 is APIPA, 0.0.0.0/0 is the default route, and 255.255.255.255 is the limited broadcast.",
+        "Class D, 224–239, is multicast. 224.0.0.5 is the OSPF example. Class E, 240–255, is experimental.",
+        "The first address in a subnet is the network ID and the last is the broadcast. Usable hosts are 2^h − 2.",
+        "/24 has 254, /25 has 126, /26 has 62, /27 has 30, /28 has 14, /29 has 6, and /30 has 2. A /30 joins two routers.",
+        "192.168.10.75/26 has network .64, broadcast .127, and usable .65–.126.",
+        "10.1.1.135/27 has network .128 and broadcast .159. Twenty-five people do not fit in a /28 (14). A /27 (30) fits.",
+        "VLSM starts with the largest group. 50 people get a /26, 0–63. 20 get a /27, 64–95. Two router addresses get a /30, 96–99.",
+        "A router physical port starts administratively down. After ip address you type no shutdown.",
+        "A loopback with a /32 comes up by itself. A switch management address is interface vlan 1, and ip default-gateway is the exit to other networks.",
+        "show ip interface brief looks for up/up. In show ip route connected, C is the connected subnet and L is the /32. In ping, ! is success, . is a timeout, and U is unreachable.",
+      ],
+    },
+    rows: {
+      ko: [
+        ["사설", "10/8, 172.16~31, 192.168/16"],
+        ["/26", "블록 64, 가용 62"],
+        ["/30", "블록 4, 가용 2"],
+        ["포트", "ip address 다음 no shutdown"],
+      ],
+      en: [
+        ["Private", "10/8, 172.16–31, 192.168/16"],
+        ["/26", "Block 64, 62 usable"],
+        ["/30", "Block 4, 2 usable"],
+        ["Port", "no shutdown after ip address"],
       ],
     },
   },

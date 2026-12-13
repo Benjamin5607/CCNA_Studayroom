@@ -39,12 +39,13 @@ export function StudyApp({
   day = "day1",
   children,
 }: {
-  day?: "day1" | "day2";
+  day?: "day1" | "day2" | "day3";
   children?: ReactNode;
 }) {
   const { locale } = useLocale();
   const copy = shellCopy(locale);
-  const page = day === "day2" ? copy.day2 : copy.day1;
+  const page = copy[day];
+  const sheetHref = day === "day1" ? "/day/1/sheet" : day === "day2" ? "/day/2/sheet" : "/day/3/sheet";
   const store = progressStore(day);
   const seen = useSyncExternalStore(store.subscribe, store.getSeen, store.getServerSeen);
 
@@ -101,7 +102,7 @@ export function StudyApp({
                   {item.label}
                 </Link>
               ))}
-              <Link href={day === "day2" ? "/day/2/sheet" : "/day/1/sheet"} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
+              <Link href={sheetHref} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
                 {copy.worksheet}
               </Link>
             </nav>
@@ -155,7 +156,7 @@ export function StudyApp({
                     {item.label}
                   </Link>
                 ))}
-                <Link href={day === "day2" ? "/day/2/sheet" : "/day/1/sheet"} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
+                <Link href={sheetHref} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
                   {copy.worksheet}
                 </Link>
               </nav>
