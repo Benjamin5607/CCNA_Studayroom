@@ -193,7 +193,8 @@
     background: white !important;
     padding: 0 !important;
   }
-  .answer-key {
+  .answer-key,
+  .print-practice {
     break-before: page;
   }
   article {

@@ -12,6 +12,14 @@ export type ShellCopy = {
   clear: string;
   worksheet: string;
   print: string;
+  printSheet: {
+    title: string;
+    how: string;
+    answers: string;
+    waiting: string;
+    bank: string;
+    notes: string;
+  };
   days: { id: "day1" | "day2" | "day3" | "day4"; href: string; label: string }[];
   day1: { kicker: string; short: string; title: string; sections: Section[] };
   day2: { kicker: string; short: string; title: string; sections: Section[] };
@@ -45,6 +53,14 @@ const ko: ShellCopy = {
   clear: "읽은 표시 지우기",
   worksheet: "학습지",
   print: "인쇄",
+  printSheet: {
+    title: "연습문제 25",
+    how: "보기에서 하나를 고른다. 두 개 이상이면 모두 표시한다. 정답은 다음 장이다.",
+    answers: "연습문제 정답",
+    waiting: "문제를 고르는 중",
+    bank: "문제 은행",
+    notes: "오늘 자료",
+  },
   days: [
     { id: "day1", href: "/", label: "1일차" },
     { id: "day2", href: "/day/2", label: "2일차" },
@@ -141,6 +157,14 @@ const en: ShellCopy = {
   clear: "Clear read marks",
   worksheet: "Sheet",
   print: "Print",
+  printSheet: {
+    title: "25 practice problems",
+    how: "Circle one choice. If more than one answer is right, mark every one. Answers are on the next page.",
+    answers: "Practice answers",
+    waiting: "Picking problems",
+    bank: "Question bank",
+    notes: "Today's notes",
+  },
   days: [
     { id: "day1", href: "/", label: "Day 1" },
     { id: "day2", href: "/day/2", label: "Day 2" },

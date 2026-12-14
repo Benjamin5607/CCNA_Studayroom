@@ -1,9 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Chapter } from "@/components/chapter";
+import { PrintDrills, runChapterPrint } from "@/components/print-drills";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { shellCopy } from "@/lib/i18n/shell";
@@ -45,6 +46,7 @@ export function StudyApp({
   const { locale } = useLocale();
   const copy = shellCopy(locale);
   const page = copy[day];
+  const [printing, setPrinting] = useState(false);
   const sheetHref = { day1: "/day/1/sheet", day2: "/day/2/sheet", day3: "/day/3/sheet", day4: "/day/4/sheet" }[day];
   const store = progressStore(day);
   const seen = useSyncExternalStore(store.subscribe, store.getSeen, store.getServerSeen);
@@ -105,8 +107,15 @@ export function StudyApp({
               <Link href={sheetHref} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
                 {copy.worksheet}
               </Link>
-              <button type="button" onClick={() => window.print()} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
-                {copy.print}
+              <button
+                type="button"
+                disabled={printing}
+                onClick={() => {
+                  void runChapterPrint();
+                }}
+                className="rounded-full bg-paper px-3 py-1 text-sm font-semibold disabled:opacity-60"
+              >
+                {printing ? copy.printSheet.waiting : copy.print}
               </button>
             </nav>
             <LanguageSwitch locale={locale} label={copy.language} />
@@ -162,8 +171,15 @@ export function StudyApp({
                 <Link href={sheetHref} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
                   {copy.worksheet}
                 </Link>
-                <button type="button" onClick={() => window.print()} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
-                  {copy.print}
+                <button
+                  type="button"
+                  disabled={printing}
+                  onClick={() => {
+                    void runChapterPrint();
+                  }}
+                  className="rounded-full bg-paper px-3 py-1 text-sm font-semibold disabled:opacity-60"
+                >
+                  {printing ? copy.printSheet.waiting : copy.print}
                 </button>
               </nav>
               <LanguageSwitch locale={locale} label={copy.language} />
@@ -183,6 +199,7 @@ export function StudyApp({
             </nav>
           </div>
           {children ?? <Chapter />}
+          <PrintDrills day={day} onBusy={setPrinting} />
           <div className="no-print mt-10 flex justify-end">
             <Button type="button" variant="ghost" onClick={() => store.clearSeen()}>
               {copy.clear}
