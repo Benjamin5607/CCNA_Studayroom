@@ -47,6 +47,33 @@ function line(field: { ko: string; en: string }, locale: Locale) {
   return field[locale] || field.ko;
 }
 
+function waitForFigures() {
+  const images = [...document.querySelectorAll("figure img")].filter(
+    (node): node is HTMLImageElement => node instanceof HTMLImageElement,
+  );
+  const pending = images.map(
+    (img) =>
+      new Promise<void>((resolve) => {
+        const finish = () => resolve();
+        img.loading = "eager";
+        if (img.complete && img.naturalWidth > 0) {
+          finish();
+          return;
+        }
+        const timer = window.setTimeout(finish, 8000);
+        const done = () => {
+          window.clearTimeout(timer);
+          finish();
+        };
+        img.addEventListener("load", done, { once: true });
+        img.addEventListener("error", done, { once: true });
+        const src = img.getAttribute("src");
+        if (!src) done();
+      }),
+  );
+  return Promise.all(pending);
+}
+
 function pick(pool: Drill[]) {
   const copy = [...pool];
   for (let index = copy.length - 1; index > 0; index -= 1) {
@@ -119,6 +146,7 @@ export function PrintDrills({
 
   useEffect(() => {
     setChapterPrintHandler(async () => {
+      const figures = waitForFigures();
       if (poolRef.current.length < PRINT_COUNT) {
         onBusy(true);
         const controller = new AbortController();
@@ -132,6 +160,7 @@ export function PrintDrills({
           onBusy(false);
         }
       }
+      await figures;
       window.print();
     });
     return () => setChapterPrintHandler(null);

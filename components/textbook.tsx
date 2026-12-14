@@ -51,6 +51,7 @@ export function Figure({
         height={height}
         className="h-auto w-full rounded-2xl bg-paper"
         sizes="(min-width: 1024px) 760px, 100vw"
+        loading="eager"
       />
       <figcaption className="mt-2 text-sm leading-6 text-muted-foreground">{caption}</figcaption>
     </figure>
