@@ -78,12 +78,12 @@ export function StudyApp({
     <div className="min-h-screen">
       <a
         href="#open"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-paper focus:px-3 focus:py-2"
+        className="no-print sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-paper focus:px-3 focus:py-2"
       >
         {copy.skip}
       </a>
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-5 sm:px-6 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:px-8 lg:py-8">
-        <aside className="hidden lg:block">
+        <aside className="no-print hidden lg:block">
           <div className="sticky top-6 space-y-4">
             <div>
               <p className="text-xs font-semibold tracking-wide text-[#9a4e10]">CCNA 200-301</p>
@@ -105,6 +105,9 @@ export function StudyApp({
               <Link href={sheetHref} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
                 {copy.worksheet}
               </Link>
+              <button type="button" onClick={() => window.print()} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
+                {copy.print}
+              </button>
             </nav>
             <LanguageSwitch locale={locale} label={copy.language} />
             <Progress value={progress} aria-label={copy.progress}>
@@ -135,7 +138,7 @@ export function StudyApp({
           </div>
         </aside>
         <main className="min-w-0">
-          <div className="sticky top-0 z-20 -mx-4 mb-5 border-b border-border/80 bg-desk/95 px-4 py-3 backdrop-blur lg:hidden">
+          <div className="no-print sticky top-0 z-20 -mx-4 mb-5 border-b border-border/80 bg-desk/95 px-4 py-3 backdrop-blur lg:hidden">
             <div className="mb-2 flex items-center justify-between gap-2 text-sm">
               <p className="font-bold">{page.short}</p>
               <p className="text-muted-foreground">
@@ -159,6 +162,9 @@ export function StudyApp({
                 <Link href={sheetHref} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
                   {copy.worksheet}
                 </Link>
+                <button type="button" onClick={() => window.print()} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
+                  {copy.print}
+                </button>
               </nav>
               <LanguageSwitch locale={locale} label={copy.language} />
             </div>
@@ -177,7 +183,7 @@ export function StudyApp({
             </nav>
           </div>
           {children ?? <Chapter />}
-          <div className="mt-10 flex justify-end">
+          <div className="no-print mt-10 flex justify-end">
             <Button type="button" variant="ghost" onClick={() => store.clearSeen()}>
               {copy.clear}
             </Button>
