@@ -210,6 +210,12 @@
   img,
   svg {
     max-width: 100% !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  figure img {
+    height: auto !important;
+    color: CanvasText !important;
   }
   a {
     color: inherit;
