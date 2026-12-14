@@ -19,6 +19,17 @@ export function Flashcards({ day = "day1" }: { day?: string }) {
 
   return (
     <div>
+      <ol className="print-only space-y-3">
+        {deck.map((item, cardIndex) => (
+          <li key={item.front} className="question">
+            <p className="font-semibold">
+              {cardIndex + 1}. {item.front}
+            </p>
+            <p className="mt-1">{item.back}</p>
+          </li>
+        ))}
+      </ol>
+      <div className="print:hidden">
       <button
         type="button"
         onClick={() => setFlipped((value) => !value)}
@@ -53,6 +64,7 @@ export function Flashcards({ day = "day1" }: { day?: string }) {
         >
           {copy.nextCard}
         </Button>
+      </div>
       </div>
     </div>
   );
@@ -108,9 +120,32 @@ export function Quiz({ day = "day1" }: { day?: string }) {
     setDone(false);
   }
 
+  const printed = (
+    <ol className="print-only space-y-4">
+      {bank.map((item, index) => (
+        <li key={item.id} className="question">
+          <p className="font-semibold">
+            {index + 1}. {item.prompt}
+          </p>
+          <ul className="mt-1 space-y-0.5 pl-4">
+            {item.choices.map((choice, choiceIndex) => (
+              <li key={choice}>
+                {choiceIndex + 1}. {choice}
+                {choiceIndex === item.answer ? " ✓" : ""}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-1 text-sm">{item.why}</p>
+        </li>
+      ))}
+    </ol>
+  );
+
   if (done) {
     return (
-      <div className="rounded-2xl bg-paper p-5 ring-1 ring-foreground/10">
+      <div>
+        {printed}
+        <div className="print:hidden rounded-2xl bg-paper p-5 ring-1 ring-foreground/10">
         <p className="text-sm text-muted-foreground">{copy.score(day)}</p>
         <p className="mt-1 text-4xl font-bold tabular-nums">
           {correct}
@@ -132,12 +167,15 @@ export function Quiz({ day = "day1" }: { day?: string }) {
             </Button>
           ) : null}
         </div>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="rounded-2xl bg-paper p-4 ring-1 ring-foreground/10 sm:p-5">
+    <div>
+      {printed}
+      <div className="print:hidden rounded-2xl bg-paper p-4 ring-1 ring-foreground/10 sm:p-5">
       <p className="text-sm text-muted-foreground">
         {cursor + 1} / {total}
         <span className="ml-3">{copy.correctCount(correct)}</span>
@@ -177,6 +215,7 @@ export function Quiz({ day = "day1" }: { day?: string }) {
           </Button>
         </div>
       ) : null}
+      </div>
     </div>
   );
 }

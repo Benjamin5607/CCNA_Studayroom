@@ -169,6 +169,10 @@
   background: #f3c98a;
 }
 
+.print-only {
+  display: none;
+}
+
 @media print {
   @page {
     size: A4;
@@ -177,6 +181,10 @@
   .no-print {
     display: none !important;
   }
+  .print-only {
+    display: block !important;
+  }
+  html,
   body {
     background: white !important;
   }
@@ -187,5 +195,23 @@
   }
   .answer-key {
     break-before: page;
+  }
+  article {
+    background: white !important;
+  }
+  figure,
+  aside,
+  tr,
+  pre,
+  .question {
+    break-inside: avoid;
+  }
+  img,
+  svg {
+    max-width: 100% !important;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
