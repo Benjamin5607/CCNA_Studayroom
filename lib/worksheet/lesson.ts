@@ -1,4 +1,4 @@
-export type SheetDay = "1" | "2" | "3";
+export type SheetDay = "1" | "2" | "3" | "4";
 
 export type Lesson = {
   title: { ko: string; en: string };
@@ -147,6 +147,65 @@ export const lessons: Record<SheetDay, Lesson> = {
         ["/26", "Block 64, 62 usable"],
         ["/30", "Block 4, 2 usable"],
         ["Port", "no shutdown after ip address"],
+      ],
+    },
+  },
+  "4": {
+    title: { ko: "긴 주소를 줄이고 스스로 만들기", en: "Shorten the long address, then build it" },
+    bullets: {
+      ko: [
+        "IPv6는 128비트다. 16비트 덩어리 8개를 콜론으로 잇고, 한 덩어리는 0~9와 A~F다. 대소문자는 같다.",
+        "앞 64비트는 네트워크 프리픽스, 뒤 64비트는 인터페이스 ID다. /64가 기본 경계다.",
+        "IPv6에는 브로드캐스트가 없다. 그룹은 멀티캐스트, 가장 가까운 한 곳은 애니캐스트다.",
+        "규칙 1은 각 덩어리의 앞자리 0만 버린다. 0DB8은 DB8, 0001은 1, 00A0은 A0. 가운데 0은 남긴다.",
+        "규칙 2는 0만 이어진 구간을 :: 로 한 번만 바꾼다. 두 번 쓰면 복원할 수 없다. 같은 길이면 앞쪽을 줄인다.",
+        "2001:0DB8:0000:0000:0000:0000:0000:0001은 2001:DB8::1이다.",
+        "2001:0DB8:0000:0000:00A0:0000:0000:0005는 2001:DB8::A0:0:0:5다. A0을 A로 줄이지 않는다.",
+        "Global Unicast는 2000::/3, 맨 앞이 2 또는 3이다. 2001:DB8::/32는 문서와 시험의 예다.",
+        "Unique Local은 FC00::/7, 실무는 FD00::/8이다. 집과 회사 안이고 인터넷으로 바로 나가지 못한다.",
+        "Link-Local은 FE80::/10이다. IPv6를 켜면 스스로 생기고, 같은 선에서만 통하며, 라우터를 넘지 못한다. Next-Hop으로 자주 쓴다.",
+        "멀티캐스트는 FF00::/8이다. FF02::1은 모든 노드, FF02::2는 모든 라우터, FF02::5와 FF02::6은 OSPFv3, FF02::1:FFxx:xxxx는 끝 24비트를 붙인 Solicited-Node다.",
+        "루프백은 ::1/128, ping ::1. 미지정은 ::/128. 기본 경로는 ::/0이다.",
+        "EUI-64는 MAC을 반으로 가르고 가운데 FF:FE를 넣은 뒤, 맨 앞 옥텟의 7번째 비트를 뒤집는다.",
+        "두 번째 16진수의 짝은 0↔2, 1↔3, 4↔6, 5↔7, 8↔A, 9↔B, C↔E, D↔F. AA는 A8, 00은 02다.",
+        "00:11:22:33:44:55는 0211:22FF:FE33:4455. AA:BB:CC:11:22:33은 A8BB:CCFF:FE11:2233이다.",
+        "RS Type 133은 FF02::2로 프리픽스를 묻고, RA Type 134가 답한다. 그 프리픽스와 인터페이스 ID를 붙이면 SLAAC다. NS 135와 NA 136이 ARP와 DAD를 한다.",
+        "전역 설정의 ipv6 unicast-routing이 없으면 RA도 없고 패킷 전달도 없다. ipv6 enable은 Link-Local만 켠다.",
+        "주소는 ipv6 address 2001:db8:1::1/64, 또는 2001:db8:2::/64 eui-64, 또는 fe80::1 link-local. 확인은 show ipv6 interface brief, show ipv6 neighbors, ping이다.",
+      ],
+      en: [
+        "IPv6 is 128 bits. Eight groups of 16 are joined by colons, and one group uses 0–9 and A–F. Case does not matter.",
+        "The first 64 bits are the network prefix and the last 64 are the interface ID. /64 is the usual boundary.",
+        "IPv6 has no broadcast. A group is multicast, and the nearest of several copies is anycast.",
+        "Rule 1 drops only the leading zeros in each group. 0DB8 becomes DB8, 0001 becomes 1, and 00A0 becomes A0. A zero in the middle stays.",
+        "Rule 2 replaces one run of all-zero groups with ::, once. Twice, and it cannot be restored. Equal lengths shorten the first run.",
+        "2001:0DB8:0000:0000:0000:0000:0000:0001 becomes 2001:DB8::1.",
+        "2001:0DB8:0000:0000:00A0:0000:0000:0005 becomes 2001:DB8::A0:0:0:5. Do not shorten A0 to A.",
+        "Global unicast is 2000::/3, so it starts with 2 or 3. 2001:DB8::/32 is the documentation and exam example.",
+        "Unique local is FC00::/7, and in practice FD00::/8. It stays in the home or office and does not walk onto the internet.",
+        "Link-local is FE80::/10. Turning IPv6 on creates it, it works only on this link, and it does not cross a router. It is a common next hop.",
+        "Multicast is FF00::/8. FF02::1 is every node, FF02::2 is every router, FF02::5 and FF02::6 are OSPFv3, and FF02::1:FFxx:xxxx is the solicited-node address with the last 24 bits.",
+        "The loopback is ::1/128, ping ::1. Unspecified is ::/128. The default route is ::/0.",
+        "EUI-64 splits the MAC in half, inserts FF:FE in the middle, and flips bit 7 of the first octet.",
+        "The second hex digit's pairs are 0↔2, 1↔3, 4↔6, 5↔7, 8↔A, 9↔B, C↔E, D↔F. AA becomes A8, and 00 becomes 02.",
+        "00:11:22:33:44:55 becomes 0211:22FF:FE33:4455. AA:BB:CC:11:22:33 becomes A8BB:CCFF:FE11:2233.",
+        "RS Type 133 asks FF02::2 for the prefix, and RA Type 134 answers. Joining that prefix to the interface ID is SLAAC. NS 135 and NA 136 do ARP's job and DAD.",
+        "Without ipv6 unicast-routing in global configuration there is no RA and no forwarding. ipv6 enable only turns on a link-local.",
+        "The address commands are ipv6 address 2001:db8:1::1/64, or 2001:db8:2::/64 eui-64, or fe80::1 link-local. Check with show ipv6 interface brief, show ipv6 neighbors, and ping.",
+      ],
+    },
+    rows: {
+      ko: [
+        ["축약", "앞자리 0, :: 는 한 번"],
+        ["종류", "2000::/3, FD, FE80::/10, FF00::/8"],
+        ["EUI-64", "FF:FE, 7번째 비트. AA→A8, 00→02"],
+        ["라우팅", "ipv6 unicast-routing"],
+      ],
+      en: [
+        ["Shortening", "Leading zeros, :: once"],
+        ["Types", "2000::/3, FD, FE80::/10, FF00::/8"],
+        ["EUI-64", "FF:FE, bit 7. AA→A8, 00→02"],
+        ["Routing", "ipv6 unicast-routing"],
       ],
     },
   },

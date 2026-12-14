@@ -3,7 +3,7 @@ import { Worksheet } from "@/components/worksheet";
 import type { SheetDay } from "@/lib/worksheet/lesson";
 
 export function generateStaticParams() {
-  return [{ day: "1" }, { day: "2" }, { day: "3" }];
+  return [{ day: "1" }, { day: "2" }, { day: "3" }, { day: "4" }];
 }
 
 export const dynamicParams = false;
@@ -15,6 +15,6 @@ export const metadata: Metadata = {
 
 export default async function Page(props: PageProps<"/day/[day]/sheet">) {
   const { day } = await props.params;
-  const sheetDay: SheetDay = day === "2" || day === "3" ? day : "1";
+  const sheetDay: SheetDay = day === "2" || day === "3" || day === "4" ? day : "1";
   return <Worksheet day={sheetDay} />;
 }

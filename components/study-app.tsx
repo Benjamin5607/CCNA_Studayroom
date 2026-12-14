@@ -39,13 +39,13 @@ export function StudyApp({
   day = "day1",
   children,
 }: {
-  day?: "day1" | "day2" | "day3";
+  day?: "day1" | "day2" | "day3" | "day4";
   children?: ReactNode;
 }) {
   const { locale } = useLocale();
   const copy = shellCopy(locale);
   const page = copy[day];
-  const sheetHref = day === "day1" ? "/day/1/sheet" : day === "day2" ? "/day/2/sheet" : "/day/3/sheet";
+  const sheetHref = { day1: "/day/1/sheet", day2: "/day/2/sheet", day3: "/day/3/sheet", day4: "/day/4/sheet" }[day];
   const store = progressStore(day);
   const seen = useSyncExternalStore(store.subscribe, store.getSeen, store.getServerSeen);
 
