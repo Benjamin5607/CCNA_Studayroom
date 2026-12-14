@@ -12,10 +12,11 @@ export type ShellCopy = {
   clear: string;
   worksheet: string;
   print: string;
-  days: { id: "day1" | "day2" | "day3"; href: string; label: string }[];
+  days: { id: "day1" | "day2" | "day3" | "day4"; href: string; label: string }[];
   day1: { kicker: string; short: string; title: string; sections: Section[] };
   day2: { kicker: string; short: string; title: string; sections: Section[] };
   day3: { kicker: string; short: string; title: string; sections: Section[] };
+  day4: { kicker: string; short: string; title: string; sections: Section[] };
   quiz: {
     front: string;
     back: string;
@@ -48,6 +49,7 @@ const ko: ShellCopy = {
     { id: "day1", href: "/", label: "1일차" },
     { id: "day2", href: "/day/2", label: "2일차" },
     { id: "day3", href: "/day/3", label: "3일차" },
+    { id: "day4", href: "/day/4", label: "4일차" },
   ],
   day1: {
     kicker: "1일차 교재",
@@ -90,6 +92,19 @@ const ko: ShellCopy = {
       { id: "quiz", label: "3일차 퀴즈" },
     ],
   },
+  day4: {
+    kicker: "4일차 교재",
+    short: "4일차",
+    title: "CCNA 200-301 4일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "shorten", label: "축약" },
+      { id: "types", label: "주소 종류" },
+      { id: "slaac", label: "EUI-64와 SLAAC" },
+      { id: "cli", label: "IPv6 명령" },
+      { id: "quiz", label: "4일차 퀴즈" },
+    ],
+  },
   quiz: {
     front: "앞면",
     back: "뒷면",
@@ -102,13 +117,16 @@ const ko: ShellCopy = {
     restart: "처음부터 다시",
     wrongOnly: "오답만 다시",
     best: (best, total) => `이 브라우저에서 가장 높았던 점수 ${best} / ${total}`,
-    score: (day) => (day === "day3" ? "3일차 점수" : day === "day2" ? "2일차 점수" : "1일차 점수"),
+    score: (day) =>
+      day === "day4" ? "4일차 점수" : day === "day3" ? "3일차 점수" : day === "day2" ? "2일차 점수" : "1일차 점수",
     perfect: (day) =>
-      day === "day3"
-        ? "이번 라운드를 모두 맞혔다. 172.16~172.31, /26의 64, no shutdown만 내일 한 번 더 말하면 된다."
-        : day === "day2"
-          ? "이번 라운드를 모두 맞혔다. 64~1518, 게이트웨이 MAC, 300초만 내일 한 번 더 말하면 된다."
-          : "이번 라운드를 모두 맞혔다. 도메인 개수와 PDU 이름만 내일 한 번 더 말하면 된다.",
+      day === "day4"
+        ? "이번 라운드를 모두 맞혔다. :: 는 한 번, FE80은 같은 선, ipv6 unicast-routing만 내일 한 번 더 말하면 된다."
+        : day === "day3"
+          ? "이번 라운드를 모두 맞혔다. 172.16~172.31, /26의 64, no shutdown만 내일 한 번 더 말하면 된다."
+          : day === "day2"
+            ? "이번 라운드를 모두 맞혔다. 64~1518, 게이트웨이 MAC, 300초만 내일 한 번 더 말하면 된다."
+            : "이번 라운드를 모두 맞혔다. 도메인 개수와 PDU 이름만 내일 한 번 더 말하면 된다.",
     again: "틀린 문항의 해설이 오늘 장의 핵심이다. 오답만 다시 풀면 그 문장이 남는다.",
   },
 };
@@ -127,6 +145,7 @@ const en: ShellCopy = {
     { id: "day1", href: "/", label: "Day 1" },
     { id: "day2", href: "/day/2", label: "Day 2" },
     { id: "day3", href: "/day/3", label: "Day 3" },
+    { id: "day4", href: "/day/4", label: "Day 4" },
   ],
   day1: {
     kicker: "Day 1 notes",
@@ -169,6 +188,19 @@ const en: ShellCopy = {
       { id: "quiz", label: "Day 3 quiz" },
     ],
   },
+  day4: {
+    kicker: "Day 4 notes",
+    short: "Day 4",
+    title: "CCNA 200-301 Day 4",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "shorten", label: "Shortening" },
+      { id: "types", label: "Address types" },
+      { id: "slaac", label: "EUI-64 and SLAAC" },
+      { id: "cli", label: "IPv6 commands" },
+      { id: "quiz", label: "Day 4 quiz" },
+    ],
+  },
   quiz: {
     front: "Front",
     back: "Back",
@@ -181,13 +213,16 @@ const en: ShellCopy = {
     restart: "Start over",
     wrongOnly: "Retry missed",
     best: (best, total) => `Best score in this browser: ${best} / ${total}`,
-    score: (day) => (day === "day3" ? "Day 3 score" : day === "day2" ? "Day 2 score" : "Day 1 score"),
+    score: (day) =>
+      day === "day4" ? "Day 4 score" : day === "day3" ? "Day 3 score" : day === "day2" ? "Day 2 score" : "Day 1 score",
     perfect: (day) =>
-      day === "day3"
-        ? "You got this round. Say 172.16–172.31, a /26 block of 64, and no shutdown once more tomorrow."
-        : day === "day2"
-          ? "You got this round. Say 64–1518, gateway MAC, and 300 seconds once more tomorrow."
-          : "You got this round. Say the domain counts and PDU names once more tomorrow.",
+      day === "day4"
+        ? "You got this round. Say :: once, FE80 stays on the link, and ipv6 unicast-routing once more tomorrow."
+        : day === "day3"
+          ? "You got this round. Say 172.16–172.31, a /26 block of 64, and no shutdown once more tomorrow."
+          : day === "day2"
+            ? "You got this round. Say 64–1518, gateway MAC, and 300 seconds once more tomorrow."
+            : "You got this round. Say the domain counts and PDU names once more tomorrow.",
     again: "The explanation on a miss is today's point. Retry only those and the sentence sticks.",
   },
 };
