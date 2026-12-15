@@ -1,4 +1,4 @@
-export type SheetDay = "1" | "2" | "3" | "4";
+export type SheetDay = "1" | "2" | "3" | "4" | "5";
 
 export type Lesson = {
   title: { ko: string; en: string };
@@ -206,6 +206,65 @@ export const lessons: Record<SheetDay, Lesson> = {
         ["Types", "2000::/3, FD, FE80::/10, FF00::/8"],
         ["EUI-64", "FF:FE, bit 7. AA→A8, 00→02"],
         ["Routing", "ipv6 unicast-routing"],
+      ],
+    },
+  },
+  "5": {
+    title: { ko: "교실 나누고, 고속도로로 잇기", en: "Split the rooms, then share one highway" },
+    bullets: {
+      ko: [
+        "VLAN은 스위치 한 대에 투명 유리벽을 세워 브로드캐스트 도메인을 가른다.",
+        "VLAN 번호는 12비트. 0과 4095는 예약. Normal 1~1005, Extended 1006~4094.",
+        "VLAN 1은 기본값이며 삭제·이름 변경이 불가하다. 1002~1005도 삭제 불가.",
+        "Normal Range는 Flash의 vlan.dat에 산다. erase startup-config만으로는 안 지워진다. delete flash:vlan.dat가 필요하다.",
+        "Access는 Data VLAN 하나, 꼬리표 없음. IP Phone이면 access + access vlan + voice vlan.",
+        "Trunk는 한 선에 여러 VLAN. 802.1Q 태그 4바이트, 최대 프레임 1518→1522. 시험 표준은 IEEE 802.1Q.",
+        "Native VLAN은 트렁크에서 Untagged. 기본 VLAN 1. 양쪽이 다르면 CDP 경고와 누설 위험.",
+        "DTP: trunk+상대 = Trunk. desirable+auto = Trunk. auto+auto = Access. nonegotiate로 DTP를 끈다.",
+        "다른 VLAN끼리 L2만으로는 안 된다. RoAS 또는 L3 SVI가 필요하다.",
+        "RoAS는 트렁크 한 줄. 서브인터페이스는 encapsulation dot1q 먼저. 부모 포트는 no shutdown.",
+        "SVI는 interface vlan과 IP. 전역 ip routing이 없으면 라우팅이 안 된다.",
+        "확인은 show vlan brief(Access), show interfaces trunk(Native·허용), show interfaces switchport.",
+        "영업·개발을 스위치 한 대로 가를 때 VLAN을 쓴다. 브로드캐스트는 벽을 넘지 못한다.",
+        "Native를 99처럼 쓰지 않는 번호로 맞추는 것이 모범이다.",
+        "trunk와 access가 만나면 통신이 깨진다. 모드를 수동으로 고정한다.",
+        "RoAS 병목은 모든 반 트래픽이 선 한 줄로 왕복하기 때문이다. SVI는 하드웨어 초고속이다.",
+        "show vlan brief에 Trunk가 없는 것은 정상에 가깝다. Trunk는 trunk 명령으로 본다.",
+        "서브인터페이스 이름은 g0/0.10처럼 부모.VLAN이다. 게이트웨이는 192.168.10.1 형태다.",
+      ],
+      en: [
+        "A VLAN puts glass walls inside one switch and splits broadcast domains.",
+        "A VLAN ID is 12 bits. 0 and 4095 are reserved. Normal is 1–1005, extended is 1006–4094.",
+        "VLAN 1 is the default and cannot be deleted or renamed. 1002–1005 also cannot be deleted.",
+        "Normal range lives in vlan.dat on Flash. erase startup-config alone does not clear it. You need delete flash:vlan.dat.",
+        "Access takes one data VLAN and no tag. An IP phone uses access + access vlan + voice vlan.",
+        "A trunk carries many VLANs on one cable. An 802.1Q tag is 4 bytes and the max frame becomes 1522. The exam standard is IEEE 802.1Q.",
+        "Native VLAN rides untagged on a trunk. Default is VLAN 1. A mismatch brings a CDP warning and leak risk.",
+        "DTP: trunk plus a partner is Trunk. desirable + auto is Trunk. auto + auto is Access. Turn DTP off with nonegotiate.",
+        "Different VLANs never join on Layer 2 alone. Use RoAS or an L3 SVI.",
+        "RoAS is one trunk. On the subinterface, encapsulation dot1q comes before the IP. The parent needs no shutdown.",
+        "An SVI is interface vlan plus an IP. Without global ip routing it will not route.",
+        "Verify with show vlan brief (access), show interfaces trunk (Native and allowed), and show interfaces switchport.",
+        "Sales and engineering on one switch are split with VLANs. Broadcasts do not cross the wall.",
+        "Best practice sets Native to an unused ID such as 99 on both ends.",
+        "trunk facing access breaks the link. Pin the mode by hand.",
+        "RoAS bottlenecks because every VLAN climbs and descends one cable. An SVI routes at wire speed in hardware.",
+        "A missing trunk in show vlan brief is expected. Check trunks with the trunk command.",
+        "A subinterface looks like g0/0.10. The gateway looks like 192.168.10.1.",
+      ],
+    },
+    rows: {
+      ko: [
+        ["VLAN", "vlan.dat, 1~1005, VLAN 1 기본"],
+        ["포트", "Access Untagged / Trunk 802.1Q / Native"],
+        ["DTP", "auto+auto=Access, nonegotiate"],
+        ["잇기", "RoAS encapsulation, SVI ip routing"],
+      ],
+      en: [
+        ["VLAN", "vlan.dat, 1–1005, VLAN 1 default"],
+        ["Ports", "Access untagged / Trunk 802.1Q / Native"],
+        ["DTP", "auto+auto=Access, nonegotiate"],
+        ["Joining", "RoAS encapsulation, SVI ip routing"],
       ],
     },
   },
