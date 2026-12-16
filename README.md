@@ -10,7 +10,9 @@
 
 5일차는 VLAN, Access·802.1Q 트렁크·Native VLAN, DTP, Router-on-a-Stick과 SVI다. 주소는 `/day/5/`다.
 
-1일차 장비 비교, OSI, 캡슐화는 눌러 보며 읽고 카드와 12문제로 닫는다. 2일차는 프레임 칸, ARP 단계, 스위치 다섯 동작, 케이블 종류, 인터페이스 오류를 같은 방식으로 눌러 본다. 3일차는 주소 종류, CIDR 블록, VLSM 순서를 눌러 본다. 4일차는 주소 축약, 프리픽스, EUI-64 세 단계를 눌러 본다. 5일차는 Access·Trunk·Native, DTP 조합, RoAS와 SVI 함정을 눌러 본다.
+6일차는 STP 루프 방지, Root·RP·DP 선출, RSTP, PortFast와 BPDU Guard다. 주소는 `/day/6/`다.
+
+1일차 장비 비교, OSI, 캡슐화는 눌러 보며 읽고 카드와 12문제로 닫는다. 2일차는 프레임 칸, ARP 단계, 스위치 다섯 동작, 케이블 종류, 인터페이스 오류를 같은 방식으로 눌러 본다. 3일차는 주소 종류, CIDR 블록, VLSM 순서를 눌러 본다. 4일차는 주소 축약, 프리픽스, EUI-64 세 단계를 눌러 본다. 5일차는 Access·Trunk·Native, DTP 조합, RoAS와 SVI 함정을 눌러 본다. 6일차는 Root BID, Cost, Discarding, Access Guard 콤보를 눌러 본다.
 
 ## 실행
 

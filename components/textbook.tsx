@@ -28,6 +28,8 @@ const FIGURE_SIZE: Record<string, [number, number]> = {
   "/figures/ipv6-eui64.jpg": [1024, 576],
   "/figures/vlan-trunk.jpg": [1024, 576],
   "/figures/inter-vlan.jpg": [1024, 576],
+  "/figures/stp-loop.jpg": [1024, 576],
+  "/figures/stp-rstp.jpg": [1024, 576],
 };
 
 export function Figure({
