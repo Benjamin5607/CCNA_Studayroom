@@ -1,4 +1,4 @@
-export type SheetDay = "1" | "2" | "3" | "4" | "5";
+export type SheetDay = "1" | "2" | "3" | "4" | "5" | "6";
 
 export type Lesson = {
   title: { ko: string; en: string };
@@ -265,6 +265,65 @@ export const lessons: Record<SheetDay, Lesson> = {
         ["Ports", "Access untagged / Trunk 802.1Q / Native"],
         ["DTP", "auto+auto=Access, nonegotiate"],
         ["Joining", "RoAS encapsulation, SVI ip routing"],
+      ],
+    },
+  },
+  "6": {
+    title: { ko: "둥근 고리를 끊고 나무로 열기", en: "Break the ring, then open the tree" },
+    bullets: {
+      ko: [
+        "이중화 링크가 고리를 만들면 L2 프레임에 TTL이 없어 브로드캐스트 스톰과 MAC Flapping이 난다.",
+        "STP는 BPDU를 2초마다 주고받으며 여분 길에 Block을 세워 나무로 만든다.",
+        "Root Bridge는 Bridge ID가 가장 낮은 스위치. BID = Priority(32768) + VLAN + MAC.",
+        "Priority는 4096의 배수만. root primary는 24576, secondary는 28672.",
+        "Priority가 같으면 MAC이 낮은 쪽이 Root. Root의 모든 포트는 Designated Port다.",
+        "Non-Root는 Root Port를 하나 고른다. 먼저 Root Path Cost, 그다음 상대 BID·Port ID.",
+        "구형 STP Cost: 10M=100, 100M=19, 1G=4, 10G=2.",
+        "세그먼트에서 Cost가 낮은 쪽이 DP. 남은 포트는 Blocked/Alternate.",
+        "STP는 30~50초, RSTP는 1~2초. 시스코 기본에 가까운 모드는 rapid-pvst.",
+        "RSTP 상태는 Discarding → Learning → Forwarding. Blocking·Listening이 Discarding으로 합쳐진다.",
+        "PortFast는 Access에서 즉시 Forwarding. DHCP 타임아웃을 막는다. Trunk에는 켜지 않는다.",
+        "BPDU Guard는 PortFast 포트로 BPDU가 오면 err-disabled. shutdown / no shutdown으로 살린다.",
+        "확인은 show spanning-tree, show spanning-tree vlan 10, show spanning-tree summary.",
+        "Hello 2초, Forward Delay 15초, Max Age 20초가 옛 STP 기본 타이머다.",
+        "VLAN 10 기본 Priority는 32768+10=32778이다.",
+        "본선이 끊기면 Blocked였던 비상 도로가 Forwarding으로 열린다.",
+        "RSTP Alternate는 RP 백업, Backup은 DP 백업이다.",
+        "황금 규칙: PortFast와 BPDU Guard는 Access에만.",
+      ],
+      en: [
+        "Redundant links that form a ring make broadcast storms and MAC flapping because Layer 2 frames have no TTL.",
+        "STP exchanges BPDUs every 2 seconds and plants a Block on a spare path to build a tree.",
+        "The Root Bridge is the lowest Bridge ID. BID = Priority (32768) + VLAN + MAC.",
+        "Priority changes only in multiples of 4096. root primary is 24576; secondary is 28672.",
+        "Equal priority means the lower MAC is Root. Every Root port is a Designated Port.",
+        "Each non-root picks one Root Port. Root Path Cost first, then neighbor BID and Port ID.",
+        "Classic STP costs: 10M=100, 100M=19, 1G=4, 10G=2.",
+        "On a segment the lower cost end is DP. The leftover port is Blocked/Alternate.",
+        "STP needs 30–50 seconds; RSTP needs 1–2. Cisco's usual mode is rapid-pvst.",
+        "RSTP states are Discarding → Learning → Forwarding. Blocking and Listening collapse into Discarding.",
+        "PortFast opens Forwarding at once on access and stops DHCP timeouts. Never on a trunk.",
+        "BPDU Guard err-disables a PortFast port that hears a BPDU. Clear with shutdown / no shutdown.",
+        "Verify with show spanning-tree, show spanning-tree vlan 10, and show spanning-tree summary.",
+        "Classic timers are Hello 2, Forward Delay 15, and Max Age 20.",
+        "Default priority for VLAN 10 is 32768+10=32778.",
+        "When the main path fails, the blocked backup moves to Forwarding.",
+        "RSTP Alternate backs the RP; Backup backs the DP.",
+        "Golden rule: PortFast and BPDU Guard only on access.",
+      ],
+    },
+    rows: {
+      ko: [
+        ["Root", "가장 낮은 BID, Priority 4096 배수"],
+        ["Cost", "100 / 19 / 4 / 2"],
+        ["RSTP", "1~2초, Discarding"],
+        ["Access", "PortFast + BPDU Guard"],
+      ],
+      en: [
+        ["Root", "Lowest BID, priority ×4096"],
+        ["Cost", "100 / 19 / 4 / 2"],
+        ["RSTP", "1–2 sec, Discarding"],
+        ["Access", "PortFast + BPDU Guard"],
       ],
     },
   },

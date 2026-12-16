@@ -7,6 +7,7 @@ import { cardsFor as day2Cards, questionsFor as day2Questions } from "@/lib/day2
 import { cardsFor as day3Cards, questionsFor as day3Questions } from "@/lib/day3";
 import { cardsFor as day4Cards, questionsFor as day4Questions } from "@/lib/day4";
 import { cardsFor as day5Cards, questionsFor as day5Questions } from "@/lib/day5";
+import { cardsFor as day6Cards, questionsFor as day6Questions } from "@/lib/day6";
 import { shellCopy } from "@/lib/i18n/shell";
 import { useLocale } from "@/lib/locale";
 import { progressStore } from "@/lib/progress";
@@ -15,15 +16,17 @@ export function Flashcards({ day = "day1" }: { day?: string }) {
   const { locale } = useLocale();
   const copy = shellCopy(locale).quiz;
   const deck =
-    day === "day5"
-      ? day5Cards(locale)
-      : day === "day4"
-        ? day4Cards(locale)
-        : day === "day3"
-          ? day3Cards(locale)
-          : day === "day2"
-            ? day2Cards(locale)
-            : day1Cards(locale);
+    day === "day6"
+      ? day6Cards(locale)
+      : day === "day5"
+        ? day5Cards(locale)
+        : day === "day4"
+          ? day4Cards(locale)
+          : day === "day3"
+            ? day3Cards(locale)
+            : day === "day2"
+              ? day2Cards(locale)
+              : day1Cards(locale);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const card = deck[index] ?? deck[0];
@@ -85,15 +88,17 @@ export function Quiz({ day = "day1" }: { day?: string }) {
   const { locale } = useLocale();
   const copy = shellCopy(locale).quiz;
   const bank =
-    day === "day5"
-      ? day5Questions(locale)
-      : day === "day4"
-        ? day4Questions(locale)
-        : day === "day3"
-          ? day3Questions(locale)
-          : day === "day2"
-            ? day2Questions(locale)
-            : day1Questions(locale);
+    day === "day6"
+      ? day6Questions(locale)
+      : day === "day5"
+        ? day5Questions(locale)
+        : day === "day4"
+          ? day4Questions(locale)
+          : day === "day3"
+            ? day3Questions(locale)
+            : day === "day2"
+              ? day2Questions(locale)
+              : day1Questions(locale);
   const store = progressStore(day);
   const fullDeck = bank.map((_, index) => index);
   const [deck, setDeck] = useState<number[]>(fullDeck);
