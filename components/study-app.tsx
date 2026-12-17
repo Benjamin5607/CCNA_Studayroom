@@ -40,7 +40,7 @@ export function StudyApp({
   day = "day1",
   children,
 }: {
-  day?: "day1" | "day2" | "day3" | "day4" | "day5" | "day6";
+  day?: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7";
   children?: ReactNode;
 }) {
   const { locale } = useLocale();
@@ -54,6 +54,7 @@ export function StudyApp({
     day4: "/day/4/sheet",
     day5: "/day/5/sheet",
     day6: "/day/6/sheet",
+    day7: "/day/7/sheet",
   }[day];
   const store = progressStore(day);
   const seen = useSyncExternalStore(store.subscribe, store.getSeen, store.getServerSeen);
