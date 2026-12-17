@@ -1,4 +1,4 @@
-export type SheetDay = "1" | "2" | "3" | "4" | "5" | "6";
+export type SheetDay = "1" | "2" | "3" | "4" | "5" | "6" | "7";
 
 export type Lesson = {
   title: { ko: string; en: string };
@@ -324,6 +324,65 @@ export const lessons: Record<SheetDay, Lesson> = {
         ["Cost", "100 / 19 / 4 / 2"],
         ["RSTP", "1–2 sec, Discarding"],
         ["Access", "PortFast + BPDU Guard"],
+      ],
+    },
+  },
+  "7": {
+    title: { ko: "선을 묶고 이웃 명함을 읽기", en: "Bind the links, then read the badges" },
+    bullets: {
+      ko: [
+        "EtherChannel은 물리 선을 Port-Channel로 묶어 STP Block을 피하고 대역폭을 늘린다.",
+        "활성 멤버는 최대 8개. LACP는 백업 포함 최대 16개까지 지정할 수 있다.",
+        "LACP(802.3ad)는 active/passive. Active+Active·Active+Passive 성공, Passive+Passive 실패.",
+        "PAgP는 시스코 전용 desirable/auto. Desirable+Desirable·Desirable+Auto 성공, Auto+Auto 실패.",
+        "Static은 on+on만. 협상 메시지가 없다.",
+        "멤버는 Speed·Duplex, Access/Trunk, VLAN·Allowed·Native가 같아야 한다.",
+        "확인은 show etherchannel summary(SU, 멤버 P)와 show interfaces port-channel.",
+        "CDP는 시스코 전용. Hello 60초, Holdtime 180초. 기본 켜짐.",
+        "LLDP는 IEEE 802.1ab. Hello 30초, Holdtime 120초. lldp run 필요.",
+        "둘 다 Layer 2. 멀티캐스트는 CDP 01:00:0c:cc:cc:cc, LLDP 01:80:c2:00:00:0e.",
+        "show cdp neighbors는 요약, detail은 IP와 IOS 버전.",
+        "WAN·사용자 포트는 no cdp enable, no lldp transmit / receive.",
+        "channel-group 1 mode active 후 interface port-channel 1에 Trunk를 건다.",
+        "Capability R은 Router, S는 Switch다.",
+        "한 멤버가 끊겨도 남은 선으로 통신이 유지된다.",
+        "Passive+Passive와 Auto+Auto가 시험 함정이다.",
+        "전역 CDP 끄기는 no cdp run, 포트만은 no cdp enable.",
+        "명함은 편리하지만 모델·IP·OS를 노출한다.",
+      ],
+      en: [
+        "EtherChannel wraps physical links into a Port-Channel so STP will not block them and bandwidth grows.",
+        "Up to 8 active members. LACP can name up to 16 including backups.",
+        "LACP (802.3ad) uses active/passive. Active+Active and Active+Passive succeed; Passive+Passive fails.",
+        "PAgP is Cisco-only desirable/auto. Desirable+Desirable and Desirable+Auto succeed; Auto+Auto fails.",
+        "Static is on+on only. There is no negotiation packet.",
+        "Members need matching speed/duplex, access/trunk, and VLAN / allowed / native.",
+        "Verify with show etherchannel summary (SU, member P) and show interfaces port-channel.",
+        "CDP is Cisco-only. Hello 60s, Holdtime 180s. On by default.",
+        "LLDP is IEEE 802.1ab. Hello 30s, Holdtime 120s. Needs lldp run.",
+        "Both are Layer 2. Multicast is CDP 01:00:0c:cc:cc:cc and LLDP 01:80:c2:00:00:0e.",
+        "show cdp neighbors is the short list; detail adds IP and IOS version.",
+        "On WAN and user ports use no cdp enable and no lldp transmit / receive.",
+        "After channel-group 1 mode active, trunk under interface port-channel 1.",
+        "Capability R means Router; S means Switch.",
+        "If one member dies, the remaining links keep traffic up.",
+        "Passive+Passive and Auto+Auto are the exam traps.",
+        "Global CDP off is no cdp run; per-port is no cdp enable.",
+        "Badges are handy but leak model, IP, and OS.",
+      ],
+    },
+    rows: {
+      ko: [
+        ["LACP", "A+A / A+P 성공, P+P 실패"],
+        ["PAgP", "D+D / D+A 성공, A+A 실패"],
+        ["CDP", "60 / 180"],
+        ["LLDP", "30 / 120"],
+      ],
+      en: [
+        ["LACP", "A+A / A+P yes, P+P no"],
+        ["PAgP", "D+D / D+A yes, A+A no"],
+        ["CDP", "60 / 180"],
+        ["LLDP", "30 / 120"],
       ],
     },
   },
