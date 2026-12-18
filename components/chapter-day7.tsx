@@ -1,8 +1,10 @@
 "use client";
 
+import { CodeLab } from "@/components/code-lab";
 import { DiscoverBench, LacpBench, MatchBench, PagpQuick } from "@/components/day7-labs";
 import { Flashcards, Quiz } from "@/components/quiz-panel";
 import { Figure, Note } from "@/components/textbook";
+import { day7SwitchLab } from "@/lib/cli-labs/day7-switch";
 import { day7Chapter } from "@/lib/i18n/day7-chapter";
 import { useLocale } from "@/lib/locale";
 
@@ -116,6 +118,7 @@ export function ChapterDay7() {
         <h2 className="text-3xl font-bold">{c.cliTitle}</h2>
         <p className="max-w-2xl leading-8">{c.cliBody}</p>
         <pre className="overflow-x-auto rounded-2xl bg-paper px-4 py-4 text-sm leading-7 ring-1 ring-foreground/10">{c.commands}</pre>
+        <CodeLab spec={day7SwitchLab} />
         <div className="grid gap-3 sm:grid-cols-2">
           {c.cliCards.map(([title, body]) => (
             <div key={title} className="rounded-2xl bg-paper px-4 py-3 ring-1 ring-foreground/10">

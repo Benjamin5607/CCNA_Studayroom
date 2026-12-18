@@ -1,4 +1,4 @@
-export type SheetDay = "1" | "2" | "3" | "4" | "5" | "6" | "7";
+export type SheetDay = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8";
 
 export type Lesson = {
   title: { ko: string; en: string };
@@ -383,6 +383,65 @@ export const lessons: Record<SheetDay, Lesson> = {
         ["PAgP", "D+D / D+A yes, A+A no"],
         ["CDP", "60 / 180"],
         ["LLDP", "30 / 120"],
+      ],
+    },
+  },
+  "8": {
+    title: { ko: "공기 속 도로와 교장 안테나", en: "Roads in the air and the principal antenna" },
+    bullets: {
+      ko: [
+        "2.4 GHz는 멀리 가지만 비중첩 채널은 1·6·11뿐. 다른 번호는 간섭.",
+        "5 GHz는 빠르고 짧게, 비중첩 채널이 많다. 40/80/160 MHz 본딩.",
+        "6 GHz(Wi-Fi 6E/7)는 깨끗한 초고속 대역이다.",
+        "Autonomous AP는 개별 설정. Lightweight AP는 WLC 두뇌에 따른다.",
+        "CAPWAP Control은 UDP 5246, Data는 UDP 5247.",
+        "Split-MAC: AP는 Beacon·ACK·암호, WLC는 인증·로밍·RF 튜닝.",
+        "Centralized는 본사 DC로 터널. 엔터프라이즈 표준.",
+        "FlexConnect는 WAN 끊기면 Standalone 로컬 스위칭으로 지사가 산다.",
+        "Cloud(Meraki)는 웹 대시보드로 WLC를 관리한다.",
+        "WPA2(AES-CCMP)는 오래 썼지만 오프라인 사전에 약하다.",
+        "WPA3는 SAE(Dragonfly)로 추측·엿듣기를 막는다.",
+        "Personal(PSK)은 비밀번호 하나. Enterprise는 802.1X+RADIUS.",
+        "접속 순서: Scanning → Authentication → Association.",
+        "show ap summary / show client summary / show wlan summary가 WLC 단골.",
+        "show ap config general로 CAPWAP 상태를 본다.",
+        "show client detail은 RSSI·인증·IP 트러블슈팅.",
+        "회사 WLAN은 WPA3-Enterprise가 권장 답안이다.",
+        "코드랩에서 명령을 실행하면 출력과 토폴로지 그림이 같이 바뀐다.",
+      ],
+      en: [
+        "2.4 GHz travels far but only non-overlapping channels 1, 6, and 11. Others interfere.",
+        "5 GHz is fast and short with many non-overlapping channels and 40/80/160 bonding.",
+        "6 GHz (Wi-Fi 6E/7) is the clean high-speed band.",
+        "Autonomous APs are configured one by one. Lightweight APs follow the WLC brain.",
+        "CAPWAP Control is UDP 5246; Data is UDP 5247.",
+        "Split-MAC: AP does beacons, ACKs, crypto; WLC does auth, roaming, RF tuning.",
+        "Centralized tunnels everything to the HQ DC. Enterprise standard.",
+        "FlexConnect keeps a branch alive with Standalone local switching if WAN dies.",
+        "Cloud (Meraki) manages the WLC from a web dashboard.",
+        "WPA2 (AES-CCMP) is common but weak to offline dictionary attacks.",
+        "WPA3 uses SAE (Dragonfly) to block guessing and eavesdropping.",
+        "Personal (PSK) shares one password. Enterprise needs 802.1X plus RADIUS.",
+        "Join order: Scanning → Authentication → Association.",
+        "show ap summary, show client summary, and show wlan summary are WLC favorites.",
+        "show ap config general shows CAPWAP state.",
+        "show client detail troubleshoots RSSI, auth, and IP.",
+        "Corporate WLANs should answer WPA3-Enterprise.",
+        "In the Code Lab, each command updates both the CLI output and the topology panel.",
+      ],
+    },
+    rows: {
+      ko: [
+        ["2.4 GHz", "1 · 6 · 11"],
+        ["CAPWAP", "5246 / 5247"],
+        ["FlexConnect", "Standalone 생존"],
+        ["보안", "WPA3 · Enterprise"],
+      ],
+      en: [
+        ["2.4 GHz", "1 · 6 · 11"],
+        ["CAPWAP", "5246 / 5247"],
+        ["FlexConnect", "Standalone survival"],
+        ["Security", "WPA3 · Enterprise"],
       ],
     },
   },

@@ -20,7 +20,7 @@ export type ShellCopy = {
     bank: string;
     notes: string;
   };
-  days: { id: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7"; href: string; label: string }[];
+  days: { id: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8"; href: string; label: string }[];
   day1: { kicker: string; short: string; title: string; sections: Section[] };
   day2: { kicker: string; short: string; title: string; sections: Section[] };
   day3: { kicker: string; short: string; title: string; sections: Section[] };
@@ -28,6 +28,7 @@ export type ShellCopy = {
   day5: { kicker: string; short: string; title: string; sections: Section[] };
   day6: { kicker: string; short: string; title: string; sections: Section[] };
   day7: { kicker: string; short: string; title: string; sections: Section[] };
+  day8: { kicker: string; short: string; title: string; sections: Section[] };
   quiz: {
     front: string;
     back: string;
@@ -72,6 +73,7 @@ const ko: ShellCopy = {
     { id: "day5", href: "/day/5", label: "5일차" },
     { id: "day6", href: "/day/6", label: "6일차" },
     { id: "day7", href: "/day/7", label: "7일차" },
+    { id: "day8", href: "/day/8", label: "8일차" },
   ],
   day1: {
     kicker: "1일차 교재",
@@ -165,6 +167,19 @@ const ko: ShellCopy = {
       { id: "quiz", label: "7일차 퀴즈" },
     ],
   },
+  day8: {
+    kicker: "8일차 교재",
+    short: "8일차",
+    title: "CCNA 200-301 8일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "rf", label: "주파수" },
+      { id: "arch", label: "AP와 WLC" },
+      { id: "sec", label: "무선 보안" },
+      { id: "cli", label: "WLC 명령" },
+      { id: "quiz", label: "8일차 퀴즈" },
+    ],
+  },
   quiz: {
     front: "앞면",
     back: "뒷면",
@@ -178,9 +193,11 @@ const ko: ShellCopy = {
     wrongOnly: "오답만 다시",
     best: (best, total) => `이 브라우저에서 가장 높았던 점수 ${best} / ${total}`,
     score: (day) =>
-      day === "day7"
-        ? "7일차 점수"
-        : day === "day6"
+      day === "day8"
+        ? "8일차 점수"
+        : day === "day7"
+          ? "7일차 점수"
+          : day === "day6"
           ? "6일차 점수"
           : day === "day5"
             ? "5일차 점수"
@@ -192,19 +209,21 @@ const ko: ShellCopy = {
                   ? "2일차 점수"
                   : "1일차 점수",
     perfect: (day) =>
-      day === "day7"
-        ? "이번 라운드를 모두 맞혔다. Active+Passive는 묶이고, Passive+Passive와 Auto+Auto는 실패, CDP 60/180·LLDP 30/120만 내일 한 번 더 말하면 된다."
-        : day === "day6"
-          ? "이번 라운드를 모두 맞혔다. 작은 BID가 Root, Discarding, Access에만 PortFast·BPDU Guard만 내일 한 번 더 말하면 된다."
-          : day === "day5"
-            ? "이번 라운드를 모두 맞혔다. auto+auto는 Access, encapsulation dot1q 먼저, ip routing만 내일 한 번 더 말하면 된다."
-            : day === "day4"
-              ? "이번 라운드를 모두 맞혔다. :: 는 한 번, FE80은 같은 선, ipv6 unicast-routing만 내일 한 번 더 말하면 된다."
-              : day === "day3"
-                ? "이번 라운드를 모두 맞혔다. 172.16~172.31, /26의 64, no shutdown만 내일 한 번 더 말하면 된다."
-                : day === "day2"
-                  ? "이번 라운드를 모두 맞혔다. 64~1518, 게이트웨이 MAC, 300초만 내일 한 번 더 말하면 된다."
-                  : "이번 라운드를 모두 맞혔다. 도메인 개수와 PDU 이름만 내일 한 번 더 말하면 된다.",
+      day === "day8"
+        ? "이번 라운드를 모두 맞혔다. 1·6·11, CAPWAP 5246/5247, FlexConnect Standalone, WPA3·Enterprise만 내일 한 번 더 말하면 된다."
+        : day === "day7"
+          ? "이번 라운드를 모두 맞혔다. Active+Passive는 묶이고, Passive+Passive와 Auto+Auto는 실패, CDP 60/180·LLDP 30/120만 내일 한 번 더 말하면 된다."
+          : day === "day6"
+            ? "이번 라운드를 모두 맞혔다. 작은 BID가 Root, Discarding, Access에만 PortFast·BPDU Guard만 내일 한 번 더 말하면 된다."
+            : day === "day5"
+              ? "이번 라운드를 모두 맞혔다. auto+auto는 Access, encapsulation dot1q 먼저, ip routing만 내일 한 번 더 말하면 된다."
+              : day === "day4"
+                ? "이번 라운드를 모두 맞혔다. :: 는 한 번, FE80은 같은 선, ipv6 unicast-routing만 내일 한 번 더 말하면 된다."
+                : day === "day3"
+                  ? "이번 라운드를 모두 맞혔다. 172.16~172.31, /26의 64, no shutdown만 내일 한 번 더 말하면 된다."
+                  : day === "day2"
+                    ? "이번 라운드를 모두 맞혔다. 64~1518, 게이트웨이 MAC, 300초만 내일 한 번 더 말하면 된다."
+                    : "이번 라운드를 모두 맞혔다. 도메인 개수와 PDU 이름만 내일 한 번 더 말하면 된다.",
     again: "틀린 문항의 해설이 오늘 장의 핵심이다. 오답만 다시 풀면 그 문장이 남는다.",
   },
 };
@@ -235,6 +254,7 @@ const en: ShellCopy = {
     { id: "day5", href: "/day/5", label: "Day 5" },
     { id: "day6", href: "/day/6", label: "Day 6" },
     { id: "day7", href: "/day/7", label: "Day 7" },
+    { id: "day8", href: "/day/8", label: "Day 8" },
   ],
   day1: {
     kicker: "Day 1 notes",
@@ -328,6 +348,19 @@ const en: ShellCopy = {
       { id: "quiz", label: "Day 7 quiz" },
     ],
   },
+  day8: {
+    kicker: "Day 8 notes",
+    short: "Day 8",
+    title: "CCNA 200-301 Day 8",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "rf", label: "RF bands" },
+      { id: "arch", label: "AP and WLC" },
+      { id: "sec", label: "Wireless security" },
+      { id: "cli", label: "WLC commands" },
+      { id: "quiz", label: "Day 8 quiz" },
+    ],
+  },
   quiz: {
     front: "Front",
     back: "Back",
@@ -341,33 +374,37 @@ const en: ShellCopy = {
     wrongOnly: "Retry missed",
     best: (best, total) => `Best score in this browser: ${best} / ${total}`,
     score: (day) =>
-      day === "day7"
-        ? "Day 7 score"
-        : day === "day6"
-          ? "Day 6 score"
-          : day === "day5"
-            ? "Day 5 score"
-            : day === "day4"
-              ? "Day 4 score"
-              : day === "day3"
-                ? "Day 3 score"
-                : day === "day2"
-                  ? "Day 2 score"
-                  : "Day 1 score",
+      day === "day8"
+        ? "Day 8 score"
+        : day === "day7"
+          ? "Day 7 score"
+          : day === "day6"
+            ? "Day 6 score"
+            : day === "day5"
+              ? "Day 5 score"
+              : day === "day4"
+                ? "Day 4 score"
+                : day === "day3"
+                  ? "Day 3 score"
+                  : day === "day2"
+                    ? "Day 2 score"
+                    : "Day 1 score",
     perfect: (day) =>
-      day === "day7"
-        ? "You got this round. Say Active+Passive bundles, Passive+Passive and Auto+Auto fail, and CDP 60/180 with LLDP 30/120 once more tomorrow."
-        : day === "day6"
-          ? "You got this round. Say lowest BID is Root, Discarding, and PortFast with BPDU Guard only on access once more tomorrow."
-          : day === "day5"
-            ? "You got this round. Say auto+auto stays Access, encapsulation dot1q first, and ip routing once more tomorrow."
-            : day === "day4"
-              ? "You got this round. Say :: once, FE80 stays on the link, and ipv6 unicast-routing once more tomorrow."
-              : day === "day3"
-                ? "You got this round. Say 172.16–172.31, a /26 block of 64, and no shutdown once more tomorrow."
-                : day === "day2"
-                  ? "You got this round. Say 64–1518, gateway MAC, and 300 seconds once more tomorrow."
-                  : "You got this round. Say the domain counts and PDU names once more tomorrow.",
+      day === "day8"
+        ? "You got this round. Say 1-6-11, CAPWAP 5246/5247, FlexConnect Standalone, and WPA3 Enterprise once more tomorrow."
+        : day === "day7"
+          ? "You got this round. Say Active+Passive bundles, Passive+Passive and Auto+Auto fail, and CDP 60/180 with LLDP 30/120 once more tomorrow."
+          : day === "day6"
+            ? "You got this round. Say lowest BID is Root, Discarding, and PortFast with BPDU Guard only on access once more tomorrow."
+            : day === "day5"
+              ? "You got this round. Say auto+auto stays Access, encapsulation dot1q first, and ip routing once more tomorrow."
+              : day === "day4"
+                ? "You got this round. Say :: once, FE80 stays on the link, and ipv6 unicast-routing once more tomorrow."
+                : day === "day3"
+                  ? "You got this round. Say 172.16–172.31, a /26 block of 64, and no shutdown once more tomorrow."
+                  : day === "day2"
+                    ? "You got this round. Say 64–1518, gateway MAC, and 300 seconds once more tomorrow."
+                    : "You got this round. Say the domain counts and PDU names once more tomorrow.",
     again: "The explanation on a miss is today's point. Retry only those and the sentence sticks.",
   },
 };
