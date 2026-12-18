@@ -21,6 +21,10 @@ export function promptFor(device: DeviceRuntime): string {
       return `${host}(config-vlan)#`;
     case "config-router":
       return `${host}(config-router)#`;
+    case "config-line":
+      return `${host}(config-line)#`;
+    case "config-dhcp":
+      return `${host}(dhcp-config)#`;
   }
 }
 
@@ -33,6 +37,9 @@ function ensureIface(config: DeviceConfig, name: string) {
 
 function renderRunningConfig(config: DeviceConfig): string {
   const lines = ["Building configuration...", "", "Current configuration:", "!", `hostname ${config.hostname}`, "!"];
+  if (config.domainName) lines.push(`ip domain-name ${config.domainName}`, "!");
+  if (config.username) lines.push(`username ${config.username.name} secret ${config.username.secret}`, "!");
+  if (config.rsaBits) lines.push(`! RSA key pair configured (${config.rsaBits} bits)`, "!");
   const vlanIds = Object.keys(config.vlans)
     .map(Number)
     .sort((a, b) => a - b);
@@ -45,7 +52,12 @@ function renderRunningConfig(config: DeviceConfig): string {
   for (const [name, iface] of Object.entries(config.interfaces)) {
     lines.push(`interface ${name}`);
     if (iface.description) lines.push(` description ${iface.description}`);
+    if (iface.encapsulationVlan != null) lines.push(` encapsulation dot1Q ${iface.encapsulationVlan}`);
     if (iface.ip && iface.mask) lines.push(` ip address ${iface.ip} ${iface.mask}`);
+    if (iface.natSide) lines.push(` ip nat ${iface.natSide}`);
+    if (iface.helperAddress) lines.push(` ip helper-address ${iface.helperAddress}`);
+    if (iface.accessGroupIn) lines.push(` ip access-group ${iface.accessGroupIn} in`);
+    if (iface.accessGroupOut) lines.push(` ip access-group ${iface.accessGroupOut} out`);
     if (iface.mode === "access") {
       lines.push(` switchport mode access`);
       if (iface.accessVlan) lines.push(` switchport access vlan ${iface.accessVlan}`);
@@ -62,13 +74,45 @@ function renderRunningConfig(config: DeviceConfig): string {
     lines.push("!");
   }
   for (const route of config.staticRoutes) {
-    lines.push(`ip route ${route.network} ${route.mask} ${route.nextHop}`);
+    const ad = route.ad != null ? ` ${route.ad}` : "";
+    lines.push(`ip route ${route.network} ${route.mask} ${route.nextHop}${ad}`);
   }
   if (config.ospf) {
     lines.push(`router ospf ${config.ospf.processId}`);
     if (config.ospf.routerId) lines.push(` router-id ${config.ospf.routerId}`);
     for (const net of config.ospf.networks) lines.push(` network ${net}`);
     for (const p of config.ospf.passiveInterfaces) lines.push(` passive-interface ${p}`);
+    lines.push("!");
+  }
+  for (const [name, entries] of Object.entries(config.acls || {})) {
+    for (const e of entries) {
+      if (/^\d+$/.test(name) && Number(name) < 100) {
+        lines.push(`access-list ${name} ${e.action} ${e.source}${e.sourceWildcard ? ` ${e.sourceWildcard}` : ""}`);
+      } else {
+        lines.push(
+          `access-list ${name} ${e.action} ${e.protocol} ${e.source}${e.sourceWildcard ? ` ${e.sourceWildcard}` : ""} ${e.destination || "any"}${e.destinationWildcard ? ` ${e.destinationWildcard}` : ""}${e.port ? ` eq ${e.port}` : ""}`,
+        );
+      }
+    }
+  }
+  if (config.nat?.insideSource) {
+    const n = config.nat.insideSource;
+    lines.push(`ip nat inside source list ${n.list} interface ${n.interface}${n.overload ? " overload" : ""}`);
+  }
+  if (config.dhcp) {
+    for (const ex of config.dhcp.excluded) lines.push(`ip dhcp excluded-address ${ex}`);
+    for (const [pool, p] of Object.entries(config.dhcp.pools)) {
+      lines.push(`ip dhcp pool ${pool}`);
+      lines.push(` network ${p.network} ${p.mask}`);
+      if (p.defaultRouter) lines.push(` default-router ${p.defaultRouter}`);
+      if (p.dnsServer) lines.push(` dns-server ${p.dnsServer}`);
+      lines.push("!");
+    }
+  }
+  if (config.vty) {
+    lines.push("line vty 0 4");
+    if (config.vty.loginLocal) lines.push(" login local");
+    if (config.vty.transportInput) lines.push(` transport input ${config.vty.transportInput}`);
     lines.push("!");
   }
   lines.push("end");
@@ -114,7 +158,8 @@ function renderIpRoute(config: DeviceConfig): string {
     }
   }
   for (const route of config.staticRoutes) {
-    lines.push(`S    ${route.network}/${maskToPrefix(route.mask)} [1/0] via ${route.nextHop}`);
+    const ad = route.ad ?? 1;
+    lines.push(`S    ${route.network}/${maskToPrefix(route.mask)} [${ad}/0] via ${route.nextHop}`);
   }
   if (config.ospf) {
     for (const net of config.ospf.networks) {
@@ -221,7 +266,13 @@ export function execLine(device: DeviceRuntime, raw: string): ExecResult {
     return { device: { ...next, mode: "user", context: undefined }, output: "" };
   }
   if (head === "exit") {
-    if (next.mode === "config-if" || next.mode === "config-vlan" || next.mode === "config-router") {
+    if (
+      next.mode === "config-if" ||
+      next.mode === "config-vlan" ||
+      next.mode === "config-router" ||
+      next.mode === "config-line" ||
+      next.mode === "config-dhcp"
+    ) {
       return { device: { ...next, mode: "config", context: undefined }, output: "" };
     }
     if (next.mode === "config") return { device: { ...next, mode: "priv", context: undefined }, output: "" };
@@ -323,18 +374,158 @@ export function execLine(device: DeviceRuntime, raw: string): ExecResult {
       iface.channelGroup = { id, mode };
       return { device: next, output: "" };
     }
+    if (head === "encapsulation" && cmd[1] === "dot1q") {
+      iface.encapsulationVlan = Number(originalArgs[2]);
+      return { device: next, output: "" };
+    }
+    if (head === "ip" && cmd[1] === "nat" && (cmd[2] === "inside" || cmd[2] === "outside")) {
+      iface.natSide = cmd[2] as "inside" | "outside";
+      return { device: next, output: "" };
+    }
+    if (head === "ip" && cmd[1] === "helper-address") {
+      iface.helperAddress = originalArgs[2];
+      return { device: next, output: "" };
+    }
+    if (head === "ip" && cmd[1] === "access-group") {
+      const list = originalArgs[2];
+      const dir = (originalArgs[3] || "in").toLowerCase();
+      if (dir === "out") iface.accessGroupOut = list;
+      else iface.accessGroupIn = list;
+      return { device: next, output: "" };
+    }
   }
 
   if (head === "ip" && cmd[1] === "route" && next.mode === "config") {
     const network = originalArgs[2];
     const mask = originalArgs[3];
     const nextHop = originalArgs[4];
+    const adTok = originalArgs[5];
     if (!network || !mask || !nextHop) return { device, output: "% Incomplete command." };
+    const ad = adTok && /^\d+$/.test(adTok) ? Number(adTok) : undefined;
     config.staticRoutes = config.staticRoutes.filter(
       (r) => !(r.network === network && r.mask === mask && r.nextHop === nextHop),
     );
-    config.staticRoutes.push({ network, mask, nextHop });
+    config.staticRoutes.push({ network, mask, nextHop, ad });
     return { device: next, output: "" };
+  }
+
+  if (head === "ip" && cmd[1] === "domain-name" && next.mode === "config") {
+    config.domainName = originalArgs[2];
+    return { device: next, output: "" };
+  }
+
+  if (head === "username" && next.mode === "config") {
+    const name = originalArgs[1];
+    const secretIdx = cmd.indexOf("secret");
+    const secret = secretIdx >= 0 ? originalArgs[secretIdx + 1] : originalArgs[3];
+    if (!name || !secret) return { device, output: "% Incomplete command." };
+    config.username = { name, secret };
+    return { device: next, output: "" };
+  }
+
+  if (head === "crypto" && cmd[1] === "key" && cmd[2] === "generate" && cmd[3] === "rsa" && next.mode === "config") {
+    const bits = Number(originalArgs[4] || 1024);
+    config.rsaBits = Number.isFinite(bits) ? bits : 1024;
+    return { device: next, output: `The name for the keys will be: ${config.hostname}.${config.domainName || "local"}\n% Generating ${config.rsaBits} bit RSA keys ...[OK]` };
+  }
+
+  if (head === "line" && next.mode === "config") {
+    // line vty 0 4
+    return { device: { ...next, mode: "config-line", context: originalArgs.slice(1).join(" ") }, output: "" };
+  }
+
+  if (next.mode === "config-line") {
+    if (head === "login" && cmd[1] === "local") {
+      config.vty = { ...(config.vty || {}), loginLocal: true };
+      return { device: next, output: "" };
+    }
+    if (head === "transport" && cmd[1] === "input") {
+      config.vty = { ...(config.vty || {}), transportInput: originalArgs.slice(2).join(" ") };
+      return { device: next, output: "" };
+    }
+    if (head === "password") {
+      config.vty = { ...(config.vty || {}), password: originalArgs[1] };
+      return { device: next, output: "" };
+    }
+  }
+
+  if (head === "access-list" && next.mode === "config") {
+    const list = originalArgs[1];
+    if (!list) return { device, output: "% Incomplete command." };
+    config.acls = config.acls || {};
+    config.acls[list] = config.acls[list] || [];
+    const action = (cmd[2] === "deny" ? "deny" : "permit") as "permit" | "deny";
+    // Standard: access-list 10 permit 192.168.1.0 0.0.0.255
+    // Extended: access-list 100 deny tcp any host 10.0.0.5 eq 80
+    if (/^\d+$/.test(list) && Number(list) < 100) {
+      config.acls[list].push({
+        action,
+        protocol: "ip",
+        source: originalArgs[3] || "any",
+        sourceWildcard: originalArgs[4],
+      });
+    } else {
+      const protocol = originalArgs[3] || "ip";
+      config.acls[list].push({
+        action,
+        protocol,
+        source: originalArgs[4] || "any",
+        sourceWildcard: originalArgs[5]?.includes(".") ? originalArgs[5] : undefined,
+        destination: originalArgs.includes("host")
+          ? originalArgs[originalArgs.indexOf("host") + 1]
+          : originalArgs[6] || "any",
+        port: cmd.includes("eq") ? originalArgs[cmd.indexOf("eq") + 1] : undefined,
+      });
+    }
+    return { device: next, output: "" };
+  }
+
+  if (head === "ip" && cmd[1] === "nat" && cmd[2] === "inside" && cmd[3] === "source" && next.mode === "config") {
+    // ip nat inside source list 1 interface g0/1 overload
+    const listIdx = cmd.indexOf("list");
+    const ifIdx = cmd.indexOf("interface");
+    const list = listIdx >= 0 ? originalArgs[listIdx + 1] : "";
+    const ifaceName = ifIdx >= 0 ? expandInterface(originalArgs[ifIdx + 1] || "") : "";
+    config.nat = {
+      insideSource: { list, interface: ifaceName, overload: cmd.includes("overload") },
+    };
+    return { device: next, output: "" };
+  }
+
+  if (head === "ip" && cmd[1] === "dhcp" && cmd[2] === "excluded-address" && next.mode === "config") {
+    config.dhcp = config.dhcp || { excluded: [], pools: {} };
+    const range = originalArgs.slice(3).join(" ");
+    if (!config.dhcp.excluded.includes(range)) config.dhcp.excluded.push(range);
+    return { device: next, output: "" };
+  }
+
+  if (head === "ip" && cmd[1] === "dhcp" && cmd[2] === "pool" && next.mode === "config") {
+    const pool = originalArgs[3];
+    if (!pool) return { device, output: "% Incomplete command." };
+    config.dhcp = config.dhcp || { excluded: [], pools: {} };
+    config.dhcp.pools[pool] = config.dhcp.pools[pool] || { network: "", mask: "" };
+    return { device: { ...next, mode: "config-dhcp", context: pool }, output: "" };
+  }
+
+  if (next.mode === "config-dhcp" && next.context) {
+    config.dhcp = config.dhcp || { excluded: [], pools: {} };
+    const pool = config.dhcp.pools[next.context] || { network: "", mask: "" };
+    if (head === "network") {
+      pool.network = originalArgs[1] || "";
+      pool.mask = originalArgs[2] || "";
+      config.dhcp.pools[next.context] = pool;
+      return { device: next, output: "" };
+    }
+    if (head === "default-router") {
+      pool.defaultRouter = originalArgs[1];
+      config.dhcp.pools[next.context] = pool;
+      return { device: next, output: "" };
+    }
+    if (head === "dns-server") {
+      pool.dnsServer = originalArgs[1];
+      config.dhcp.pools[next.context] = pool;
+      return { device: next, output: "" };
+    }
   }
 
   if (head === "router" && cmd[1] === "ospf" && next.mode === "config") {

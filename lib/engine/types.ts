@@ -9,19 +9,50 @@ export type InterfaceConfig = {
   nativeVlan?: number;
   allowedVlans?: string;
   description?: string;
+  encapsulationVlan?: number;
+  natSide?: "inside" | "outside";
+  helperAddress?: string;
+  accessGroupIn?: string;
+  accessGroupOut?: string;
   channelGroup?: { id: number; mode: "active" | "passive" | "on" };
+};
+
+export type AclEntry = {
+  seq?: number;
+  action: "permit" | "deny";
+  protocol: string;
+  source: string;
+  sourceWildcard?: string;
+  destination?: string;
+  destinationWildcard?: string;
+  port?: string;
 };
 
 export type DeviceConfig = {
   hostname: string;
+  domainName?: string;
+  username?: { name: string; secret: string };
+  rsaBits?: number;
+  vty?: { transportInput?: string; loginLocal?: boolean; password?: string };
   vlans: Record<number, { name: string }>;
   interfaces: Record<string, InterfaceConfig>;
-  staticRoutes: Array<{ network: string; mask: string; nextHop: string }>;
+  staticRoutes: Array<{ network: string; mask: string; nextHop: string; ad?: number }>;
   ospf?: {
     processId: number;
     routerId?: string;
     networks: string[];
     passiveInterfaces: string[];
+  };
+  acls?: Record<string, AclEntry[]>;
+  nat?: {
+    insideSource?: { list: string; interface: string; overload: boolean };
+  };
+  dhcp?: {
+    excluded: string[];
+    pools: Record<
+      string,
+      { network: string; mask: string; defaultRouter?: string; dnsServer?: string }
+    >;
   };
 };
 
@@ -31,7 +62,9 @@ export type IosMode =
   | "config"
   | "config-if"
   | "config-vlan"
-  | "config-router";
+  | "config-router"
+  | "config-line"
+  | "config-dhcp";
 
 export type DeviceRuntime = {
   id: string;
@@ -39,7 +72,7 @@ export type DeviceRuntime = {
   running: DeviceConfig;
   startup: DeviceConfig;
   mode: IosMode;
-  /** Active interface / vlan / ospf context for sub-modes */
+  /** Active interface / vlan / ospf / line / pool context for sub-modes */
   context?: string;
 };
 
@@ -57,18 +90,34 @@ export type LabLink = {
   targetInt: string;
 };
 
+export type WalkthroughStep = {
+  deviceId: string;
+  command: string;
+  explanation: string;
+  explanationEn?: string;
+};
+
 export type LabTask = {
   id: number;
+  /** Korean (or default) description */
   description: string;
+  /** English exam stem — preferred in Exam mode */
+  descriptionEn?: string;
   deviceId: string;
   /** JS-like assertion against DeviceConfig, e.g. "vlans.10.name === 'Sales'" */
   assertionPath: string;
+  walkthrough?: WalkthroughStep[];
 };
+
+export type StudyMode = "guided" | "exam";
 
 export type LabScenario = {
   id: string;
   title: string;
+  /** Pattern bank label, e.g. "VLAN & Trunking" */
+  pattern?: string;
   description: string;
+  descriptionEn?: string;
   devices: LabDevice[];
   links: LabLink[];
   tasks: LabTask[];
@@ -100,7 +149,7 @@ export function emptyConfig(hostname: string, type: DeviceType): DeviceConfig {
           "GigabitEthernet0/1": { shutdown: false, mode: "access", accessVlan: 1 },
           "GigabitEthernet0/2": { shutdown: false, mode: "access", accessVlan: 1 },
           "GigabitEthernet0/3": { shutdown: false, mode: "access", accessVlan: 1 },
-          "Vlan1": { shutdown: true },
+          Vlan1: { shutdown: true },
         }
       : {
           "GigabitEthernet0/0": { shutdown: true },
@@ -111,5 +160,7 @@ export function emptyConfig(hostname: string, type: DeviceType): DeviceConfig {
     vlans: { 1: { name: "default" } },
     interfaces,
     staticRoutes: [],
+    acls: {},
+    dhcp: { excluded: [], pools: {} },
   };
 }

@@ -20,12 +20,12 @@
   {
     "name": "exit",
     "help": "Exit from the current mode",
-    "modes": ["user", "priv", "config", "config-if", "config-vlan", "config-router"]
+    "modes": ["user", "priv", "config", "config-if", "config-vlan", "config-router", "config-line", "config-dhcp"]
   },
   {
     "name": "end",
     "help": "Exit to privileged EXEC",
-    "modes": ["config", "config-if", "config-vlan", "config-router"]
+    "modes": ["config", "config-if", "config-vlan", "config-router", "config-line", "config-dhcp"]
   },
   {
     "name": "write",
@@ -71,12 +71,103 @@
     "modes": ["config", "config-if", "config-router"],
     "children": [
       { "name": "address", "help": "Set the IP address of an interface", "modes": ["config-if"] },
+      { "name": "route", "help": "Establish static routes", "modes": ["config"] },
+      { "name": "domain-name", "help": "Configure IP domain name", "modes": ["config"] },
       {
-        "name": "route",
-        "help": "Establish static routes",
-        "modes": ["config"]
+        "name": "nat",
+        "help": "NAT configuration",
+        "children": [
+          { "name": "inside", "help": "Inside interface / source" },
+          { "name": "outside", "help": "Outside interface" }
+        ]
+      },
+      { "name": "helper-address", "help": "DHCP relay helper", "modes": ["config-if"] },
+      {
+        "name": "access-group",
+        "help": "Apply ACL to interface",
+        "modes": ["config-if"]
+      },
+      {
+        "name": "dhcp",
+        "help": "DHCP server commands",
+        "modes": ["config"],
+        "children": [
+          { "name": "excluded-address", "help": "Exclude addresses from pools" },
+          { "name": "pool", "help": "Configure DHCP address pool" }
+        ]
       }
     ]
+  },
+  {
+    "name": "encapsulation",
+    "help": "Set encapsulation for subinterface",
+    "modes": ["config-if"],
+    "children": [{ "name": "dot1Q", "help": "IEEE 802.1Q" }]
+  },
+  {
+    "name": "access-list",
+    "help": "Named or numbered ACL",
+    "modes": ["config"]
+  },
+  {
+    "name": "username",
+    "help": "Establish local user name",
+    "modes": ["config"]
+  },
+  {
+    "name": "crypto",
+    "help": "Encryption module",
+    "modes": ["config"],
+    "children": [
+      {
+        "name": "key",
+        "help": "Key management",
+        "children": [
+          {
+            "name": "generate",
+            "help": "Generate keys",
+            "children": [{ "name": "rsa", "help": "Generate RSA keys" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "line",
+    "help": "Configure a terminal line",
+    "modes": ["config"]
+  },
+  {
+    "name": "login",
+    "help": "Enable password checking",
+    "modes": ["config-line"],
+    "children": [{ "name": "local", "help": "Local username authentication" }]
+  },
+  {
+    "name": "transport",
+    "help": "Define transport protocols",
+    "modes": ["config-line"],
+    "children": [{ "name": "input", "help": "Incoming protocols" }]
+  },
+  {
+    "name": "password",
+    "help": "Set a password",
+    "modes": ["config-line"]
+  },
+  {
+    "name": "network",
+    "help": "Network number and mask",
+    "modes": ["config-dhcp", "config-router"]
+  },
+  {
+    "name": "default-router",
+    "help": "Default routers for pool",
+    "modes": ["config-dhcp"]
+  },
+  {
+    "name": "dns-server",
+    "help": "DNS servers for pool",
+    "modes": ["config-dhcp"]
   },
   {
     "name": "no",
@@ -143,11 +234,6 @@
     "help": "Enable a routing process",
     "modes": ["config"],
     "children": [{ "name": "ospf", "help": "Open Shortest Path First (OSPF)" }]
-  },
-  {
-    "name": "network",
-    "help": "Enable routing on an IP network",
-    "modes": ["config-router"]
   },
   {
     "name": "router-id",

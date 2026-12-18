@@ -68,6 +68,26 @@ describe("iosStateMachine", () => {
   });
 });
 
+describe("exam commands", () => {
+  it("configures RoaS subinterface and PAT", () => {
+    let d = createDeviceRuntime("R1", "router", emptyConfig("R1", "router"));
+    d = execLine(d, "en").device;
+    d = execLine(d, "conf t").device;
+    d = execLine(d, "int g0/0.10").device;
+    d = execLine(d, "encapsulation dot1Q 10").device;
+    d = execLine(d, "ip address 192.168.10.1 255.255.255.0").device;
+    d = execLine(d, "no sh").device;
+    d = execLine(d, "exit").device;
+    d = execLine(d, "int g0/1").device;
+    d = execLine(d, "ip nat outside").device;
+    d = execLine(d, "exit").device;
+    d = execLine(d, "access-list 1 permit 192.168.1.0 0.0.0.255").device;
+    d = execLine(d, "ip nat inside source list 1 interface g0/1 overload").device;
+    expect(d.running.interfaces["GigabitEthernet0/0.10"].encapsulationVlan).toBe(10);
+    expect(d.running.nat?.insideSource?.overload).toBe(true);
+  });
+});
+
 describe("grader", () => {
   it("scores vlan task and flags missing save", () => {
     const scenario: LabScenario = {
