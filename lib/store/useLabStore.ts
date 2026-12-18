@@ -20,7 +20,6 @@ type LabState = {
   saveWarning?: string;
   score?: number;
   timerEndsAt: number | null;
-  llm: { baseUrl: string; apiKey: string; model: string };
   loadLab: (lab: LabScenario) => void;
   selectDevice: (id: string) => void;
   runCommand: (raw: string) => { output: string; prompt: string };
@@ -29,7 +28,6 @@ type LabState = {
   importLab: (lab: LabScenario) => void;
   startTimer: (minutes?: number) => void;
   clearTimer: () => void;
-  setLlm: (partial: Partial<LabState["llm"]>) => void;
   getActiveDevice: () => DeviceRuntime | null;
   getActiveLab: () => LabScenario | null;
   getPrompt: () => string;
@@ -68,11 +66,6 @@ export const useLabStore = create<LabState>()(
       saveWarning: undefined,
       score: undefined,
       timerEndsAt: null,
-      llm: {
-        baseUrl: "",
-        apiKey: "",
-        model: "gpt-4o-mini",
-      },
       loadLab: (lab) => {
         set({
           activeLabId: lab.id,
@@ -129,7 +122,6 @@ export const useLabStore = create<LabState>()(
       },
       startTimer: (minutes = 8) => set({ timerEndsAt: Date.now() + minutes * 60_000 }),
       clearTimer: () => set({ timerEndsAt: null }),
-      setLlm: (partial) => set({ llm: { ...get().llm, ...partial } }),
       getActiveDevice: () => {
         const state = get();
         return state.devices[state.activeDeviceId] || null;
@@ -144,7 +136,7 @@ export const useLabStore = create<LabState>()(
       },
     }),
     {
-      name: "ccna-lab-simulator-v1",
+      name: "ccna-lab-simulator-v2",
       partialize: (state) => ({
         labs: state.labs,
         activeLabId: state.activeLabId,
@@ -152,7 +144,6 @@ export const useLabStore = create<LabState>()(
         devices: state.devices,
         history: state.history,
         commandHistory: state.commandHistory,
-        llm: state.llm,
       }),
       merge: (persisted, current) => {
         const saved = (persisted || {}) as Partial<LabState>;

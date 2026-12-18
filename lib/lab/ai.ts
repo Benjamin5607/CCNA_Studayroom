@@ -1,78 +1,58 @@
-import type { LabScenario } from "@/lib/engine/types";
-import type { DeviceRuntime } from "@/lib/engine/types";
+import type { DeviceRuntime, LabScenario } from "@/lib/engine/types";
+import { worksheetApiBase } from "@/lib/worksheet/lesson";
 
-export type LlmSettings = {
-  baseUrl: string;
-  apiKey: string;
-  model: string;
-};
-
-async function chat(settings: LlmSettings, system: string, user: string): Promise<string> {
-  if (!settings.baseUrl || !settings.apiKey) {
-    throw new Error("LLM base URL and API key are required (set them in the lab settings).");
+function studyHeaders(): HeadersInit {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (typeof window !== "undefined") {
+    const key = window.localStorage.getItem("ccna-study-key") || "";
+    if (key) headers["X-Study-Key"] = key;
   }
-  const base = settings.baseUrl.replace(/\/$/, "");
-  const res = await fetch(`${base}/chat/completions`, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Authorization: `Bearer ${settings.apiKey}`,
-    },
-    body: JSON.stringify({
-      model: settings.model || "gpt-4o-mini",
-      temperature: 0.2,
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-    }),
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`LLM error ${res.status}: ${text.slice(0, 240)}`);
-  }
-  const data = (await res.json()) as {
-    choices?: Array<{ message?: { content?: string } }>;
-  };
-  return data.choices?.[0]?.message?.content?.trim() || "";
+  return headers;
 }
 
-export async function generateLabFromText(settings: LlmSettings, source: string): Promise<LabScenario> {
-  const system = `You convert CCNA study notes into a LabScenario JSON object.
-Return ONLY valid JSON matching:
-{ id, title, description, devices:[{id,type:'router'|'switch',position:{x,y},initialConfig}], links, tasks:[{id,description,deviceId,assertionPath}], requireSave:boolean }
-initialConfig must include hostname, vlans, interfaces, staticRoutes.
-assertionPath examples: "vlans.10.name === 'Sales'", "interfaces.GigabitEthernet0/1.mode === 'trunk'".
-Keep 2-4 devices and 2-5 tasks. Prefer GigabitEthernet0/x names.`;
-
-  const content = await chat(settings, system, source.slice(0, 12000));
-  const jsonMatch = content.match(/\{[\s\S]*\}/);
-  if (!jsonMatch) throw new Error("LLM did not return JSON.");
-  const lab = JSON.parse(jsonMatch[0]) as LabScenario;
-  if (!lab.id || !lab.devices?.length || !lab.tasks?.length) {
-    throw new Error("Lab JSON missing id, devices, or tasks.");
+async function postLabAi(body: Record<string, unknown>) {
+  const res = await fetch(`${worksheetApiBase()}/api/lab-ai`, {
+    method: "POST",
+    headers: studyHeaders(),
+    body: JSON.stringify(body),
+  });
+  const data = (await res.json().catch(() => ({}))) as {
+    ok?: boolean;
+    error?: string;
+    message?: string;
+    lab?: LabScenario;
+    hint?: string;
+    accessKeyRequired?: boolean;
+    code?: string;
+  };
+  if (!res.ok || !data.ok) {
+    const msg = data.message || data.error || `Lab AI failed (${res.status})`;
+    throw new Error(msg);
   }
-  return lab;
+  return data;
+}
+
+export async function generateLabFromText(source: string, locale: "ko" | "en" = "ko"): Promise<LabScenario> {
+  const data = await postLabAi({ action: "generate", source, locale });
+  if (!data.lab) throw new Error("No lab returned");
+  return data.lab;
 }
 
 export async function askAiTutor(params: {
-  settings: LlmSettings;
   taskDescription: string;
   assertionPath: string;
   running: DeviceRuntime["running"];
   failedDetail?: string;
+  locale?: "ko" | "en";
 }): Promise<string> {
-  const system =
-    "You are a CCNA lab tutor. Give a short hint (3-6 lines) for the next IOS commands. Do not dump the full solution unless asked. Use Korean if the task text is Korean, else English.";
-  const user = JSON.stringify(
-    {
-      task: params.taskDescription,
-      assertion: params.assertionPath,
-      failedDetail: params.failedDetail,
-      runningConfig: params.running,
-    },
-    null,
-    2,
-  );
-  return chat(params.settings, system, user);
+  const data = await postLabAi({
+    action: "tutor",
+    taskDescription: params.taskDescription,
+    assertionPath: params.assertionPath,
+    running: params.running,
+    failedDetail: params.failedDetail,
+    locale: params.locale || "ko",
+  });
+  if (!data.hint) throw new Error("No hint returned");
+  return data.hint;
 }

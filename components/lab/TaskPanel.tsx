@@ -3,14 +3,15 @@
 import { useState } from "react";
 import { askAiTutor } from "@/lib/lab/ai";
 import { useLabStore } from "@/lib/store/useLabStore";
+import { useLocale } from "@/lib/locale";
 
 export function TaskPanel() {
+  const { locale } = useLocale();
   const lab = useLabStore((s) => s.labs.find((l) => l.id === s.activeLabId));
   const gradeResults = useLabStore((s) => s.gradeResults);
   const saveWarning = useLabStore((s) => s.saveWarning);
   const score = useLabStore((s) => s.score);
   const devices = useLabStore((s) => s.devices);
-  const llm = useLabStore((s) => s.llm);
   const [hint, setHint] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -27,11 +28,11 @@ export function TaskPanel() {
     setError("");
     try {
       const text = await askAiTutor({
-        settings: llm,
         taskDescription: task.description,
         assertionPath: task.assertionPath,
         running: device.running,
         failedDetail: result && !result.pass ? result.detail : undefined,
+        locale,
       });
       setHint(text);
     } catch (err) {
