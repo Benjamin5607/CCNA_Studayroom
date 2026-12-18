@@ -1,31 +1,29 @@
 import type { CliLabSpec, CliVisualState } from "@/lib/cli-labs/types";
 
-const topology: CliVisualState = {
-  kind: "wlc",
+const idle: CliVisualState = {
   title: { ko: "WLC 토폴로지", en: "WLC topology" },
   subtitle: {
-    ko: "교장(WLC)이 CAPWAP로 로봇 안테나(LAP)를 지휘한다.",
+    ko: "교장(WLC)이 CAPWAP으로 로봇 안테나(LAP)를 지휘한다.",
     en: "The WLC brain steers Lightweight APs over CAPWAP.",
   },
   nodes: [
-    { id: "wlc", label: "WLC-01", role: "Controller", tone: "ok" },
-    { id: "sw", label: "SW-Core", role: "Switch", tone: "mute" },
-    { id: "ap1", label: "AP-01", role: "LAP", tone: "ok" },
-    { id: "ap2", label: "AP-02", role: "LAP", tone: "ok" },
-    { id: "cli1", label: "Phone", role: "Client", tone: "ok" },
-    { id: "cli2", label: "Laptop", role: "Client", tone: "ok" },
+    { id: "wlc", label: "WLC-01", role: "Brain", kind: "wlc", x: 18, y: 32, tone: "ok" },
+    { id: "sw", label: "SW-Core", role: "Switch", kind: "switch", x: 42, y: 32, tone: "mute" },
+    { id: "ap1", label: "AP-01", role: "LAP", kind: "ap", x: 68, y: 18, tone: "ok" },
+    { id: "ap2", label: "AP-02", role: "LAP", kind: "ap", x: 68, y: 48, tone: "ok" },
+    { id: "cli1", label: "Phone", role: "Client", kind: "phone", x: 90, y: 18, tone: "ok" },
+    { id: "cli2", label: "Laptop", role: "Client", kind: "pc", x: 90, y: 48, tone: "ok" },
   ],
   links: [
     { from: "wlc", to: "sw", label: "CAPWAP", tone: "ok" },
-    { from: "sw", to: "ap1", label: "5246/5247", tone: "ok" },
-    { from: "sw", to: "ap2", label: "5246/5247", tone: "ok" },
+    { from: "sw", to: "ap1", label: "5246/47", tone: "ok" },
+    { from: "sw", to: "ap2", label: "5246/47", tone: "ok" },
     { from: "ap1", to: "cli1", label: "Wi-Fi", tone: "ok" },
     { from: "ap2", to: "cli2", label: "Wi-Fi", tone: "ok" },
   ],
   chips: [
     { label: "APs", value: "2" },
     { label: "Clients", value: "2" },
-    { label: "WLANs", value: "2" },
   ],
 };
 
@@ -33,12 +31,12 @@ export const day8WlcLab: CliLabSpec = {
   id: "day8-wlc",
   prompt: "WLC#",
   title: {
-    ko: "WLC 코드랩 — 명령을 치면 화면이 변한다",
-    en: "WLC Code Lab — run a command, watch the panel",
+    ko: "8일차 코드랩 — CAPWAP과 클라이언트가 움직이는 모습",
+    en: "Day 8 Code Lab — watch CAPWAP and clients move",
   },
   intro: {
-    ko: "아래 버튼을 누르거나 직접 입력한다. 출력과 오른쪽(아래) 그림이 같이 바뀐다.",
-    en: "Press a button or type a command. The output and the visual panel update together.",
+    ko: "WLC 명령을 치면 제어/데이터 터널과 Wi-Fi 접속이 애니메이션으로 보인다.",
+    en: "WLC commands animate control/data tunnels and Wi-Fi joins.",
   },
   starter: [
     "show sysinfo",
@@ -49,280 +47,189 @@ export const day8WlcLab: CliLabSpec = {
     "show cdp neighbors",
     "show client detail 00:11:22:33:44:55",
   ],
-  idleVisual: topology,
+  idleVisual: idle,
   unknown: {
-    ko: "% Invalid input detected. 오늘은 위 시작 명령만 연습한다.",
-    en: "% Invalid input detected. Practice the starter commands for today.",
+    ko: "% Invalid input. 시작 버튼만 연습한다.",
+    en: "% Invalid input. Practice the starter buttons.",
   },
   commands: [
     {
       match: "show sysinfo",
-      hint: { ko: "WLC 하드웨어·버전·업타임", en: "WLC hardware, version, uptime" },
       output: {
-        ko: `Manufacturer's Name.............................. Cisco Systems Inc.
-Product Name..................................... Cisco Controller
-Product Version.................................. 8.10.151.0
-Bootloader Version............................... 1.0.20
-System Name...................................... WLC-01
-System Location.................................. HQ-DC
-System Up Time................................... 14 days 3 hrs 22 mins
-Configured Country............................... KR - Korea Republic
-Operating Environment............................ Commercial (0 to 40 C)
-Internal Temp Alarm Limits....................... 0 to 65 C
-Internal Temperature............................. 36 C`,
-        en: `Manufacturer's Name.............................. Cisco Systems Inc.
-Product Name..................................... Cisco Controller
-Product Version.................................. 8.10.151.0
-Bootloader Version............................... 1.0.20
-System Name...................................... WLC-01
-System Location.................................. HQ-DC
-System Up Time................................... 14 days 3 hrs 22 mins
-Configured Country............................... KR - Korea Republic
-Operating Environment............................ Commercial (0 to 40 C)
-Internal Temp Alarm Limits....................... 0 to 65 C
-Internal Temperature............................. 36 C`,
+        ko: `Product Version.... 8.10.151.0
+System Name........ WLC-01
+System Up Time..... 14 days`,
+        en: `Product Version.... 8.10.151.0
+System Name........ WLC-01
+System Up Time..... 14 days`,
       },
       visual: {
-        ...topology,
         title: { ko: "show sysinfo", en: "show sysinfo" },
-        subtitle: {
-          ko: "교장실 명판: 모델·소프트웨어·가동 시간.",
-          en: "Controller nameplate: model, software, uptime.",
-        },
+        subtitle: { ko: "교장실 명판이 켜진다.", en: "The controller nameplate lights up." },
+        nodes: [{ id: "wlc", label: "WLC-01", role: "8.10.151.0", kind: "wlc", x: 50, y: 36, tone: "active" }],
         chips: [
           { label: "Version", value: "8.10.151.0" },
           { label: "Uptime", value: "14d" },
-          { label: "Name", value: "WLC-01" },
         ],
       },
     },
     {
       match: "show wlan summary",
-      hint: { ko: "SSID(WLAN) 목록과 보안", en: "SSID (WLAN) list and security" },
       output: {
-        ko: `Number of WLANs.................................. 2
-
-WLAN ID  WLAN Profile Name / SSID                 Status    Interface Name   PMIPv6 Mobility
--------  ---------------------------------------- --------- ---------------- ---------------
-1        Corp / Corp-WiFi                         Enabled   management       none
-2        Guest / Guest-WiFi                       Enabled   guest            none
-
-  Corp-WiFi  → WPA3-Enterprise (802.1X / RADIUS)
-  Guest-WiFi → WPA2-Personal (PSK)`,
-        en: `Number of WLANs.................................. 2
-
-WLAN ID  WLAN Profile Name / SSID                 Status    Interface Name   PMIPv6 Mobility
--------  ---------------------------------------- --------- ---------------- ---------------
-1        Corp / Corp-WiFi                         Enabled   management       none
-2        Guest / Guest-WiFi                       Enabled   guest            none
-
-  Corp-WiFi  → WPA3-Enterprise (802.1X / RADIUS)
-  Guest-WiFi → WPA2-Personal (PSK)`,
+        ko: `1 Corp / Corp-WiFi   Enabled  WPA3-Enterprise
+2 Guest / Guest-WiFi Enabled  WPA2-PSK`,
+        en: `1 Corp / Corp-WiFi   Enabled  WPA3-Enterprise
+2 Guest / Guest-WiFi Enabled  WPA2-PSK`,
       },
       visual: {
-        ...topology,
-        title: { ko: "show wlan summary", en: "show wlan summary" },
-        subtitle: {
-          ko: "방송 중인 SSID 두 개. 회사는 Enterprise, 손님은 PSK.",
-          en: "Two SSIDs on air. Corp is Enterprise; Guest is PSK.",
-        },
+        ...idle,
+        title: { ko: "SSID 방송", en: "SSIDs on air" },
+        subtitle: { ko: "Beacon이 AP에서 클라이언트로 퍼진다.", en: "Beacons fan from APs to clients." },
+        packets: [
+          { from: "ap1", to: "cli1", label: "Beacon", style: "broadcast" },
+          { from: "ap2", to: "cli2", label: "Beacon", style: "broadcast", delayMs: 250 },
+        ],
         chips: [
           { label: "Corp", value: "WPA3-Ent" },
           { label: "Guest", value: "WPA2-PSK" },
-          { label: "WLANs", value: "2" },
         ],
       },
     },
     {
       match: "show ap summary",
-      hint: { ko: "등록된 Lightweight AP 목록", en: "Registered Lightweight APs" },
       output: {
-        ko: `Number of APs.................................... 2
-
-AP Name             Slots  AP Model              Ethernet MAC       Location          Country  IP Address      Clients  Status
-------------------  -----  --------------------  -----------------  ----------------  -------  --------------  -------  ------
-AP-01               2      AIR-AP2802I-Q-K9      00:a1:b2:c3:d4:01  Bldg-A-Floor1    KR       10.10.10.11     1        Registered
-AP-02               2      AIR-AP2802I-Q-K9      00:a1:b2:c3:d4:02  Bldg-A-Floor2    KR       10.10.10.12     1        Registered`,
-        en: `Number of APs.................................... 2
-
-AP Name             Slots  AP Model              Ethernet MAC       Location          Country  IP Address      Clients  Status
-------------------  -----  --------------------  -----------------  ----------------  -------  --------------  -------  ------
-AP-01               2      AIR-AP2802I-Q-K9      00:a1:b2:c3:d4:01  Bldg-A-Floor1    KR       10.10.10.11     1        Registered
-AP-02               2      AIR-AP2802I-Q-K9      00:a1:b2:c3:d4:02  Bldg-A-Floor2    KR       10.10.10.12     1        Registered`,
+        ko: `AP-01  10.10.10.11  Registered
+AP-02  10.10.10.12  Registered`,
+        en: `AP-01  10.10.10.11  Registered
+AP-02  10.10.10.12  Registered`,
       },
       visual: {
-        ...topology,
-        title: { ko: "show ap summary", en: "show ap summary" },
-        subtitle: {
-          ko: "로봇 안테나 두 대가 Registered. CAPWAP이 살아 있다.",
-          en: "Two LAPs show Registered. CAPWAP is up.",
-        },
-        nodes: topology.nodes.map((node) =>
-          node.id.startsWith("ap") ? { ...node, tone: "ok" as const } : node,
-        ),
+        ...idle,
+        title: { ko: "LAP Registered", en: "LAPs Registered" },
+        subtitle: { ko: "CAPWAP Join이 WLC로 올라간다.", en: "CAPWAP Join climbs to the WLC." },
+        packets: [
+          { from: "ap1", to: "wlc", label: "Join", style: "tunnel" },
+          { from: "ap2", to: "wlc", label: "Join", style: "tunnel", delayMs: 280 },
+        ],
         chips: [
-          { label: "AP-01", value: "10.10.10.11" },
-          { label: "AP-02", value: "10.10.10.12" },
-          { label: "State", value: "Registered" },
+          { label: "AP-01", value: "Registered" },
+          { label: "AP-02", value: "Registered" },
         ],
       },
     },
     {
       match: "show client summary",
-      hint: { ko: "접속 중인 무선 단말", en: "Connected wireless clients" },
       output: {
-        ko: `Number of Clients................................ 2
-
-MAC Address       AP Name  Status        WLAN  Auth  Protocol  Port  Wired Port  Device Type
------------------ -------- ------------- ----- ----- --------- ----- ----------- -----------
-00:11:22:33:44:55 AP-01    Associated    1     Yes   802.11ax  1     N/A         Phone
-aa:bb:cc:dd:ee:ff AP-02    Associated    1     Yes   802.11ac  1     N/A         Laptop`,
-        en: `Number of Clients................................ 2
-
-MAC Address       AP Name  Status        WLAN  Auth  Protocol  Port  Wired Port  Device Type
------------------ -------- ------------- ----- ----- --------- ----- ----------- -----------
-00:11:22:33:44:55 AP-01    Associated    1     Yes   802.11ax  1     N/A         Phone
-aa:bb:cc:dd:ee:ff AP-02    Associated    1     Yes   802.11ac  1     N/A         Laptop`,
+        ko: `00:11:22:33:44:55  AP-01  Associated  WLAN1
+aa:bb:cc:dd:ee:ff  AP-02  Associated  WLAN1`,
+        en: `00:11:22:33:44:55  AP-01  Associated  WLAN1
+aa:bb:cc:dd:ee:ff  AP-02  Associated  WLAN1`,
       },
       visual: {
-        ...topology,
-        title: { ko: "show client summary", en: "show client summary" },
-        subtitle: {
-          ko: "Scanning → Authentication → Association 끝. 데이터 통신 중.",
-          en: "After scanning, auth, and association — traffic is flowing.",
-        },
+        ...idle,
+        title: { ko: "Association 완료", en: "Association done" },
+        subtitle: { ko: "Scan → Auth → Assoc 후 데이터가 흐른다.", en: "After scan, auth, assoc — data flows." },
+        packets: [
+          { from: "cli1", to: "ap1", label: "assoc", style: "unicast" },
+          { from: "cli2", to: "ap2", label: "assoc", style: "unicast", delayMs: 220 },
+          { from: "ap1", to: "wlc", label: "data", style: "tunnel", delayMs: 500 },
+        ],
         chips: [
           { label: "Clients", value: "2" },
-          { label: "Auth", value: "Yes" },
-          { label: "WLAN", value: "Corp" },
+          { label: "State", value: "Associated" },
         ],
       },
     },
     {
       match: /^show ap config general\s+ap-01$/i,
       aliases: ["show ap config general AP-01"],
-      hint: { ko: "AP-01 CAPWAP·IP 상세", en: "AP-01 CAPWAP and IP detail" },
       output: {
-        ko: `Cisco AP Name.................................... AP-01
-AP Model......................................... AIR-AP2802I-Q-K9
-Cisco AP IP Address.............................. 10.10.10.11
-CAPWAP Path MTU.................................. 1485
-CAPWAP Control Path State........................ UP (UDP 5246)
-CAPWAP Data Path State........................... UP (UDP 5247)
-AP Join Status................................... Joined
-AP Mode.......................................... Local
-FlexConnect VLAN Mapping......................... N/A (Centralized)`,
-        en: `Cisco AP Name.................................... AP-01
-AP Model......................................... AIR-AP2802I-Q-K9
-Cisco AP IP Address.............................. 10.10.10.11
-CAPWAP Path MTU.................................. 1485
-CAPWAP Control Path State........................ UP (UDP 5246)
-CAPWAP Data Path State........................... UP (UDP 5247)
-AP Join Status................................... Joined
-AP Mode.......................................... Local
-FlexConnect VLAN Mapping......................... N/A (Centralized)`,
+        ko: `CAPWAP Control.... UP (UDP 5246)
+CAPWAP Data....... UP (UDP 5247)
+AP Mode........... Local`,
+        en: `CAPWAP Control.... UP (UDP 5246)
+CAPWAP Data....... UP (UDP 5247)
+AP Mode........... Local`,
       },
       visual: {
-        ...topology,
-        title: { ko: "CAPWAP 파이프", en: "CAPWAP pipes" },
-        subtitle: {
-          ko: "Control 5246 = 지시, Data 5247 = 사용자 트래픽.",
-          en: "Control 5246 = orders; Data 5247 = user traffic.",
-        },
+        title: { ko: "CAPWAP 두 파이프", en: "Two CAPWAP pipes" },
+        subtitle: { ko: "주황=Control 5246, 파랑=Data 5247.", en: "Amber=Control 5246, blue=Data 5247." },
+        nodes: [
+          { id: "wlc", label: "WLC", role: "Brain", kind: "wlc", x: 22, y: 36, tone: "active" },
+          { id: "ap1", label: "AP-01", role: "Joined", kind: "ap", x: 78, y: 36, tone: "active" },
+        ],
         links: [
           { from: "wlc", to: "ap1", label: "Ctrl 5246", tone: "ok" },
           { from: "wlc", to: "ap1", label: "Data 5247", tone: "ok" },
-          { from: "ap1", to: "cli1", label: "Wi-Fi", tone: "ok" },
         ],
-        nodes: [
-          { id: "wlc", label: "WLC-01", role: "Brain", tone: "ok" },
-          { id: "ap1", label: "AP-01", role: "LAP Joined", tone: "ok" },
-          { id: "cli1", label: "Phone", role: "Client", tone: "ok" },
+        packets: [
+          { from: "wlc", to: "ap1", label: "ctrl", style: "control" },
+          { from: "ap1", to: "wlc", label: "data", style: "tunnel", delayMs: 350 },
         ],
         chips: [
-          { label: "Control", value: "UDP 5246" },
-          { label: "Data", value: "UDP 5247" },
-          { label: "Mode", value: "Local" },
+          { label: "Control", value: "5246" },
+          { label: "Data", value: "5247" },
         ],
       },
     },
     {
       match: "show cdp neighbors",
-      hint: { ko: "WLC가 붙은 스위치 포트", en: "Switch port facing the WLC" },
       output: {
-        ko: `Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
-                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
-
-Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
-SW-Core          Gig 0/1           148              S I   C9300     Gig 1/0/24`,
-        en: `Capability Codes: R - Router, T - Trans Bridge, B - Source Route Bridge
-                  S - Switch, H - Host, I - IGMP, r - Repeater, P - Phone
-
-Device ID        Local Intrfce     Holdtme    Capability  Platform  Port ID
-SW-Core          Gig 0/1           148              S I   C9300     Gig 1/0/24`,
+        ko: `Device ID  Local Intrfce  Platform  Port ID
+SW-Core    Gig 0/1        C9300     Gig 1/0/24`,
+        en: `Device ID  Local Intrfce  Platform  Port ID
+SW-Core    Gig 0/1        C9300     Gig 1/0/24`,
       },
       visual: {
-        ...topology,
-        title: { ko: "show cdp neighbors", en: "show cdp neighbors" },
-        subtitle: {
-          ko: "WLC Gig0/1 ↔ SW-Core Gig1/0/24. 유선 이웃 확인.",
-          en: "WLC Gig0/1 ↔ SW-Core Gig1/0/24. Wired neighbor check.",
-        },
-        chips: [
-          { label: "Neighbor", value: "SW-Core" },
-          { label: "Local", value: "Gi0/1" },
-          { label: "Remote", value: "Gi1/0/24" },
+        title: { ko: "유선 이웃", en: "Wired neighbor" },
+        subtitle: { ko: "WLC↔코어 스위치 CDP.", en: "WLC↔core switch CDP." },
+        nodes: [
+          { id: "wlc", label: "WLC", role: "Gi0/1", kind: "wlc", x: 30, y: 36, tone: "ok" },
+          { id: "sw", label: "SW-Core", role: "Gi1/0/24", kind: "switch", x: 70, y: 36, tone: "ok" },
         ],
+        links: [{ from: "wlc", to: "sw", label: "CDP", tone: "ok" }],
+        packets: [
+          { from: "wlc", to: "sw", label: "hello", style: "control" },
+          { from: "sw", to: "wlc", label: "hello", style: "control", delayMs: 300 },
+        ],
+        chips: [{ label: "Neighbor", value: "SW-Core" }],
       },
     },
     {
       match: /^show client detail\s+00:11:22:33:44:55$/i,
       aliases: ["show client detail 00:11:22:33:44:55"],
-      hint: { ko: "한 단말의 RSSI·인증·IP", en: "One client's RSSI, auth, IP" },
       output: {
-        ko: `Client MAC Address............................... 00:11:22:33:44:55
-Client Username.................................. alice
-AP Name.......................................... AP-01
-Client State..................................... Associated
-Wireless LAN Id.................................. 1 (Corp-WiFi)
-IP Address....................................... 10.20.30.55
-Security Policy Completed........................ Yes (802.1X / WPA3)
-Policy Manager State............................. RUN
-RSSI............................................. -58 dBm
-SNR.............................................. 34 dB
-Connected for.................................... 00:42:11`,
-        en: `Client MAC Address............................... 00:11:22:33:44:55
-Client Username.................................. alice
-AP Name.......................................... AP-01
-Client State..................................... Associated
-Wireless LAN Id.................................. 1 (Corp-WiFi)
-IP Address....................................... 10.20.30.55
-Security Policy Completed........................ Yes (802.1X / WPA3)
-Policy Manager State............................. RUN
-RSSI............................................. -58 dBm
-SNR.............................................. 34 dB
-Connected for.................................... 00:42:11`,
+        ko: `Username.... alice
+AP.......... AP-01
+IP.......... 10.20.30.55
+RSSI........ -58 dBm
+Security.... WPA3 802.1X`,
+        en: `Username.... alice
+AP.......... AP-01
+IP.......... 10.20.30.55
+RSSI........ -58 dBm
+Security.... WPA3 802.1X`,
       },
       visual: {
-        kind: "wlc",
         title: { ko: "클라이언트 상세", en: "Client detail" },
-        subtitle: {
-          ko: "alice @ AP-01. RSSI -58 dBm, WPA3-Enterprise 통과.",
-          en: "alice @ AP-01. RSSI -58 dBm, WPA3-Enterprise passed.",
-        },
+        subtitle: { ko: "alice가 RADIUS를 거쳐 AP-01에 붙는다.", en: "alice joins AP-01 through RADIUS." },
         nodes: [
-          { id: "ap1", label: "AP-01", role: "Serving AP", tone: "ok" },
-          { id: "cli1", label: "alice", role: "00:11:22:33:44:55", tone: "ok" },
-          { id: "aaa", label: "RADIUS", role: "802.1X", tone: "ok" },
+          { id: "cli1", label: "alice", role: "00:11…55", kind: "phone", x: 18, y: 36, tone: "active" },
+          { id: "ap1", label: "AP-01", role: "Serving", kind: "ap", x: 50, y: 36, tone: "ok" },
+          { id: "aaa", label: "RADIUS", role: "802.1X", kind: "server", x: 82, y: 36, tone: "ok" },
         ],
         links: [
-          { from: "cli1", to: "ap1", label: "Associated", tone: "ok" },
+          { from: "cli1", to: "ap1", label: "Wi-Fi", tone: "ok" },
           { from: "ap1", to: "aaa", label: "EAP", tone: "ok" },
+        ],
+        packets: [
+          { from: "cli1", to: "ap1", label: "auth", style: "unicast" },
+          { from: "ap1", to: "aaa", label: "EAP", style: "control", delayMs: 350 },
+          { from: "aaa", to: "ap1", label: "OK", style: "control", delayMs: 700 },
         ],
         chips: [
           { label: "RSSI", value: "-58 dBm" },
           { label: "IP", value: "10.20.30.55" },
-          { label: "Auth", value: "WPA3-Ent" },
         ],
       },
     },
