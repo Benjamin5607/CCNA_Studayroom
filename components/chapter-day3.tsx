@@ -1,10 +1,9 @@
 "use client";
 
-import { CodeLab } from "@/components/code-lab";
+import { LabDrillLink } from "@/components/lab-drill-link";
 import { BlockBench, PrivateBench, VlsmBench } from "@/components/day3-labs";
 import { Flashcards, Quiz } from "@/components/quiz-panel";
 import { Figure, Note } from "@/components/textbook";
-import { day3IpLab } from "@/lib/cli-labs/day3-ip";
 import { day3Chapter } from "@/lib/i18n/day3-chapter";
 import { useLocale } from "@/lib/locale";
 
@@ -117,7 +116,7 @@ export function ChapterDay3() {
         <h2 className="text-3xl font-bold">{c.cliTitle}</h2>
         <p className="max-w-2xl leading-8">{c.cliBody}</p>
         <pre className="overflow-x-auto rounded-2xl bg-paper px-4 py-4 text-sm leading-7 ring-1 ring-foreground/10">{c.commands}</pre>
-        <CodeLab spec={day3IpLab} />
+        <LabDrillLink day={3} />
         <div className="grid gap-3 md:grid-cols-2">
           {c.cliCards.map(([title, body]) => (
             <div key={title} className="rounded-2xl bg-paper px-4 py-3 ring-1 ring-foreground/10">

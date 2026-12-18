@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { lessons, worksheetApiBase, type SheetDay } from "@/lib/worksheet/lesson";
+import { memorizeByDay } from "@/lib/worksheet/memorize";
 import { useLocale, type Locale } from "@/lib/locale";
 
 type Choice = { key: string; ko: string; en: string };
@@ -41,8 +42,10 @@ const chrome = {
     name: "이름",
     date: "날짜",
     score: "맞은 개수",
-    lesson: "오늘 공부한 것",
-    summary: "한 장 요약",
+    lesson: "외울 코드",
+    summary: "한 줄 메모",
+    lab: "실습 시뮬레이터",
+    labHint: "CLI 실습은 학습지와 분리된 /lab 에서 한다.",
     practice: "연습문제",
     answers: "정답과 짧은 이유",
     bank: "문제 은행",
@@ -62,8 +65,10 @@ const chrome = {
     name: "Name",
     date: "Date",
     score: "Correct",
-    lesson: "What you studied today",
-    summary: "One-page summary",
+    lesson: "Code to memorize",
+    summary: "One-line note",
+    lab: "Lab Simulator",
+    labHint: "CLI practice lives in /lab, separate from this sheet.",
     practice: "Practice",
     answers: "Answers and a short reason",
     bank: "Question bank",
@@ -171,6 +176,9 @@ export function Worksheet({ day }: { day: SheetDay }) {
           >
             {copy.draw}
           </button>
+          <Link href="/lab" className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
+            {copy.lab}
+          </Link>
           <button type="button" onClick={() => window.print()} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
             {copy.print}
           </button>
@@ -217,11 +225,18 @@ export function Worksheet({ day }: { day: SheetDay }) {
 
         <section className="mt-6">
           <h2 className="text-lg font-bold">{copy.lesson}</h2>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            {lesson.bullets[locale].map((line) => (
-              <li key={line}>{line}</li>
+          <p className="mt-1 text-sm text-muted-foreground">{copy.labHint}</p>
+          <div className="mt-3 space-y-4">
+            {memorizeByDay[day].map((block) => (
+              <div key={block.title.ko} className="break-inside-avoid rounded-xl bg-secondary/50 p-3">
+                <h3 className="font-bold">{text(block.title, locale)}</h3>
+                <p className="mt-1 text-sm leading-6">{text(block.note, locale)}</p>
+                <pre className="mt-2 overflow-x-auto rounded-lg bg-[#1c241c] px-3 py-2 font-mono text-xs leading-5 text-[#d7e7d0]">
+                  {block.code}
+                </pre>
+              </div>
             ))}
-          </ul>
+          </div>
           <table className="mt-4 w-full text-left text-sm">
             <tbody>
               {lesson.rows[locale].map(([name, value]) => (
@@ -236,7 +251,11 @@ export function Worksheet({ day }: { day: SheetDay }) {
 
         <section className="mt-6">
           <h2 className="text-lg font-bold">{copy.summary}</h2>
-          <p className="mt-2">{status === "ready" ? summary : lesson.bullets[locale].slice(0, 3).join(" ")}</p>
+          <p className="mt-2">
+            {status === "ready"
+              ? summary
+              : memorizeByDay[day].map((block) => text(block.note, locale)).join(" ")}
+          </p>
           {status === "ready" && payload?.pickedBy ? (
             <p className="mt-2 text-sm text-muted-foreground">{payload.pickedBy === "nvidia" ? copy.nvidia : copy.shuffle}</p>
           ) : null}

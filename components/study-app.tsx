@@ -116,6 +116,9 @@ export function StudyApp({
               <Link href={sheetHref} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
                 {copy.worksheet}
               </Link>
+              <Link href="/lab" className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
+                {copy.lab}
+              </Link>
               <button
                 type="button"
                 disabled={printing}
@@ -179,6 +182,9 @@ export function StudyApp({
                 ))}
                 <Link href={sheetHref} className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
                   {copy.worksheet}
+                </Link>
+                <Link href="/lab" className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
+                  {copy.lab}
                 </Link>
                 <button
                   type="button"

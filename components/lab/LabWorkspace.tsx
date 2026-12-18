@@ -1,0 +1,154 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { LabImporterModal } from "@/components/lab/LabImporterModal";
+import { TaskPanel } from "@/components/lab/TaskPanel";
+import { TopologyView } from "@/components/lab/TopologyView";
+import { useLabStore } from "@/lib/store/useLabStore";
+import { useLocale } from "@/lib/locale";
+
+const TerminalPane = dynamic(
+  () => import("@/components/lab/TerminalPane").then((m) => m.TerminalPane),
+  { ssr: false, loading: () => <div className="grid h-72 place-items-center rounded-xl bg-[#1c241c] text-sm text-[#d7e7d0]">Loading console…</div> },
+);
+
+function TimerBadge() {
+  const timerEndsAt = useLabStore((s) => s.timerEndsAt);
+  const clearTimer = useLabStore((s) => s.clearTimer);
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    if (!timerEndsAt) return;
+    const id = window.setInterval(() => setTick((n) => n + 1), 500);
+    return () => window.clearInterval(id);
+  }, [timerEndsAt]);
+  if (!timerEndsAt) return null;
+  const left = Math.max(0, timerEndsAt - Date.now());
+  const mm = String(Math.floor(left / 60000)).padStart(2, "0");
+  const ss = String(Math.floor((left % 60000) / 1000)).padStart(2, "0");
+  if (left === 0) {
+    return (
+      <button type="button" onClick={clearTimer} className="rounded-full bg-red-700 px-3 py-1 text-xs font-bold text-white">
+        Time up — dismiss
+      </button>
+    );
+  }
+  return <span className="rounded-full bg-[#9a4e10] px-3 py-1 text-xs font-bold text-white">{mm}:{ss}</span>;
+}
+
+export function LabWorkspace() {
+  const { locale } = useLocale();
+  const search = useSearchParams();
+  const labs = useLabStore((s) => s.labs);
+  const activeLabId = useLabStore((s) => s.activeLabId);
+  const activeDeviceId = useLabStore((s) => s.activeDeviceId);
+  const devices = useLabStore((s) => s.devices);
+  const loadLab = useLabStore((s) => s.loadLab);
+  const selectDevice = useLabStore((s) => s.selectDevice);
+  const grade = useLabStore((s) => s.grade);
+  const startTimer = useLabStore((s) => s.startTimer);
+  const [importerOpen, setImporterOpen] = useState(false);
+
+  useEffect(() => {
+    const day = Number(search.get("day") || "");
+    if (!Number.isFinite(day) || day < 1) return;
+    const match = labs.find((lab) => lab.day === day);
+    if (match && match.id !== activeLabId) loadLab(match);
+  }, [search, labs, activeLabId, loadLab]);
+
+  const copy =
+    locale === "en"
+      ? {
+          back: "Notes",
+          title: "CCNA Lab Simulator",
+          grade: "Grade",
+          create: "+ From daily notes",
+          timer: "8 min",
+        }
+      : {
+          back: "교재",
+          title: "CCNA 실습 시뮬레이터",
+          grade: "채점하기",
+          create: "+ 일일 자료로 랩 생성",
+          timer: "8분",
+        };
+
+  return (
+    <div className="min-h-screen bg-desk">
+      <div className="mx-auto max-w-7xl space-y-4 px-3 py-4 sm:px-6 lg:px-8">
+        <header className="flex flex-wrap items-center gap-2 rounded-2xl bg-paper p-3 ring-1 ring-foreground/10">
+          <Link href="/" className="rounded-full bg-secondary px-3 py-1 text-sm font-semibold">
+            {copy.back}
+          </Link>
+          <h1 className="text-lg font-bold sm:text-xl">{copy.title}</h1>
+          <select
+            className="min-w-[12rem] flex-1 rounded-full bg-secondary px-3 py-1.5 text-sm font-semibold"
+            value={activeLabId}
+            onChange={(e) => {
+              const lab = labs.find((l) => l.id === e.target.value);
+              if (lab) loadLab(lab);
+            }}
+          >
+            {labs.map((lab) => (
+              <option key={lab.id} value={lab.id}>
+                {lab.day ? `D${lab.day} · ` : ""}
+                {lab.title}
+              </option>
+            ))}
+          </select>
+          <button
+            type="button"
+            onClick={() => setImporterOpen(true)}
+            className="rounded-full bg-secondary px-3 py-1.5 text-sm font-semibold"
+          >
+            {copy.create}
+          </button>
+          <button
+            type="button"
+            onClick={() => startTimer(8)}
+            className="rounded-full bg-secondary px-3 py-1.5 text-sm font-semibold"
+          >
+            {copy.timer}
+          </button>
+          <TimerBadge />
+          <button
+            type="button"
+            onClick={() => grade()}
+            className="rounded-full bg-primary px-4 py-1.5 text-sm font-semibold text-primary-foreground"
+          >
+            {copy.grade}
+          </button>
+        </header>
+
+        <div className="grid gap-4 lg:grid-cols-[45%_minmax(0,1fr)]">
+          <section className="space-y-3">
+            <TopologyView />
+            <TaskPanel />
+          </section>
+          <section className="space-y-2 rounded-2xl bg-paper p-3 ring-1 ring-foreground/10">
+            <div className="flex flex-wrap gap-2">
+              {Object.keys(devices).map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => selectDevice(id)}
+                  className={`rounded-full px-3 py-1 text-sm font-semibold ${
+                    id === activeDeviceId ? "bg-primary text-primary-foreground" : "bg-secondary"
+                  }`}
+                >
+                  {id}
+                </button>
+              ))}
+            </div>
+            <div className="h-[min(70vh,560px)]">
+              <TerminalPane />
+            </div>
+          </section>
+        </div>
+      </div>
+      <LabImporterModal open={importerOpen} onClose={() => setImporterOpen(false)} />
+    </div>
+  );
+}

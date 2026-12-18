@@ -1,18 +1,17 @@
 "use client";
 
+import { LabDrillLink } from "@/components/lab-drill-link";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { CodeLab } from "@/components/code-lab";
 import { DeviceLab } from "@/components/device-lab";
 import { OsiPlate } from "@/components/osi-plate";
 import { Flashcards, Quiz } from "@/components/quiz-panel";
 import { EncapsulationWalk, ProtocolMap } from "@/components/stack-figures";
 import { Figure, Note } from "@/components/textbook";
-import { day1DevicesLab } from "@/lib/cli-labs/day1-devices";
 import { day1Chapter } from "@/lib/i18n/day1-chapter";
 import { useLocale } from "@/lib/locale";
 
@@ -243,7 +242,7 @@ export function Chapter() {
         <h2 className="text-3xl font-bold">{c.cliTitle}</h2>
         <p className="max-w-2xl leading-8">{c.cliBody}</p>
         <pre className="overflow-x-auto rounded-2xl bg-paper px-4 py-4 text-sm leading-7 ring-1 ring-foreground/10">{c.commands}</pre>
-        <CodeLab spec={day1DevicesLab} />
+        <LabDrillLink day={1} />
         <div className="grid gap-3 md:grid-cols-2">
           {c.cliCards.map(([title, body]) => (
             <div key={title} className="rounded-2xl bg-paper px-4 py-3 ring-1 ring-foreground/10">

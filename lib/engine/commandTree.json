@@ -1,0 +1,198 @@
+[
+  {
+    "name": "enable",
+    "help": "Turn on privileged commands",
+    "modes": ["user"]
+  },
+  {
+    "name": "disable",
+    "help": "Turn off privileged commands",
+    "modes": ["priv"]
+  },
+  {
+    "name": "configure",
+    "help": "Enter configuration mode",
+    "modes": ["priv"],
+    "children": [
+      { "name": "terminal", "help": "Configure from the terminal" }
+    ]
+  },
+  {
+    "name": "exit",
+    "help": "Exit from the current mode",
+    "modes": ["user", "priv", "config", "config-if", "config-vlan", "config-router"]
+  },
+  {
+    "name": "end",
+    "help": "Exit to privileged EXEC",
+    "modes": ["config", "config-if", "config-vlan", "config-router"]
+  },
+  {
+    "name": "write",
+    "help": "Write running configuration",
+    "modes": ["priv"],
+    "children": [{ "name": "memory", "help": "Write to NVRAM" }]
+  },
+  {
+    "name": "copy",
+    "help": "Copy configuration",
+    "modes": ["priv"],
+    "children": [
+      {
+        "name": "running-config",
+        "help": "Source running-config",
+        "children": [{ "name": "startup-config", "help": "Destination startup-config" }]
+      }
+    ]
+  },
+  {
+    "name": "hostname",
+    "help": "Set system's network name",
+    "modes": ["config"]
+  },
+  {
+    "name": "vlan",
+    "help": "VLAN commands",
+    "modes": ["config"]
+  },
+  {
+    "name": "name",
+    "help": "Ascii name of the VLAN",
+    "modes": ["config-vlan"]
+  },
+  {
+    "name": "interface",
+    "help": "Select an interface to configure",
+    "modes": ["config"]
+  },
+  {
+    "name": "ip",
+    "help": "Interface Internet Protocol config",
+    "modes": ["config", "config-if", "config-router"],
+    "children": [
+      { "name": "address", "help": "Set the IP address of an interface", "modes": ["config-if"] },
+      {
+        "name": "route",
+        "help": "Establish static routes",
+        "modes": ["config"]
+      }
+    ]
+  },
+  {
+    "name": "no",
+    "help": "Negate a command",
+    "modes": ["config", "config-if", "config-vlan", "config-router"],
+    "children": [
+      { "name": "shutdown", "help": "Enable the interface", "modes": ["config-if"] },
+      { "name": "ip", "help": "Negate IP configuration" }
+    ]
+  },
+  {
+    "name": "shutdown",
+    "help": "Shutdown the selected interface",
+    "modes": ["config-if"]
+  },
+  {
+    "name": "description",
+    "help": "Interface specific description",
+    "modes": ["config-if"]
+  },
+  {
+    "name": "switchport",
+    "help": "Set switching mode characteristics",
+    "modes": ["config-if"],
+    "children": [
+      {
+        "name": "mode",
+        "help": "Set trunking mode",
+        "children": [
+          { "name": "access", "help": "Set trunking mode to ACCESS" },
+          { "name": "trunk", "help": "Set trunking mode to TRUNK" }
+        ]
+      },
+      {
+        "name": "access",
+        "help": "Set access mode characteristics",
+        "children": [{ "name": "vlan", "help": "Set VLAN when interface is in access mode" }]
+      },
+      {
+        "name": "trunk",
+        "help": "Set trunking characteristics",
+        "children": [
+          {
+            "name": "native",
+            "help": "Set trunking native characteristics",
+            "children": [{ "name": "vlan", "help": "Set native VLAN" }]
+          },
+          {
+            "name": "allowed",
+            "help": "Set allowed VLAN characteristics",
+            "children": [{ "name": "vlan", "help": "Set allowed VLANs" }]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "channel-group",
+    "help": "Etherchannel/port bundling",
+    "modes": ["config-if"]
+  },
+  {
+    "name": "router",
+    "help": "Enable a routing process",
+    "modes": ["config"],
+    "children": [{ "name": "ospf", "help": "Open Shortest Path First (OSPF)" }]
+  },
+  {
+    "name": "network",
+    "help": "Enable routing on an IP network",
+    "modes": ["config-router"]
+  },
+  {
+    "name": "router-id",
+    "help": "router-id for this OSPF process",
+    "modes": ["config-router"]
+  },
+  {
+    "name": "passive-interface",
+    "help": "Suppress routing updates on an interface",
+    "modes": ["config-router"]
+  },
+  {
+    "name": "show",
+    "help": "Show running system information",
+    "modes": ["user", "priv"],
+    "children": [
+      { "name": "running-config", "help": "Current operating configuration" },
+      { "name": "startup-config", "help": "Contents of startup configuration" },
+      {
+        "name": "vlan",
+        "help": "VTP VLAN status",
+        "children": [{ "name": "brief", "help": "VTP all VLAN status in brief" }]
+      },
+      {
+        "name": "ip",
+        "help": "IP information",
+        "children": [
+          {
+            "name": "interface",
+            "help": "IP interface status",
+            "children": [{ "name": "brief", "help": "Brief summary of IP status" }]
+          },
+          { "name": "route", "help": "IP routing table" }
+        ]
+      },
+      {
+        "name": "interfaces",
+        "help": "Interface status and configuration",
+        "children": [{ "name": "trunk", "help": "Show interface trunk information" }]
+      },
+      {
+        "name": "etherchannel",
+        "help": "EtherChannel information",
+        "children": [{ "name": "summary", "help": "One-line summary per channel-group" }]
+      }
+    ]
+  }
+]
