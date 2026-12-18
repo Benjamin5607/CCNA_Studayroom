@@ -112,6 +112,9 @@ function packetColor(style?: CliPacket["style"]) {
   return "#15803d";
 }
 
+const EMPTY_LINKS: CliLink[] = [];
+const EMPTY_PACKETS: CliPacket[] = [];
+
 function nodeMap(nodes: CliNode[]) {
   return Object.fromEntries(nodes.map((node) => [node.id, node]));
 }
@@ -122,14 +125,17 @@ export function CliStage({ visual, playKey }: { visual: CliVisualState; playKey:
   const title = locale === "en" ? visual.title.en : visual.title.ko;
   const subtitle = visual.subtitle ? (locale === "en" ? visual.subtitle.en : visual.subtitle.ko) : "";
   const nodes = visual.nodes;
-  const links = visual.links || [];
-  const packets = visual.packets || [];
+  const links = visual.links ?? EMPTY_LINKS;
+  const packets = visual.packets ?? EMPTY_PACKETS;
   const byId = useMemo(() => nodeMap(nodes), [nodes]);
   const [tick, setTick] = useState(0);
 
+  // Remount packet animations only when the parent bumps playKey.
+  // Do not depend on `packets`: `visual.packets || []` was a new array every
+  // render and caused Maximum update depth / frozen nav clicks.
   useEffect(() => {
     setTick((value) => value + 1);
-  }, [playKey, packets]);
+  }, [playKey]);
 
   return (
     <div className="flex h-full flex-col rounded-2xl bg-[#f3efe4] p-4 ring-1 ring-foreground/10">
