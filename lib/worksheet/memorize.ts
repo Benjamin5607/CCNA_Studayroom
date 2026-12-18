@@ -1,0 +1,104 @@
+import type { SheetDay } from "@/lib/worksheet/lesson";
+
+export type MemorizeBlock = {
+  title: { ko: string; en: string };
+  note: { ko: string; en: string };
+  code: string;
+};
+
+/** Worksheet keeps only commands to memorize + a short note. */
+export const memorizeByDay: Record<SheetDay, MemorizeBlock[]> = {
+  "1": [
+    {
+      title: { ko: "장비 역할 한 줄", en: "Device roles in one line" },
+      note: {
+        ko: "허브=반복, 스위치=MAC, 라우터=IP. 실습은 /lab 시뮬레이터.",
+        en: "Hub=repeat, switch=MAC, router=IP. Practice in /lab.",
+      },
+      code: `Hub floods every port
+Switch forwards by destination MAC
+Router forwards by destination IP`,
+    },
+  ],
+  "2": [
+    {
+      title: { ko: "스위치 기본 조회", en: "Switch show commands" },
+      note: { ko: "테이블과 오류는 show로 읽는다.", en: "Read tables and errors with show." },
+      code: `SW1# show mac address-table
+SW1# show interfaces status
+SW1# show interfaces g0/1
+SW1(config-if)# speed auto
+SW1(config-if)# duplex auto
+SW1(config-if)# mdix auto`,
+    },
+  ],
+  "3": [
+    {
+      title: { ko: "인터페이스 IP", en: "Interface IP" },
+      note: { ko: "주소 넣고 no shutdown까지가 한 세트.", en: "Address plus no shutdown is one set." },
+      code: `R1(config)# interface g0/0
+R1(config-if)# ip address 192.168.1.1 255.255.255.0
+R1(config-if)# no shutdown
+R1# show ip interface brief
+R1(config)# ip route 0.0.0.0 0.0.0.0 192.168.1.254`,
+    },
+  ],
+  "4": [
+    {
+      title: { ko: "IPv6 기본", en: "IPv6 basics" },
+      note: { ko: "라우팅 켠 뒤 인터페이스에 IPv6 주소.", en: "Enable routing, then set interface IPv6." },
+      code: `R1(config)# ipv6 unicast-routing
+R1(config)# interface g0/0
+R1(config-if)# ipv6 address 2001:db8:1::1/64
+R1(config-if)# no shutdown
+R1# show ipv6 interface brief`,
+    },
+  ],
+  "5": [
+    {
+      title: { ko: "VLAN · Access · Trunk", en: "VLAN · Access · Trunk" },
+      note: { ko: "Access는 한 VLAN, Trunk는 여러 VLAN.", en: "Access = one VLAN; trunk = many." },
+      code: `SW1(config)# vlan 10
+SW1(config-vlan)# name Sales
+SW1(config)# interface g0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 10
+SW1(config)# interface g0/2
+SW1(config-if)# switchport mode trunk
+SW1# show vlan brief
+SW1# show interfaces trunk`,
+    },
+  ],
+  "6": [
+    {
+      title: { ko: "STP / RSTP", en: "STP / RSTP" },
+      note: { ko: "모드와 루트·포트 상태를 show로 확인.", en: "Check mode, root, and port state with show." },
+      code: `SW1(config)# spanning-tree mode rapid-pvst
+SW1(config)# spanning-tree vlan 1 root primary
+SW1# show spanning-tree
+SW1# show spanning-tree vlan 1`,
+    },
+  ],
+  "7": [
+    {
+      title: { ko: "EtherChannel · CDP", en: "EtherChannel · CDP" },
+      note: { ko: "LACP active/active가 안전. CDP로 이웃 확인.", en: "LACP active/active is safe. CDP shows neighbors." },
+      code: `SW1(config)# interface range g0/1 - 2
+SW1(config-if-range)# channel-group 1 mode active
+SW1# show etherchannel summary
+SW1# show cdp neighbors
+SW1# show lldp neighbors`,
+    },
+  ],
+  "8": [
+    {
+      title: { ko: "WLC 조회", en: "WLC show commands" },
+      note: { ko: "AP·클라이언트·WLAN 요약이 단골.", en: "AP, client, and WLAN summaries are favorites." },
+      code: `WLC# show ap summary
+WLC# show client summary
+WLC# show wlan summary
+WLC# show ap config general AP01
+WLC# show client detail <mac>`,
+    },
+  ],
+};

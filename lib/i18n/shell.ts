@@ -11,6 +11,7 @@ export type ShellCopy = {
   sectionCount: (seen: number, total: number) => string;
   clear: string;
   worksheet: string;
+  lab: string;
   print: string;
   printSheet: {
     title: string;
@@ -56,6 +57,7 @@ const ko: ShellCopy = {
   sectionCount: (seen, total) => `${seen} / ${total} 절`,
   clear: "읽은 표시 지우기",
   worksheet: "학습지",
+  lab: "실습",
   print: "인쇄",
   printSheet: {
     title: "연습문제 25",
@@ -238,6 +240,7 @@ const en: ShellCopy = {
   sectionCount: (seen, total) => `${seen} / ${total} sections`,
   clear: "Clear read marks",
   worksheet: "Sheet",
+  lab: "Lab",
   print: "Print",
   printSheet: {
     title: "25 practice problems",
