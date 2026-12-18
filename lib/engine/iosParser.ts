@@ -19,7 +19,7 @@ function modeOk(node: CommandNode, mode: IosMode) {
 /** Expand common interface abbreviations: g0/1 -> GigabitEthernet0/1 */
 export function expandInterface(token: string): string {
   const t = token.toLowerCase();
-  const m = t.match(/^(gi|g|fa|f|te|vlan|lo)(\d+(?:\/\d+)*(?:\.\d+)?)$/i);
+  const m = t.match(/^(gi|g|fa|f|te|vlan|lo|po)(\d+(?:\/\d+)*(?:\.\d+)?)$/i);
   if (!m) return token;
   const kind = m[1].toLowerCase();
   const rest = m[2];
@@ -28,6 +28,7 @@ export function expandInterface(token: string): string {
   if (kind === "te") return `TenGigabitEthernet${rest}`;
   if (kind === "vlan") return `Vlan${rest}`;
   if (kind === "lo") return `Loopback${rest}`;
+  if (kind === "po") return `Port-channel${rest}`;
   return token;
 }
 

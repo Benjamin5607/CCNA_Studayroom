@@ -21,7 +21,7 @@ export function LabImporterModal({ open, onClose }: { open: boolean; onClose: ()
     locale === "en"
       ? {
           title: "Create lab from daily notes",
-          body: "Paste today’s notes. The server uses the Vercel NVIDIA_API_KEY — no browser API key.",
+          body: "Paste today’s notes. The server builds an exam-style lab (English tasks + walkthrough) using Vercel NVIDIA_API_KEY.",
           key: "Study access key (if required)",
           save: "Save key",
           cancel: "Cancel",
@@ -30,7 +30,7 @@ export function LabImporterModal({ open, onClose }: { open: boolean; onClose: ()
         }
       : {
           title: "일일 자료로 랩 생성",
-          body: "학습 노트를 붙여넣는다. API 키는 Vercel의 NVIDIA_API_KEY를 쓰며 브라우저에 넣지 않는다.",
+          body: "학습 노트를 붙여넣으면 기출형 영문 Task + Walkthrough 랩을 만든다. API 키는 Vercel NVIDIA_API_KEY.",
           key: "Study access key (필요할 때만)",
           save: "키 저장",
           cancel: "취소",

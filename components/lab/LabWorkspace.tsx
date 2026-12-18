@@ -12,7 +12,12 @@ import { useLocale } from "@/lib/locale";
 
 const TerminalPane = dynamic(
   () => import("@/components/lab/TerminalPane").then((m) => m.TerminalPane),
-  { ssr: false, loading: () => <div className="grid h-72 place-items-center rounded-xl bg-[#1c241c] text-sm text-[#d7e7d0]">Loading console…</div> },
+  {
+    ssr: false,
+    loading: () => (
+      <div className="grid h-72 place-items-center rounded-xl bg-[#1c241c] text-sm text-[#d7e7d0]">Loading console…</div>
+    ),
+  },
 );
 
 function TimerBadge() {
@@ -45,13 +50,21 @@ export function LabWorkspace() {
   const activeLabId = useLabStore((s) => s.activeLabId);
   const activeDeviceId = useLabStore((s) => s.activeDeviceId);
   const devices = useLabStore((s) => s.devices);
+  const studyMode = useLabStore((s) => s.studyMode);
   const loadLab = useLabStore((s) => s.loadLab);
   const selectDevice = useLabStore((s) => s.selectDevice);
   const grade = useLabStore((s) => s.grade);
-  const startTimer = useLabStore((s) => s.startTimer);
+  const setStudyMode = useLabStore((s) => s.setStudyMode);
+  const randomizeActive = useLabStore((s) => s.randomizeActive);
   const [importerOpen, setImporterOpen] = useState(false);
 
   useEffect(() => {
+    const pattern = search.get("pattern");
+    if (pattern) {
+      const match = labs.find((lab) => lab.pattern === pattern || lab.id === pattern);
+      if (match && match.id !== activeLabId) loadLab(match);
+      return;
+    }
     const day = Number(search.get("day") || "");
     if (!Number.isFinite(day) || day < 1) return;
     const match = labs.find((lab) => lab.day === day);
@@ -62,17 +75,21 @@ export function LabWorkspace() {
     locale === "en"
       ? {
           back: "Notes",
-          title: "CCNA Lab Simulator",
+          title: "CCNA Exam Lab Bank",
           grade: "Grade",
           create: "+ From daily notes",
-          timer: "8 min",
+          randomize: "Randomize",
+          guided: "Guided",
+          exam: "Exam",
         }
       : {
           back: "교재",
-          title: "CCNA 실습 시뮬레이터",
+          title: "CCNA 기출 랩 뱅크",
           grade: "채점하기",
           create: "+ 일일 자료로 랩 생성",
-          timer: "8분",
+          randomize: "변형 문제",
+          guided: "따라하기",
+          exam: "실전",
         };
 
   return (
@@ -83,8 +100,28 @@ export function LabWorkspace() {
             {copy.back}
           </Link>
           <h1 className="text-lg font-bold sm:text-xl">{copy.title}</h1>
+          <div className="flex rounded-full bg-secondary p-0.5">
+            <button
+              type="button"
+              onClick={() => setStudyMode("guided")}
+              className={`rounded-full px-3 py-1 text-sm font-semibold ${
+                studyMode === "guided" ? "bg-primary text-primary-foreground" : ""
+              }`}
+            >
+              {copy.guided}
+            </button>
+            <button
+              type="button"
+              onClick={() => setStudyMode("exam")}
+              className={`rounded-full px-3 py-1 text-sm font-semibold ${
+                studyMode === "exam" ? "bg-primary text-primary-foreground" : ""
+              }`}
+            >
+              {copy.exam}
+            </button>
+          </div>
           <select
-            className="min-w-[12rem] flex-1 rounded-full bg-secondary px-3 py-1.5 text-sm font-semibold"
+            className="min-w-[14rem] flex-1 rounded-full bg-secondary px-3 py-1.5 text-sm font-semibold"
             value={activeLabId}
             onChange={(e) => {
               const lab = labs.find((l) => l.id === e.target.value);
@@ -93,8 +130,7 @@ export function LabWorkspace() {
           >
             {labs.map((lab) => (
               <option key={lab.id} value={lab.id}>
-                {lab.day ? `D${lab.day} · ` : ""}
-                {lab.title}
+                {lab.pattern ? `${lab.pattern}` : lab.title}
               </option>
             ))}
           </select>
@@ -107,10 +143,10 @@ export function LabWorkspace() {
           </button>
           <button
             type="button"
-            onClick={() => startTimer(8)}
+            onClick={() => randomizeActive()}
             className="rounded-full bg-secondary px-3 py-1.5 text-sm font-semibold"
           >
-            {copy.timer}
+            {copy.randomize}
           </button>
           <TimerBadge />
           <button

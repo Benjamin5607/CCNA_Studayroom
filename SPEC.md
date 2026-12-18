@@ -35,7 +35,7 @@ components/lab/
   TerminalPane.tsx
   LabImporterModal.tsx
   LabWorkspace.tsx
-lib/data/sampleLabs.ts
+lib/data/examLabs.ts
 lib/lab/ai.ts                    # generate-lab + ai-tutor (client)
 ```
 
@@ -111,3 +111,32 @@ export interface LabScenario {
 - 각 Phase 완료 후 `npm run build` 검증
 - xterm.js는 `dynamic(..., { ssr: false })`
 - 외부 DB·로그인 추가 금지
+
+## 9. Exam-Style Lab Bank & Guided/Exam Mode (Addendum)
+
+### A. Study Mode Toggle (`mode: 'guided' | 'exam'`)
+- **Guided Mode (따라하기):**
+  - 각 Task 하단에 `Walkthrough` 아코디언 제공.
+  - 현재 장비에서 입력해야 할 명령어를 한 줄씩 순서대로 하이라이트(`expectedCommand`)하고, 사용자가 터미널에 정확히 입력(축약형 허용)하면 자동으로 다음 명령어 스텝으로 넘어감.
+- **Exam Mode (실전):**
+  - Walkthrough 숨김, 영문 실전 시험 지문 표시, 8분 타이머 활성화, 채점 버튼 클릭 시에만 결과 공개.
+
+### B. Extended `LabScenario` Schema
+각 Task에 아래 필드를 추가한다:
+```ts
+walkthrough: Array<{
+  deviceId: string;
+  command: string;      // 예: "switchport trunk native vlan 99"
+  explanation: string;  // 예: "트렁크 포트의 네이티브 VLAN을 99로 변경"
+  explanationEn?: string;
+}>;
+descriptionEn?: string; // English exam stem (primary in Exam mode)
+```
+
+### C. Built-in CCNA Exam Pattern Bank (`lib/data/examLabs.ts`)
+- `sampleLabs.ts`를 대체하여 CCNA 200-301 핵심 기출 유형 10종(VLAN/Trunk, LACP EtherChannel, Router-on-a-Stick, Static/Floating Route, OSPFv2, Extended ACL, PAT, SSH, DHCP, Troubleshooting)의 JSON 시나리오를 기본 탑재한다.
+- 모든 랩은 실제 시험과 동일하게 영문 Task 지문을 기본으로 하고, 한국어 번역 토글 버튼을 제공한다.
+
+### D. Updated `/api/lab-ai` Behavior
+- 사용자가 매일 학습 자료를 붙여넣으면 단순 요약 랩이 아니라, CCNA 200-301 실전 시험 스타일의 영문 시나리오(Task 3~4개 + Walkthrough 정답 명령어 포함) JSON으로 변환한다.
+- "변형 문제 생성 (Randomize)" 버튼 클릭 시 현재 랩의 IP 대역, VLAN ID, 인터페이스 번호만 다르게 재생성해 반복 숙달을 지원한다.
