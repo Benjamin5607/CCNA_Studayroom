@@ -1,6 +1,34 @@
 import type { DeviceConfig, DeviceRuntime, GradeResult, LabScenario } from "@/lib/engine/types";
 
+/**
+ * Resolve dotted assertion paths. Interface names may contain dots
+ * (e.g. GigabitEthernet0/0.10), so under `interfaces` we match the
+ * longest existing key before continuing into nested properties.
+ */
 function getByPath(obj: unknown, path: string): unknown {
+  const bracket = path.match(/^([^.\[]+)\[(?:'|")?([^\]'"]+)(?:'|")?\](.*)$/);
+  if (bracket) {
+    const base = (obj as Record<string, unknown> | null)?.[bracket[1]];
+    if (base == null || typeof base !== "object") return undefined;
+    const child = (base as Record<string, unknown>)[bracket[2]];
+    const rest = bracket[3].replace(/^\./, "");
+    return rest ? getByPath(child, rest) : child;
+  }
+
+  if (path.startsWith("interfaces.") && obj && typeof obj === "object") {
+    const rest = path.slice("interfaces.".length);
+    const interfaces = (obj as { interfaces?: Record<string, unknown> }).interfaces;
+    if (interfaces && typeof interfaces === "object") {
+      const keys = Object.keys(interfaces).sort((a, b) => b.length - a.length);
+      for (const key of keys) {
+        if (rest === key) return interfaces[key];
+        if (rest.startsWith(`${key}.`)) {
+          return getByPath(interfaces[key], rest.slice(key.length + 1));
+        }
+      }
+    }
+  }
+
   const parts = path.replace(/\[(\d+)\]/g, ".$1").split(".").filter(Boolean);
   let cur: unknown = obj;
   for (const part of parts) {

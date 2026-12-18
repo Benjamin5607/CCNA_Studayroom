@@ -544,6 +544,23 @@ export const examLabs: LabScenario[] = [
   examTroubleshoot,
 ];
 
+/** Map chapter day → closest built-in exam pattern for deep links. */
+export const dayToExamLabId: Record<number, string> = {
+  1: "exam-ssh",
+  2: "exam-ssh",
+  3: "exam-static-route",
+  4: "exam-dhcp",
+  5: "exam-vlan-trunk",
+  6: "exam-troubleshoot",
+  7: "exam-etherchannel",
+  8: "exam-troubleshoot",
+};
+
 export function examLabById(id: string) {
   return examLabs.find((lab) => lab.id === id);
+}
+
+export function examLabForDay(day: number) {
+  const id = dayToExamLabId[day];
+  return id ? examLabById(id) : undefined;
 }
