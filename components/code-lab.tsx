@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState, type FormEvent } from "react";
+import { CliStage } from "@/components/cli-stage";
 import type { CliCommand, CliLabSpec, CliVisualState } from "@/lib/cli-labs/types";
 import { useLocale } from "@/lib/locale";
 
@@ -22,67 +23,13 @@ function findCommand(spec: CliLabSpec, raw: string): CliCommand | null {
   return null;
 }
 
-function toneClass(tone?: "ok" | "warn" | "mute") {
-  if (tone === "warn") return "bg-[#f6d7c8]";
-  if (tone === "mute") return "bg-white/50";
-  return "bg-white";
-}
-
-function VisualPanel({ visual }: { visual: CliVisualState }) {
-  const { locale } = useLocale();
-  const title = locale === "en" ? visual.title.en : visual.title.ko;
-  const subtitle = visual.subtitle ? (locale === "en" ? visual.subtitle.en : visual.subtitle.ko) : "";
-  return (
-    <div className="flex h-full flex-col rounded-2xl bg-[#f3efe4] p-4 ring-1 ring-foreground/10">
-      <p className="text-sm font-bold">{title}</p>
-      {subtitle ? <p className="mt-1 text-sm leading-6 text-foreground/75">{subtitle}</p> : null}
-      <div className="mt-4 grid flex-1 gap-3 sm:grid-cols-2">
-        {visual.nodes.map((node) => (
-          <div
-            key={node.id}
-            className={`rounded-xl px-3 py-3 ring-1 ring-foreground/10 ${toneClass(node.tone)}`}
-          >
-            <p className="font-mono text-sm font-semibold">{node.label}</p>
-            <p className="mt-1 text-xs text-muted-foreground">{node.role}</p>
-          </div>
-        ))}
-      </div>
-      {visual.links && visual.links.length > 0 ? (
-        <ul className="mt-4 space-y-2 text-sm">
-          {visual.links.map((link) => (
-            <li
-              key={`${link.from}-${link.to}-${link.label || ""}`}
-              className={`rounded-lg px-3 py-2 font-mono text-xs ${
-                link.tone === "warn" ? "bg-[#f6d7c8]" : "bg-white/80"
-              }`}
-            >
-              {`${link.from} -> ${link.to}${link.label ? ` · ${link.label}` : ""}`}
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      {visual.chips && visual.chips.length > 0 ? (
-        <div className="mt-4 flex flex-wrap gap-2">
-          {visual.chips.map((chip) => (
-            <span
-              key={`${chip.label}-${chip.value}`}
-              className="rounded-full bg-white px-3 py-1 text-xs font-semibold ring-1 ring-foreground/10"
-            >
-              {chip.label}: <span className="font-mono">{chip.value}</span>
-            </span>
-          ))}
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
 export function CodeLab({ spec }: { spec: CliLabSpec }) {
   const { locale } = useLocale();
   const [line, setLine] = useState("");
   const [history, setHistory] = useState<{ prompt: string; command: string; output: string }[]>([]);
   const [visual, setVisual] = useState<CliVisualState>(spec.idleVisual);
   const [active, setActive] = useState<string | null>(null);
+  const [playKey, setPlayKey] = useState(0);
   const scroller = useRef<HTMLDivElement>(null);
 
   const copy = useMemo(() => {
@@ -113,6 +60,7 @@ export function CodeLab({ spec }: { spec: CliLabSpec }) {
     setHistory((prev) => [...prev, { prompt: spec.prompt, command: commandText, output }]);
     setVisual(hit?.visual || spec.idleVisual);
     setActive(commandText);
+    setPlayKey((value) => value + 1);
     setLine("");
     requestAnimationFrame(() => {
       if (scroller.current) scroller.current.scrollTop = scroller.current.scrollHeight;
@@ -157,6 +105,7 @@ export function CodeLab({ spec }: { spec: CliLabSpec }) {
                 setHistory([]);
                 setVisual(spec.idleVisual);
                 setActive(null);
+                setPlayKey((value) => value + 1);
               }}
             >
               {copy.clear}
@@ -195,7 +144,7 @@ export function CodeLab({ spec }: { spec: CliLabSpec }) {
             </button>
           </form>
         </div>
-        <VisualPanel visual={visual} />
+        <CliStage visual={visual} playKey={playKey} />
       </div>
     </div>
   );

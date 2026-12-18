@@ -1,8 +1,10 @@
 "use client";
 
 import { ArpWalk, CableMatch, FaultBench, FramePlate, SwitchBench } from "@/components/day2-labs";
+import { CodeLab } from "@/components/code-lab";
 import { Flashcards, Quiz } from "@/components/quiz-panel";
 import { Figure, Note } from "@/components/textbook";
+import { day2SwitchingLab } from "@/lib/cli-labs/day2-switching";
 import { day2Chapter } from "@/lib/i18n/day2-chapter";
 import { useLocale } from "@/lib/locale";
 
@@ -183,6 +185,7 @@ export function ChapterDay2() {
         <h2 className="text-3xl font-bold">{c.cliTitle}</h2>
         <p className="max-w-2xl leading-8">{c.cliBody}</p>
         <pre className="overflow-x-auto rounded-2xl bg-paper px-4 py-4 text-sm leading-7 ring-1 ring-foreground/10">{c.commands}</pre>
+        <CodeLab spec={day2SwitchingLab} />
         <div className="grid gap-3 md:grid-cols-2">
           {c.cliCards.map(([title, body]) => (
             <div key={title} className="rounded-2xl bg-paper px-4 py-3 ring-1 ring-foreground/10">

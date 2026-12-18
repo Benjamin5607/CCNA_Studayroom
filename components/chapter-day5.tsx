@@ -1,8 +1,10 @@
 "use client";
 
+import { CodeLab } from "@/components/code-lab";
 import { DtpBench, PortBench, RouteBench } from "@/components/day5-labs";
 import { Flashcards, Quiz } from "@/components/quiz-panel";
 import { Figure, Note } from "@/components/textbook";
+import { day5VlanLab } from "@/lib/cli-labs/day5-vlan";
 import { day5Chapter } from "@/lib/i18n/day5-chapter";
 import { useLocale } from "@/lib/locale";
 
@@ -104,6 +106,7 @@ export function ChapterDay5() {
         <h2 className="text-3xl font-bold">{c.cliTitle}</h2>
         <p className="max-w-2xl leading-8">{c.cliBody}</p>
         <pre className="overflow-x-auto rounded-2xl bg-paper px-4 py-4 text-sm leading-7 ring-1 ring-foreground/10">{c.commands}</pre>
+        <CodeLab spec={day5VlanLab} />
         <div className="grid gap-3 sm:grid-cols-2">
           {c.cliCards.map(([title, body]) => (
             <div key={title} className="rounded-2xl bg-paper px-4 py-3 ring-1 ring-foreground/10">

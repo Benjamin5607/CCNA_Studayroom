@@ -124,6 +124,20 @@ FF = 11111111  ← 전부 1, 브로드캐스트`,
     "TCP 3-way handshake, 순서 번호, 윈도우.",
     "라우터와 스위치 CLI에서 인터페이스 주소를 넣고 MAC 테이블을 확인하는 명령.",
   ],
+  cliTitle: "코드랩 — 장비가 프레임을 다루는 방식",
+  cliBody:
+    "아래 명령을 치면 가운데 장비가 허브·스위치·라우터로 바뀌고, 프레임이 링크로 움직이는 걸 본다. 글만 읽지 말고 애니로 충돌 도메인과 브로드캐스트 도메인을 확인한다.",
+  commands: `LAB# demo hub flood
+LAB# demo switch forward
+LAB# demo router route
+LAB# show collision-domain
+LAB# show broadcast-domain`,
+  cliCards: [
+    ["허브", "들어온 신호를 모든 포트로 복제한다. 유니캐스트도 메아리다."],
+    ["스위치", "목적지 MAC을 알고 있으면 그 포트로만 보낸다."],
+    ["라우터", "다른 네트워크로만 넘긴다. 같은 LAN이면 라우터가 필요 없다."],
+    ["도메인", "충돌은 포트마다, 브로드캐스트는 라우터(또는 VLAN)에서 끊긴다."],
+  ],
   quizTitle: "확인하고 닫기",
   quizBody: "카드를 누르면 뒷면이 나온다. 그 다음 열두 문제는 오늘 문장만으로 풀린다. 고른 뒤에는 왜 그 답이 되는지 먼저 읽고 넘어간다.",
 };
@@ -251,6 +265,16 @@ FF = 11111111  ← all ones, broadcast`,
     "Creating VLANs to split broadcast domains inside a switch.",
     "The TCP 3-way handshake, sequence numbers, and the window.",
     "Putting an interface address on a router or switch and checking the MAC table from the CLI.",
+  ],
+  cliTitle: "Code Lab — how each device handles a frame",
+  cliBody:
+    "Run the commands below. The middle device becomes a hub, switch, or router, and frames animate along the links. Watch collision and broadcast domains instead of only reading text.",
+  commands: ko.commands,
+  cliCards: [
+    ["Hub", "Copies the signal out every port. Even a unicast echoes."],
+    ["Switch", "If it knows the destination MAC, it sends only to that port."],
+    ["Router", "Forwards only to another network. Same LAN does not need the router."],
+    ["Domains", "Collisions stop per port. Broadcasts stop at a router (or VLAN)."],
   ],
   quizTitle: "Check it and close",
   quizBody: "Press a card to see the back. The twelve questions after that use only today's sentences. After you choose, read why that answer is the one before you move on.",
