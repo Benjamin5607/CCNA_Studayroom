@@ -53,7 +53,7 @@
   {
     "name": "vlan",
     "help": "VLAN commands",
-    "modes": ["config"]
+    "modes": ["config", "config-vlan"]
   },
   {
     "name": "name",
@@ -63,7 +63,7 @@
   {
     "name": "interface",
     "help": "Select an interface to configure",
-    "modes": ["config"]
+    "modes": ["config", "config-if", "config-vlan", "config-router"]
   },
   {
     "name": "ip",

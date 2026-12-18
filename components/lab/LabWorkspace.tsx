@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { LabImporterModal } from "@/components/lab/LabImporterModal";
 import { TaskPanel } from "@/components/lab/TaskPanel";
 import { TopologyView } from "@/components/lab/TopologyView";
+import { dayToExamLabId } from "@/lib/data/examLabs";
 import { useLabStore } from "@/lib/store/useLabStore";
 import { useLocale } from "@/lib/locale";
 
@@ -61,13 +62,19 @@ export function LabWorkspace() {
   useEffect(() => {
     const pattern = search.get("pattern");
     if (pattern) {
-      const match = labs.find((lab) => lab.pattern === pattern || lab.id === pattern);
+      const decoded = decodeURIComponent(pattern);
+      const match = labs.find(
+        (lab) => lab.id === decoded || lab.pattern === decoded || lab.title === decoded,
+      );
       if (match && match.id !== activeLabId) loadLab(match);
       return;
     }
     const day = Number(search.get("day") || "");
     if (!Number.isFinite(day) || day < 1) return;
-    const match = labs.find((lab) => lab.day === day);
+    const mappedId = dayToExamLabId[day];
+    const match =
+      (mappedId ? labs.find((lab) => lab.id === mappedId) : undefined) ||
+      labs.find((lab) => lab.day === day);
     if (match && match.id !== activeLabId) loadLab(match);
   }, [search, labs, activeLabId, loadLab]);
 
@@ -128,9 +135,9 @@ export function LabWorkspace() {
               if (lab) loadLab(lab);
             }}
           >
-            {labs.map((lab) => (
+            {labs.map((lab, index) => (
               <option key={lab.id} value={lab.id}>
-                {lab.pattern ? `${lab.pattern}` : lab.title}
+                {`${index + 1}. ${lab.pattern || lab.title}`}
               </option>
             ))}
           </select>

@@ -301,7 +301,7 @@ export function execLine(device: DeviceRuntime, raw: string): ExecResult {
     return { device: next, output: "" };
   }
 
-  if (head === "vlan" && next.mode === "config") {
+  if (head === "vlan" && (next.mode === "config" || next.mode === "config-vlan")) {
     const id = Number(originalArgs[1]);
     if (!Number.isFinite(id)) return { device, output: "% Incomplete command." };
     if (!config.vlans[id]) config.vlans[id] = { name: `VLAN${id}` };
@@ -317,7 +317,11 @@ export function execLine(device: DeviceRuntime, raw: string): ExecResult {
     return { device: next, output: "" };
   }
 
-  if (head === "interface" && next.mode === "config") {
+  // Real IOS allows jumping to another interface from (config-if)#
+  if (
+    head === "interface" &&
+    (next.mode === "config" || next.mode === "config-if" || next.mode === "config-vlan")
+  ) {
     const name = expandInterface(originalArgs[1] || "");
     if (!name) return { device, output: "% Incomplete command." };
     ensureIface(config, name);

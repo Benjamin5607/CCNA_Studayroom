@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { commandMatches } from "@/lib/engine/commandMatch";
 import { helpFor, parseCommand, tabComplete } from "@/lib/engine/iosParser";
 import { createDeviceRuntime, execLine, promptFor } from "@/lib/engine/iosStateMachine";
 import { gradeLab } from "@/lib/engine/grader";
 import { emptyConfig, type LabScenario } from "@/lib/engine/types";
+import { examEtherchannel, examLabs, examVlanTrunk } from "@/lib/data/examLabs";
 
 describe("iosParser", () => {
   it("expands conf t", () => {
@@ -109,4 +111,84 @@ describe("grader", () => {
     expect(graded.results[0].pass).toBe(true);
     expect(graded.saveWarning).toBeTruthy();
   });
+});
+
+describe("exam lab guided walkthroughs", () => {
+  it("completes VLAN & Trunking walkthrough and passes grade", () => {
+    const devices: Record<string, ReturnType<typeof createDeviceRuntime>> = {};
+    for (const device of examVlanTrunk.devices) {
+      devices[device.id] = createDeviceRuntime(
+        device.id,
+        device.type,
+        structuredClone(device.initialConfig),
+      );
+    }
+    const steps = examVlanTrunk.tasks.flatMap((task) => task.walkthrough || []);
+    expect(steps.length).toBeGreaterThan(5);
+    for (const step of steps) {
+      const device = devices[step.deviceId];
+      expect(device).toBeTruthy();
+      expect(commandMatches(step.command, step.command, device.mode)).toBe(true);
+      // abbreviations should also match
+      if (step.command === "configure terminal") {
+        expect(commandMatches("conf t", step.command, device.mode)).toBe(true);
+      }
+      if (step.command === "enable") {
+        expect(commandMatches("en", step.command, device.mode)).toBe(true);
+      }
+      devices[step.deviceId] = execLine(device, step.command).device;
+    }
+    const graded = gradeLab(examVlanTrunk, devices);
+    expect(graded.results.every((r) => r.pass)).toBe(true);
+    expect(graded.saveWarning).toBeUndefined();
+  });
+
+  it("completes EtherChannel walkthrough steps without parser errors", () => {
+    const devices: Record<string, ReturnType<typeof createDeviceRuntime>> = {};
+    for (const device of examEtherchannel.devices) {
+      devices[device.id] = createDeviceRuntime(
+        device.id,
+        device.type,
+        structuredClone(device.initialConfig),
+      );
+    }
+    const steps = examEtherchannel.tasks.flatMap((task) => task.walkthrough || []);
+    for (const step of steps) {
+      const before = devices[step.deviceId];
+      const result = execLine(before, step.command);
+      expect(result.output).not.toMatch(/% Invalid|Incomplete command/i);
+      devices[step.deviceId] = result.device;
+    }
+    const graded = gradeLab(examEtherchannel, devices);
+    expect(graded.results.every((r) => r.pass)).toBe(true);
+  });
+
+  it.each(examLabs.map((lab) => [lab.id, lab] as const))(
+    "guided walkthrough grades pass for %s",
+    (_id, lab) => {
+      const devices: Record<string, ReturnType<typeof createDeviceRuntime>> = {};
+      for (const device of lab.devices) {
+        devices[device.id] = createDeviceRuntime(
+          device.id,
+          device.type,
+          structuredClone(device.initialConfig),
+        );
+      }
+      const steps = lab.tasks.flatMap((task) => task.walkthrough || []);
+      expect(steps.length).toBeGreaterThan(0);
+      for (const step of steps) {
+        const before = devices[step.deviceId];
+        expect(before, `missing device ${step.deviceId}`).toBeTruthy();
+        const result = execLine(before, step.command);
+        expect(result.output, `${lab.id}: ${step.command}`).not.toMatch(
+          /% Invalid|Incomplete command|Ambiguous command/i,
+        );
+        devices[step.deviceId] = result.device;
+      }
+      const graded = gradeLab(lab, devices);
+      const failed = graded.results.filter((r) => !r.pass);
+      expect(failed, JSON.stringify(failed)).toEqual([]);
+      if (lab.requireSave) expect(graded.saveWarning).toBeUndefined();
+    },
+  );
 });
