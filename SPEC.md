@@ -5,7 +5,7 @@
 
 - **Core Principle:** 터미널 UX(모드 전환, `Tab` 자동완성, `?` 도움말, 설정 저장)는 **결정론적 상태 머신(TypeScript)**으로 0ms 지연 없이 구현하고, 학습 자료의 Lab JSON 변환 및 오답 힌트만 **LLM API**에 위임한다.
 - **Constraints:** Zero-cost, Local-first (LocalStorage), PC & 모바일 반응형 지원, 별도 백엔드 서버 없이 Next.js 단독 실행.
-- **Repo note:** 이 저장소는 GitHub Pages(`output: "export"`)로 배포되므로 LLM은 API Route 대신 **브라우저 → OpenAI-compatible endpoint** 호출(키는 LocalStorage)로 구현한다. 스키마·UX는 아래 SPEC과 동일하다.
+- **Repo note:** GitHub Pages(`output: "export"`)라서 LLM은 `cisco_interview` Vercel의 `/api/lab-ai`로 프록시한다. 키는 **Vercel `NVIDIA_API_KEY`**(기존 학습지와 동일)만 사용하며 브라우저에 API 키를 두지 않는다.
 - **Integration:** 일자별 Code Lab은 `/lab` 시뮬레이터로 통합한다. 학습지(worksheet)에는 외울 코드와 짧은은 설명만 남긴다.
 
 ---
@@ -15,7 +15,7 @@
 - **Terminal UI:** `@xterm/xterm`, `@xterm/addon-fit`
 - **Topology UI:** `@xyflow/react` (장비 노드 클릭 시 해당 장비 콘솔로 즉시 전환)
 - **State Management:** `zustand` + `persist` (LocalStorage 저장)
-- **LLM API:** OpenAI-compatible fetch (`LLM_BASE_URL` / LocalStorage 설정으로 교체 가능)
+- **LLM API:** Vercel `cisco-interview-one` → `/api/lab-ai` (server `NVIDIA_API_KEY`)
 
 ---
 
