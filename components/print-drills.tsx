@@ -34,6 +34,8 @@ const sheetDayOf = {
   day6: "6",
   day7: "7",
   day8: "8",
+  day9: "9",
+  day10: "10",
 } as const;
 
 let printHandler: (() => Promise<void>) | null = null;

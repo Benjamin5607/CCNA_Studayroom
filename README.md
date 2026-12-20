@@ -16,7 +16,11 @@
 
 8일차는 무선 RF(2.4·5·6 GHz), Lightweight AP·WLC·CAPWAP, FlexConnect, WPA3다. 주소는 `/day/8/`다. 6~8일차 CLI 절에는 명령을 실행하며 결과가 그림으로 바뀌는 코드랩이 있다.
 
-1일차 장비 비교, OSI, 캡슐화는 눌러 보며 읽고 카드와 12문제로 닫는다. 2일차는 프레임 칸, ARP 단계, 스위치 다섯 동작, 케이블 종류, 인터페이스 오류를 같은 방식으로 눌러 본다. 3일차는 주소 종류, CIDR 블록, VLSM 순서를 눌러 본다. 4일차는 주소 축약, 프리픽스, EUI-64 세 단계를 눌러 본다. 5일차는 Access·Trunk·Native, DTP 조합, RoAS와 SVI 함정을 눌러 본다. 6일차는 Root BID, Cost, Discarding, Access Guard 콤보를 눌러 본다. 7일차는 LACP·PAgP 조합, 멤버 일치 규칙, CDP/LLDP 타이머를 눌러 본다. 8일차는 1·6·11, CAPWAP 포트, FlexConnect, WPA3를 눌러 보고 WLC 코드랩으로 확인한다.
+9일차는 라우팅 테이블, LPM·AD·Metric, 정적·기본·플로팅 라우트, Next-Hop과 출구 인터페이스다. 주소는 `/day/9/`다.
+
+10일차는 Single-Area OSPFv2, Router ID, Cost와 기준 대역폭, Neighbor, DR/BDR, OSPF CLI다. 주소는 `/day/10/`다.
+
+1일차 장비 비교, OSI, 캡슐화는 눌러 보며 읽고 카드와 12문제로 닫는다. 2일차는 프레임 칸, ARP 단계, 스위치 다섯 동작, 케이블 종류, 인터페이스 오류를 같은 방식으로 눌러 본다. 3일차는 주소 종류, CIDR 블록, VLSM 순서를 눌러 본다. 4일차는 주소 축약, 프리픽스, EUI-64 세 단계를 눌러 본다. 5일차는 Access·Trunk·Native, DTP 조합, RoAS와 SVI 함정을 눌러 본다. 6일차는 Root BID, Cost, Discarding, Access Guard 콤보를 눌러 본다. 7일차는 LACP·PAgP 조합, 멤버 일치 규칙, CDP/LLDP 타이머를 눌러 본다. 8일차는 1·6·11, CAPWAP 포트, FlexConnect, WPA3를 눌러 보고 WLC 코드랩으로 확인한다. 9일차는 LPM·AD·Metric, 정적 종류, Next-Hop을 눌러 본다. 10일차는 Cost, Router ID 순서, DR 선출을 눌러 본다.
 
 ## 실행
 
