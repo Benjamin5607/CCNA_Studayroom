@@ -34,6 +34,10 @@ const FIGURE_SIZE: Record<string, [number, number]> = {
   "/figures/cdp-lldp.jpg": [1024, 576],
   "/figures/wlan-rf-security.jpg": [1024, 576],
   "/figures/wlan-capwap.jpg": [1024, 576],
+  "/figures/routing-table-rules.jpg": [1024, 576],
+  "/figures/static-floating.jpg": [1024, 576],
+  "/figures/ospf-basics.jpg": [1024, 576],
+  "/figures/ospf-neighbors.jpg": [1024, 576],
 };
 
 export function Figure({

@@ -101,4 +101,28 @@ WLC# show ap config general AP01
 WLC# show client detail <mac>`,
     },
   ],
+  "9": [
+    {
+      title: { ko: "정적 · 기본 · 플로팅", en: "Static · default · floating" },
+      note: { ko: "S*는 기본 라우트. 맨 끝 AD가 1보다 크면 백업.", en: "S* is the default route. A trailing AD above 1 is backup." },
+      code: `R1(config)# ip route 192.168.20.0 255.255.255.0 10.1.1.2
+R1(config)# ip route 0.0.0.0 0.0.0.0 10.1.1.2
+R1(config)# ip route 192.168.20.0 255.255.255.0 10.1.1.6 5
+R1# show ip route
+R1# show ip route static`,
+    },
+  ],
+  "10": [
+    {
+      title: { ko: "Single-Area OSPF", en: "Single-area OSPF" },
+      note: { ko: "와일드카드는 마스크의 반대. LAN은 passive. RID 변경은 프로세스 재시작.", en: "Wildcard is the inverse mask. Passive the LAN. Restart the process after a RID change." },
+      code: `R1(config)# router ospf 1
+R1(config-router)# router-id 1.1.1.1
+R1(config-router)# network 192.168.10.0 0.0.0.255 area 0
+R1(config-router)# passive-interface g0/1
+R1(config-if)# ip ospf 1 area 0
+R1# show ip ospf neighbor
+R1# show ip route ospf`,
+    },
+  ],
 };

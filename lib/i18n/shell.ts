@@ -21,7 +21,7 @@ export type ShellCopy = {
     bank: string;
     notes: string;
   };
-  days: { id: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8"; href: string; label: string }[];
+  days: { id: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8" | "day9" | "day10"; href: string; label: string }[];
   day1: { kicker: string; short: string; title: string; sections: Section[] };
   day2: { kicker: string; short: string; title: string; sections: Section[] };
   day3: { kicker: string; short: string; title: string; sections: Section[] };
@@ -30,6 +30,8 @@ export type ShellCopy = {
   day6: { kicker: string; short: string; title: string; sections: Section[] };
   day7: { kicker: string; short: string; title: string; sections: Section[] };
   day8: { kicker: string; short: string; title: string; sections: Section[] };
+  day9: { kicker: string; short: string; title: string; sections: Section[] };
+  day10: { kicker: string; short: string; title: string; sections: Section[] };
   quiz: {
     front: string;
     back: string;
@@ -76,6 +78,8 @@ const ko: ShellCopy = {
     { id: "day6", href: "/day/6", label: "6일차" },
     { id: "day7", href: "/day/7", label: "7일차" },
     { id: "day8", href: "/day/8", label: "8일차" },
+    { id: "day9", href: "/day/9", label: "9일차" },
+    { id: "day10", href: "/day/10", label: "10일차" },
   ],
   day1: {
     kicker: "1일차 교재",
@@ -183,6 +187,32 @@ const ko: ShellCopy = {
       { id: "quiz", label: "8일차 퀴즈" },
     ],
   },
+  day9: {
+    kicker: "9일차 교재",
+    short: "9일차",
+    title: "CCNA 200-301 9일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "rules", label: "3대 규칙" },
+      { id: "static", label: "정적 라우팅" },
+      { id: "hop", label: "Next-Hop" },
+      { id: "cli", label: "라우팅 명령" },
+      { id: "quiz", label: "9일차 퀴즈" },
+    ],
+  },
+  day10: {
+    kicker: "10일차 교재",
+    short: "10일차",
+    title: "CCNA 200-301 10일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "ospf", label: "OSPF와 Cost" },
+      { id: "rid", label: "Router ID" },
+      { id: "neighbor", label: "이웃과 DR" },
+      { id: "cli", label: "OSPF 명령" },
+      { id: "quiz", label: "10일차 퀴즈" },
+    ],
+  },
   quiz: {
     front: "앞면",
     back: "뒷면",
@@ -196,7 +226,11 @@ const ko: ShellCopy = {
     wrongOnly: "오답만 다시",
     best: (best, total) => `이 브라우저에서 가장 높았던 점수 ${best} / ${total}`,
     score: (day) =>
-      day === "day8"
+      day === "day10"
+        ? "10일차 점수"
+        : day === "day9"
+        ? "9일차 점수"
+        : day === "day8"
         ? "8일차 점수"
         : day === "day7"
           ? "7일차 점수"
@@ -212,7 +246,11 @@ const ko: ShellCopy = {
                   ? "2일차 점수"
                   : "1일차 점수",
     perfect: (day) =>
-      day === "day8"
+      day === "day10"
+        ? "이번 라운드를 모두 맞혔다. RID는 Loopback 먼저, Cost는 1 미만이면 1, DR은 비선점, passive-interface만 내일 한 번 더 말하면 된다."
+        : day === "day9"
+        ? "이번 라운드를 모두 맞혔다. LPM이 AD보다 먼저, S*, 플로팅 AD, Connected 0·Static 1·OSPF 110만 내일 한 번 더 말하면 된다."
+        : day === "day8"
         ? "이번 라운드를 모두 맞혔다. 1·6·11, CAPWAP 5246/5247, FlexConnect Standalone, WPA3·Enterprise만 내일 한 번 더 말하면 된다."
         : day === "day7"
           ? "이번 라운드를 모두 맞혔다. Active+Passive는 묶이고, Passive+Passive와 Auto+Auto는 실패, CDP 60/180·LLDP 30/120만 내일 한 번 더 말하면 된다."
@@ -259,6 +297,8 @@ const en: ShellCopy = {
     { id: "day6", href: "/day/6", label: "Day 6" },
     { id: "day7", href: "/day/7", label: "Day 7" },
     { id: "day8", href: "/day/8", label: "Day 8" },
+    { id: "day9", href: "/day/9", label: "Day 9" },
+    { id: "day10", href: "/day/10", label: "Day 10" },
   ],
   day1: {
     kicker: "Day 1 notes",
@@ -366,6 +406,32 @@ const en: ShellCopy = {
       { id: "quiz", label: "Day 8 quiz" },
     ],
   },
+  day9: {
+    kicker: "Day 9 notes",
+    short: "Day 9",
+    title: "CCNA 200-301 Day 9",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "rules", label: "Three rules" },
+      { id: "static", label: "Static routes" },
+      { id: "hop", label: "Next hop" },
+      { id: "cli", label: "Routing commands" },
+      { id: "quiz", label: "Day 9 quiz" },
+    ],
+  },
+  day10: {
+    kicker: "Day 10 notes",
+    short: "Day 10",
+    title: "CCNA 200-301 Day 10",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "ospf", label: "OSPF and cost" },
+      { id: "rid", label: "Router ID" },
+      { id: "neighbor", label: "Neighbors and DR" },
+      { id: "cli", label: "OSPF commands" },
+      { id: "quiz", label: "Day 10 quiz" },
+    ],
+  },
   quiz: {
     front: "Front",
     back: "Back",
@@ -379,7 +445,11 @@ const en: ShellCopy = {
     wrongOnly: "Retry missed",
     best: (best, total) => `Best score in this browser: ${best} / ${total}`,
     score: (day) =>
-      day === "day8"
+      day === "day10"
+        ? "Day 10 score"
+        : day === "day9"
+        ? "Day 9 score"
+        : day === "day8"
         ? "Day 8 score"
         : day === "day7"
           ? "Day 7 score"
@@ -395,7 +465,11 @@ const en: ShellCopy = {
                     ? "Day 2 score"
                     : "Day 1 score",
     perfect: (day) =>
-      day === "day8"
+      day === "day10"
+        ? "You got this round. Say loopback before a physical RID, cost below 1 becomes 1, DR is non-preemptive, and passive-interface once more tomorrow."
+        : day === "day9"
+        ? "You got this round. Say LPM before AD, S*, floating AD, and Connected 0 / Static 1 / OSPF 110 once more tomorrow."
+        : day === "day8"
         ? "You got this round. Say 1-6-11, CAPWAP 5246/5247, FlexConnect Standalone, and WPA3 Enterprise once more tomorrow."
         : day === "day7"
           ? "You got this round. Say Active+Passive bundles, Passive+Passive and Auto+Auto fail, and CDP 60/180 with LLDP 30/120 once more tomorrow."
