@@ -38,6 +38,8 @@ const FIGURE_SIZE: Record<string, [number, number]> = {
   "/figures/static-floating.jpg": [1024, 576],
   "/figures/ospf-basics.jpg": [1024, 576],
   "/figures/ospf-neighbors.jpg": [1024, 576],
+  "/figures/hsrp-dhcp.jpg": [1024, 576],
+  "/figures/nat-pat.jpg": [1024, 576],
 };
 
 export function Figure({

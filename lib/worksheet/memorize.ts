@@ -125,4 +125,27 @@ R1# show ip ospf neighbor
 R1# show ip route ospf`,
     },
   ],
+  "11": [
+    {
+      title: { ko: "HSRP · DHCP · PAT", en: "HSRP · DHCP · PAT" },
+      note: {
+        ko: "preempt와 helper 위치, NAT inside/outside와 overload를 한 세트로 외운다.",
+        en: "Memorize preempt, helper placement, NAT inside/outside, and overload as one set.",
+      },
+      code: `R1(config-if)# standby 10 ip 192.168.1.1
+R1(config-if)# standby 10 priority 110
+R1(config-if)# standby 10 preempt
+R1(config)# ip dhcp excluded-address 192.168.1.1 192.168.1.10
+R1(config)# ip dhcp pool OFFICE_LAN
+R1(dhcp-config)# network 192.168.1.0 255.255.255.0
+R1(dhcp-config)# default-router 192.168.1.1
+R1(config-if)# ip helper-address 10.1.1.100
+R1(config-if)# ip nat inside
+R1(config-if)# ip nat outside
+R1(config)# ip nat inside source list 1 interface g0/1 overload
+R1# show standby brief
+R1# show ip dhcp binding
+R1# show ip nat translations`,
+    },
+  ],
 };

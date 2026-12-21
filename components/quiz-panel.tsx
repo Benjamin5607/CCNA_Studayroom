@@ -12,6 +12,7 @@ import { cardsFor as day7Cards, questionsFor as day7Questions } from "@/lib/day7
 import { cardsFor as day8Cards, questionsFor as day8Questions } from "@/lib/day8";
 import { cardsFor as day9Cards, questionsFor as day9Questions } from "@/lib/day9";
 import { cardsFor as day10Cards, questionsFor as day10Questions } from "@/lib/day10";
+import { cardsFor as day11Cards, questionsFor as day11Questions } from "@/lib/day11";
 import { shellCopy } from "@/lib/i18n/shell";
 import { useLocale } from "@/lib/locale";
 import { progressStore } from "@/lib/progress";
@@ -20,7 +21,9 @@ export function Flashcards({ day = "day1" }: { day?: string }) {
   const { locale } = useLocale();
   const copy = shellCopy(locale).quiz;
   const deck =
-    day === "day10"
+    day === "day11"
+      ? day11Cards(locale)
+      : day === "day10"
       ? day10Cards(locale)
       : day === "day9"
       ? day9Cards(locale)
@@ -100,7 +103,9 @@ export function Quiz({ day = "day1" }: { day?: string }) {
   const { locale } = useLocale();
   const copy = shellCopy(locale).quiz;
   const bank =
-    day === "day10"
+    day === "day11"
+      ? day11Questions(locale)
+      : day === "day10"
       ? day10Questions(locale)
       : day === "day9"
       ? day9Questions(locale)
