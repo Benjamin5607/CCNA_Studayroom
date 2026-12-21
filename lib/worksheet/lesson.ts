@@ -1,4 +1,4 @@
-export type SheetDay = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10";
+export type SheetDay = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11";
 
 export type Lesson = {
   title: { ko: string; en: string };
@@ -552,6 +552,59 @@ export const lessons: Record<SheetDay, Lesson> = {
         ["Hello / Dead", "10s / 40s"],
         ["RID order", "Manual → loopback → physical"],
         ["DR", "Highest priority, non-preemptive"],
+      ],
+    },
+  },
+  "11": {
+    title: { ko: "대문, 자판기, 주소 통역", en: "Gateway, vending machine, address translator" },
+    bullets: {
+      ko: [
+        "FHRP는 라우터 여러 대가 가상 IP와 가상 MAC을 나눠 기본 게이트웨이를 지킨다.",
+        "HSRP는 시스코 전용. Active/Standby. Priority 기본 100, 큰 숫자가 Active.",
+        "HSRP Hello 3초, Hold 10초. UDP 1985. 선점(preempt)은 기본 꺼짐.",
+        "HSRP v1 가상 MAC 0000.0c07.acXX, Hello 224.0.0.2. v2는 0000.0c9f.fXXX, 224.0.0.102.",
+        "VRRP는 국제 표준. Master/Backup. 선점 기본 켜짐. 224.0.0.18, MAC 0000.5e00.01XX.",
+        "GLBP만 게이트웨이 부하 분산. AVG/AVF, AVF 최대 4대.",
+        "DHCP 서버 UDP 67, 클라이언트 UDP 68. 순서는 DORA.",
+        "Discover는 출발지 0.0.0.0, 목적지 255.255.255.255 브로드캐스트.",
+        "서버가 다른 서브넷이면 클라이언트 인터페이스에 ip helper-address.",
+        "라우터를 DHCP 서버로 쓸 때는 excluded-address를 풀보다 먼저.",
+        "Static NAT는 1:1 고정. Dynamic NAT는 공인 풀. PAT/Overload는 공인 1개 + 포트.",
+        "Inside Local은 사설, Inside Global은 그 PC의 공인. Outside Local과 Outside Global은 보통 같다.",
+        "NAT는 ip nat inside와 ip nat outside를 둘 다 지정해야 한다.",
+        "PAT 명령: access-list 후 ip nat inside source list <acl> interface <outside> overload.",
+        "확인: show standby brief, show ip dhcp binding, show ip nat translations.",
+      ],
+      en: [
+        "FHRP lets several routers share a virtual IP and virtual MAC to keep the default gateway alive.",
+        "HSRP is Cisco-only. Active/Standby. Default priority 100; the higher number is Active.",
+        "HSRP Hello 3s, Hold 10s. UDP 1985. Preemption is off by default.",
+        "HSRP v1 virtual MAC 0000.0c07.acXX, Hello 224.0.0.2. v2 is 0000.0c9f.fXXX and 224.0.0.102.",
+        "VRRP is the open standard. Master/Backup. Preemption on by default. 224.0.0.18, MAC 0000.5e00.01XX.",
+        "Only GLBP load-balances the gateway. AVG/AVF, up to 4 AVFs.",
+        "DHCP server UDP 67, client UDP 68. The order is DORA.",
+        "Discover uses source 0.0.0.0 and destination broadcast 255.255.255.255.",
+        "If the server is on another subnet, put ip helper-address on the client interface.",
+        "When the router is the DHCP server, excluded-address comes before the pool.",
+        "Static NAT is a permanent 1-to-1. Dynamic NAT borrows from a public pool. PAT/Overload shares one public IP by port.",
+        "Inside Local is private; Inside Global is that PC's public. Outside Local and Outside Global are usually the same.",
+        "NAT needs both ip nat inside and ip nat outside.",
+        "PAT: an ACL, then ip nat inside source list <acl> interface <outside> overload.",
+        "Check with show standby brief, show ip dhcp binding, and show ip nat translations.",
+      ],
+    },
+    rows: {
+      ko: [
+        ["HSRP", "Priority 100 · Hello 3 / Hold 10 · preempt 꺼짐"],
+        ["DHCP", "DORA · UDP 67/68 · helper는 클라이언트 포트"],
+        ["PAT", "공인 1개 + 포트 · overload"],
+        ["NAT 주소", "Inside Local 사설 · Inside Global 공인"],
+      ],
+      en: [
+        ["HSRP", "Priority 100 · Hello 3 / Hold 10 · preempt off"],
+        ["DHCP", "DORA · UDP 67/68 · helper on the client port"],
+        ["PAT", "One public IP + ports · overload"],
+        ["NAT names", "Inside Local private · Inside Global public"],
       ],
     },
   },

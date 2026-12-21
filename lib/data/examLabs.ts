@@ -556,6 +556,7 @@ export const dayToExamLabId: Record<number, string> = {
   8: "exam-troubleshoot",
   9: "exam-static-floating",
   10: "exam-ospfv2",
+  11: "exam-pat",
 };
 
 export function examLabById(id: string) {

@@ -40,7 +40,7 @@ export function StudyApp({
   day = "day1",
   children,
 }: {
-  day?: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8" | "day9" | "day10";
+  day?: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8" | "day9" | "day10" | "day11";
   children?: ReactNode;
 }) {
   const { locale } = useLocale();
@@ -58,6 +58,7 @@ export function StudyApp({
     day8: "/day/8/sheet",
     day9: "/day/9/sheet",
     day10: "/day/10/sheet",
+    day11: "/day/11/sheet",
   }[day];
   const store = progressStore(day);
   const seen = useSyncExternalStore(store.subscribe, store.getSeen, store.getServerSeen);
@@ -95,7 +96,7 @@ export function StudyApp({
       >
         {copy.skip}
       </a>
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-5 sm:px-6 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:px-8 lg:py-8">
+      <div className="study-shell mx-auto grid max-w-6xl gap-8 px-4 py-5 sm:px-6 lg:grid-cols-[13.5rem_minmax(0,1fr)] lg:px-8 lg:py-8">
         <aside className="no-print hidden lg:block">
           <div className="sticky top-6 space-y-4">
             <div>

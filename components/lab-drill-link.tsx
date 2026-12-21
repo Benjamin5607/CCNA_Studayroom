@@ -4,9 +4,9 @@ import Link from "next/link";
 import { dayToExamLabId, examLabById } from "@/lib/data/examLabs";
 import { useLocale } from "@/lib/locale";
 
-export function LabDrillLink({ day }: { day?: number }) {
+export function LabDrillLink({ day, labId: labIdProp }: { day?: number; labId?: string }) {
   const { locale } = useLocale();
-  const labId = day ? dayToExamLabId[day] : undefined;
+  const labId = labIdProp ?? (day ? dayToExamLabId[day] : undefined);
   const lab = labId ? examLabById(labId) : undefined;
   const pattern = lab?.pattern || lab?.title;
   const href = labId ? `/lab/?pattern=${encodeURIComponent(labId)}` : "/lab/";
