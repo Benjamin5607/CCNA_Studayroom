@@ -40,7 +40,7 @@ export function StudyApp({
   day = "day1",
   children,
 }: {
-  day?: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8" | "day9" | "day10" | "day11";
+  day?: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8" | "day9" | "day10" | "day11" | "day12";
   children?: ReactNode;
 }) {
   const { locale } = useLocale();
@@ -59,6 +59,7 @@ export function StudyApp({
     day9: "/day/9/sheet",
     day10: "/day/10/sheet",
     day11: "/day/11/sheet",
+    day12: "/day/12/sheet",
   }[day];
   const store = progressStore(day);
   const seen = useSyncExternalStore(store.subscribe, store.getSeen, store.getServerSeen);

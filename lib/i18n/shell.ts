@@ -21,7 +21,7 @@ export type ShellCopy = {
     bank: string;
     notes: string;
   };
-  days: { id: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8" | "day9" | "day10" | "day11"; href: string; label: string }[];
+  days: { id: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8" | "day9" | "day10" | "day11" | "day12"; href: string; label: string }[];
   day1: { kicker: string; short: string; title: string; sections: Section[] };
   day2: { kicker: string; short: string; title: string; sections: Section[] };
   day3: { kicker: string; short: string; title: string; sections: Section[] };
@@ -33,6 +33,7 @@ export type ShellCopy = {
   day9: { kicker: string; short: string; title: string; sections: Section[] };
   day10: { kicker: string; short: string; title: string; sections: Section[] };
   day11: { kicker: string; short: string; title: string; sections: Section[] };
+  day12: { kicker: string; short: string; title: string; sections: Section[] };
   quiz: {
     front: string;
     back: string;
@@ -82,6 +83,7 @@ const ko: ShellCopy = {
     { id: "day9", href: "/day/9", label: "9일차" },
     { id: "day10", href: "/day/10", label: "10일차" },
     { id: "day11", href: "/day/11", label: "11일차" },
+    { id: "day12", href: "/day/12", label: "12일차" },
   ],
   day1: {
     kicker: "1일차 교재",
@@ -229,6 +231,22 @@ const ko: ShellCopy = {
       { id: "review", label: "모의 오답 복습" },
     ],
   },
+  day12: {
+    kicker: "12일차 교재",
+    short: "12일차",
+    title: "CCNA 200-301 12일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "ntp", label: "NTP와 Stratum" },
+      { id: "dns", label: "DNS 레코드" },
+      { id: "snmp", label: "SNMP" },
+      { id: "syslog", label: "Syslog 등급" },
+      { id: "qos", label: "QoS" },
+      { id: "cli", label: "관리 명령" },
+      { id: "quiz", label: "12일차 퀴즈" },
+      { id: "review", label: "모의 오답 복습" },
+    ],
+  },
   quiz: {
     front: "앞면",
     back: "뒷면",
@@ -242,7 +260,9 @@ const ko: ShellCopy = {
     wrongOnly: "오답만 다시",
     best: (best, total) => `이 브라우저에서 가장 높았던 점수 ${best} / ${total}`,
     score: (day) =>
-      day === "day11"
+      day === "day12"
+        ? "12일차 점수"
+        : day === "day11"
         ? "11일차 점수"
         : day === "day10"
         ? "10일차 점수"
@@ -264,7 +284,9 @@ const ko: ShellCopy = {
                   ? "2일차 점수"
                   : "1일차 점수",
     perfect: (day) =>
-      day === "day11"
+      day === "day12"
+        ? "이번 라운드를 모두 맞혔다. Stratum 16, A와 AAAA, SNMP 161/162, Syslog 0~7, logging trap 4, EF 46, Policing과 Shaping만 내일 한 번 더 말하면 된다."
+        : day === "day11"
         ? "이번 라운드를 모두 맞혔다. HSRP preempt는 기본 꺼짐, DORA와 67/68, helper는 클라이언트 포트, PAT overload, Inside Local/Global만 내일 한 번 더 말하면 된다."
         : day === "day10"
         ? "이번 라운드를 모두 맞혔다. RID는 Loopback 먼저, Cost는 1 미만이면 1, DR은 비선점, passive-interface만 내일 한 번 더 말하면 된다."
@@ -320,6 +342,7 @@ const en: ShellCopy = {
     { id: "day9", href: "/day/9", label: "Day 9" },
     { id: "day10", href: "/day/10", label: "Day 10" },
     { id: "day11", href: "/day/11", label: "Day 11" },
+    { id: "day12", href: "/day/12", label: "Day 12" },
   ],
   day1: {
     kicker: "Day 1 notes",
@@ -467,6 +490,22 @@ const en: ShellCopy = {
       { id: "review", label: "Mock miss review" },
     ],
   },
+  day12: {
+    kicker: "Day 12 notes",
+    short: "Day 12",
+    title: "CCNA 200-301 Day 12",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "ntp", label: "NTP and stratum" },
+      { id: "dns", label: "DNS records" },
+      { id: "snmp", label: "SNMP" },
+      { id: "syslog", label: "Syslog levels" },
+      { id: "qos", label: "QoS" },
+      { id: "cli", label: "Management commands" },
+      { id: "quiz", label: "Day 12 quiz" },
+      { id: "review", label: "Mock miss review" },
+    ],
+  },
   quiz: {
     front: "Front",
     back: "Back",
@@ -480,7 +519,9 @@ const en: ShellCopy = {
     wrongOnly: "Retry missed",
     best: (best, total) => `Best score in this browser: ${best} / ${total}`,
     score: (day) =>
-      day === "day11"
+      day === "day12"
+        ? "Day 12 score"
+        : day === "day11"
         ? "Day 11 score"
         : day === "day10"
         ? "Day 10 score"
@@ -502,7 +543,9 @@ const en: ShellCopy = {
                     ? "Day 2 score"
                     : "Day 1 score",
     perfect: (day) =>
-      day === "day11"
+      day === "day12"
+        ? "You got this round. Say stratum 16, A versus AAAA, SNMP 161/162, syslog 0 through 7, logging trap 4, EF 46, and policing versus shaping once more tomorrow."
+        : day === "day11"
         ? "You got this round. Say HSRP preempt is off, DORA with 67/68, helper on the client port, PAT overload, and Inside Local versus Inside Global once more tomorrow."
         : day === "day10"
         ? "You got this round. Say loopback before a physical RID, cost below 1 becomes 1, DR is non-preemptive, and passive-interface once more tomorrow."

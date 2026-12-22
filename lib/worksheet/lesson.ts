@@ -1,4 +1,4 @@
-export type SheetDay = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11";
+export type SheetDay = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11" | "12";
 
 export type Lesson = {
   title: { ko: string; en: string };
@@ -605,6 +605,61 @@ export const lessons: Record<SheetDay, Lesson> = {
         ["DHCP", "DORA · UDP 67/68 · helper on the client port"],
         ["PAT", "One public IP + ports · overload"],
         ["NAT names", "Inside Local private · Inside Global public"],
+      ],
+    },
+  },
+  "12": {
+    title: { ko: "시계, 전화번호부, 건강검진, 일기, 전용차로", en: "Clock, phone book, checkup, diary, express lane" },
+    bullets: {
+      ko: [
+        "NTP는 UDP 123으로 시계를 맞춘다. Stratum 숫자가 작을수록 정확하다.",
+        "Stratum 0은 원자시계·GPS이고 장비에 직접 붙지 않는다. Stratum 1이 그 시간을 받은 서버다.",
+        "Stratum 16은 동기화 실패, Unsynchronized다.",
+        "ntp server로 서버를 지정하고, show ntp status와 show ntp associations로 확인한다.",
+        "DNS는 이름을 IP로 바꾼다. 조회는 주로 UDP 53, 큰 응답은 TCP 53.",
+        "A는 IPv4, AAAA는 IPv6, CNAME은 별명, MX는 메일 서버다.",
+        "ip domain-lookup은 기본 켜짐. ip name-server로 DNS 서버를 지정한다.",
+        "SNMP GET/SET은 UDP 161. TRAP은 UDP 162이고 응답이 없다. INFORM은 확인이 있다.",
+        "v1/v2c community는 평문. RO는 읽기, RW는 읽기·쓰기. v3 authPriv가 인증과 암호화를 쓴다.",
+        "Syslog는 UDP 514. 등급 0 Emergency부터 7 Debugging까지, 숫자가 작을수록 심각하다.",
+        "5 Notification은 인터페이스 up/down 같은 정상 변화다.",
+        "logging trap 4는 Warning과 더 심각한 0~4만 서버로 보낸다.",
+        "QoS 분류·마킹: L2 CoS, L3 DSCP. 음성은 EF, DSCP 46.",
+        "LLQ는 음성을 가장 먼저 보낸다. 영상은 AF41, 대량은 Best Effort.",
+        "Policing은 한계를 넘으면 버리고, Shaping은 버퍼에 담았다가 내보낸다.",
+        "확인 명령: show ntp status, ping으로 이름 조회, snmp-server host, logging host.",
+      ],
+      en: [
+        "NTP syncs clocks on UDP 123. A smaller stratum number is more accurate.",
+        "Stratum 0 is an atomic clock or GPS and is not attached to the router. Stratum 1 is the server that took that time.",
+        "Stratum 16 means unsynchronized.",
+        "ntp server names the time source. Check with show ntp status and show ntp associations.",
+        "DNS turns a name into an IP. Lookups usually use UDP 53; a large answer uses TCP 53.",
+        "A is IPv4, AAAA is IPv6, CNAME is an alias, and MX is the mail server.",
+        "ip domain-lookup is on by default. ip name-server sets the DNS server.",
+        "SNMP GET/SET use UDP 161. A TRAP uses UDP 162 and has no reply. INFORM is acknowledged.",
+        "A v1/v2c community is clear text. RO is read-only, RW is read-write. v3 authPriv authenticates and encrypts.",
+        "Syslog uses UDP 514. Severity runs from 0 Emergency to 7 Debugging. A smaller number is more severe.",
+        "5 Notification is a normal change such as interface up/down.",
+        "logging trap 4 sends Warning and the more severe levels 0 through 4.",
+        "QoS marking: Layer 2 CoS, Layer 3 DSCP. Voice is EF, DSCP 46.",
+        "LLQ sends voice first. Video is AF41. Bulk data is best effort.",
+        "Policing drops traffic over the rate. Shaping holds it in a buffer and sends it smoothly.",
+        "Check with show ntp status, a name ping, snmp-server host, and logging host.",
+      ],
+    },
+    rows: {
+      ko: [
+        ["NTP", "UDP 123 · Stratum 16은 실패"],
+        ["DNS", "A IPv4 · AAAA IPv6 · UDP/TCP 53"],
+        ["SNMP", "GET/SET 161 · TRAP 162 · v3 authPriv"],
+        ["Syslog / QoS", "trap 4는 0~4 · 음성 EF 46 · Policing은 버림"],
+      ],
+      en: [
+        ["NTP", "UDP 123 · stratum 16 is failure"],
+        ["DNS", "A IPv4 · AAAA IPv6 · UDP/TCP 53"],
+        ["SNMP", "GET/SET 161 · TRAP 162 · v3 authPriv"],
+        ["Syslog / QoS", "trap 4 sends 0–4 · voice EF 46 · policing drops"],
       ],
     },
   },

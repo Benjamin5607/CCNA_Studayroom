@@ -22,7 +22,9 @@
 
 11일차는 FHRP(HSRP·VRRP·GLBP), DHCP DORA와 Relay, NAT·PAT와 네 주소 이름이다. 주소는 `/day/11/`다. 모의 오답 10줄과 영문 5문항은 화면에서만 보이고 인쇄에서 빠진다.
 
-1일차 장비 비교, OSI, 캡슐화는 눌러 보며 읽고 카드와 12문제로 닫는다. 2일차는 프레임 칸, ARP 단계, 스위치 다섯 동작, 케이블 종류, 인터페이스 오류를 같은 방식으로 눌러 본다. 3일차는 주소 종류, CIDR 블록, VLSM 순서를 눌러 본다. 4일차는 주소 축약, 프리픽스, EUI-64 세 단계를 눌러 본다. 5일차는 Access·Trunk·Native, DTP 조합, RoAS와 SVI 함정을 눌러 본다. 6일차는 Root BID, Cost, Discarding, Access Guard 콤보를 눌러 본다. 7일차는 LACP·PAgP 조합, 멤버 일치 규칙, CDP/LLDP 타이머를 눌러 본다. 8일차는 1·6·11, CAPWAP 포트, FlexConnect, WPA3를 눌러 보고 WLC 코드랩으로 확인한다. 9일차는 LPM·AD·Metric, 정적 종류, Next-Hop을 눌러 본다. 10일차는 Cost, Router ID 순서, DR 선출을 눌러 본다. 11일차는 FHRP, DORA, NAT 주소 이름을 눌러 본다.
+12일차는 NTP Stratum, DNS 레코드, SNMP GET/SET/TRAP, Syslog 0~7, QoS의 LLQ·Policing·Shaping이다. 주소는 `/day/12/`다. 모의 오답 10줄과 영문 5문항은 화면에서만 보이고 인쇄에서 빠진다.
+
+1일차 장비 비교, OSI, 캡슐화는 눌러 보며 읽고 카드와 12문제로 닫는다. 2일차는 프레임 칸, ARP 단계, 스위치 다섯 동작, 케이블 종류, 인터페이스 오류를 같은 방식으로 눌러 본다. 3일차는 주소 종류, CIDR 블록, VLSM 순서를 눌러 본다. 4일차는 주소 축약, 프리픽스, EUI-64 세 단계를 눌러 본다. 5일차는 Access·Trunk·Native, DTP 조합, RoAS와 SVI 함정을 눌러 본다. 6일차는 Root BID, Cost, Discarding, Access Guard 콤보를 눌러 본다. 7일차는 LACP·PAgP 조합, 멤버 일치 규칙, CDP/LLDP 타이머를 눌러 본다. 8일차는 1·6·11, CAPWAP 포트, FlexConnect, WPA3를 눌러 보고 WLC 코드랩으로 확인한다. 9일차는 LPM·AD·Metric, 정적 종류, Next-Hop을 눌러 본다. 10일차는 Cost, Router ID 순서, DR 선출을 눌러 본다. 11일차는 FHRP, DORA, NAT 주소 이름을 눌러 본다. 12일차는 Stratum, DNS 레코드, SNMP 동작, Syslog 등급, QoS 도구를 눌러 본다.
 
 ## 실행
 

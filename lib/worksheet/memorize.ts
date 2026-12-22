@@ -148,4 +148,25 @@ R1# show ip dhcp binding
 R1# show ip nat translations`,
     },
   ],
+  "12": [
+    {
+      title: { ko: "NTP · DNS · SNMP · Syslog", en: "NTP · DNS · SNMP · Syslog" },
+      note: {
+        ko: "시계, 이름 서버, 커뮤니티, 로그 서버를 한 세트로 외운다. trap 4는 0~4만 보낸다.",
+        en: "Memorize the clock, name server, community, and log server as one set. trap 4 sends only 0 through 4.",
+      },
+      code: `R1(config)# ntp server 203.0.113.10
+R1(config)# ntp authenticate
+R1# show ntp status
+R1# show ntp associations
+R1(config)# ip domain-lookup
+R1(config)# ip name-server 8.8.8.8 8.8.4.4
+R1(config)# snmp-server community public RO
+R1(config)# snmp-server community private RW
+R1(config)# snmp-server host 10.1.1.100 version 2c public
+R1(config)# logging host 10.1.1.50
+R1(config)# logging trap 4
+R1(config)# service timestamps log datetime msec`,
+    },
+  ],
 };
