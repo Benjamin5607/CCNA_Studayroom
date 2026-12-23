@@ -13,6 +13,7 @@ export type ShellCopy = {
   worksheet: string;
   lab: string;
   print: string;
+  printPick: string;
   printSheet: {
     title: string;
     how: string;
@@ -21,7 +22,7 @@ export type ShellCopy = {
     bank: string;
     notes: string;
   };
-  days: { id: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8" | "day9" | "day10" | "day11" | "day12"; href: string; label: string }[];
+  days: { id: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8" | "day9" | "day10" | "day11" | "day12" | "day13" | "day14" | "day15" | "day16" | "day17" | "day18" | "day19" | "day20" | "day21"; href: string; label: string }[];
   day1: { kicker: string; short: string; title: string; sections: Section[] };
   day2: { kicker: string; short: string; title: string; sections: Section[] };
   day3: { kicker: string; short: string; title: string; sections: Section[] };
@@ -34,6 +35,15 @@ export type ShellCopy = {
   day10: { kicker: string; short: string; title: string; sections: Section[] };
   day11: { kicker: string; short: string; title: string; sections: Section[] };
   day12: { kicker: string; short: string; title: string; sections: Section[] };
+  day13: { kicker: string; short: string; title: string; sections: Section[] };
+  day14: { kicker: string; short: string; title: string; sections: Section[] };
+  day15: { kicker: string; short: string; title: string; sections: Section[] };
+  day16: { kicker: string; short: string; title: string; sections: Section[] };
+  day17: { kicker: string; short: string; title: string; sections: Section[] };
+  day18: { kicker: string; short: string; title: string; sections: Section[] };
+  day19: { kicker: string; short: string; title: string; sections: Section[] };
+  day20: { kicker: string; short: string; title: string; sections: Section[] };
+  day21: { kicker: string; short: string; title: string; sections: Section[] };
   quiz: {
     front: string;
     back: string;
@@ -63,6 +73,7 @@ const ko: ShellCopy = {
   worksheet: "학습지",
   lab: "실습",
   print: "인쇄",
+  printPick: "여러 날 인쇄",
   printSheet: {
     title: "연습문제 25",
     how: "보기에서 하나를 고른다. 두 개 이상이면 모두 표시한다. 정답은 다음 장이다.",
@@ -84,6 +95,15 @@ const ko: ShellCopy = {
     { id: "day10", href: "/day/10", label: "10일차" },
     { id: "day11", href: "/day/11", label: "11일차" },
     { id: "day12", href: "/day/12", label: "12일차" },
+    { id: "day13", href: "/day/13", label: "13일차" },
+    { id: "day14", href: "/day/14", label: "14일차" },
+    { id: "day15", href: "/day/15", label: "15일차" },
+    { id: "day16", href: "/day/16", label: "16일차" },
+    { id: "day17", href: "/day/17", label: "17일차" },
+    { id: "day18", href: "/day/18", label: "18일차" },
+    { id: "day19", href: "/day/19", label: "19일차" },
+    { id: "day20", href: "/day/20", label: "20일차" },
+    { id: "day21", href: "/day/21", label: "21일차" },
   ],
   day1: {
     kicker: "1일차 교재",
@@ -247,6 +267,126 @@ const ko: ShellCopy = {
       { id: "review", label: "모의 오답 복습" },
     ],
   },
+  day13: {
+    kicker: "13일차 교재",
+    short: "13일차",
+    title: "CCNA 200-301 13일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "cia", label: "CIA와 공격" },
+      { id: "ssh", label: "Telnet과 SSH" },
+      { id: "aaa", label: "AAA" },
+      { id: "policy", label: "비밀번호와 문" },
+      { id: "cli", label: "SSH 명령" },
+      { id: "watch", label: "강의" },
+      { id: "quiz", label: "13일차 퀴즈" },
+      { id: "review", label: "모의 오답 복습" },
+    ],
+  },
+  day14: {
+    kicker: "14일차 교재",
+    short: "14일차",
+    title: "CCNA 200-301 14일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "rules", label: "ACL 규칙" },
+      { id: "kinds", label: "표준과 확장" },
+      { id: "wild", label: "와일드카드" },
+      { id: "cli", label: "ACL 명령" },
+      { id: "quiz", label: "14일차 퀴즈" },
+    ],
+  },
+  day15: {
+    kicker: "15일차 교재",
+    short: "15일차",
+    title: "CCNA 200-301 15일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "portsec", label: "포트 보안" },
+      { id: "snoop", label: "스누핑과 DAI" },
+      { id: "dot1x", label: "802.1X" },
+      { id: "cli", label: "스위치 보안 명령" },
+      { id: "quiz", label: "15일차 퀴즈" },
+    ],
+  },
+  day16: {
+    kicker: "16일차 교재",
+    short: "16일차",
+    title: "CCNA 200-301 16일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "vpn", label: "VPN" },
+      { id: "fw", label: "방화벽과 IPS" },
+      { id: "wlan", label: "WPA2와 WPA3" },
+      { id: "cli", label: "확인 명령" },
+      { id: "quiz", label: "16일차 퀴즈" },
+    ],
+  },
+  day17: {
+    kicker: "17일차 교재",
+    short: "17일차",
+    title: "CCNA 200-301 17일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "planes", label: "세 평면" },
+      { id: "sdn", label: "Northbound와 Southbound" },
+      { id: "fabric", label: "Fabric" },
+      { id: "cli", label: "확인 명령" },
+      { id: "quiz", label: "17일차 퀴즈" },
+    ],
+  },
+  day18: {
+    kicker: "18일차 교재",
+    short: "18일차",
+    title: "CCNA 200-301 18일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "rest", label: "REST" },
+      { id: "data", label: "JSON과 YAML" },
+      { id: "tools", label: "자동화 도구" },
+      { id: "cli", label: "확인 명령" },
+      { id: "quiz", label: "18일차 퀴즈" },
+    ],
+  },
+  day19: {
+    kicker: "19일차 교재",
+    short: "19일차",
+    title: "CCNA 200-301 19일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "virt", label: "가상화" },
+      { id: "cloud", label: "클라우드" },
+      { id: "ai", label: "AI" },
+      { id: "cli", label: "장애 확인" },
+      { id: "quiz", label: "19일차 퀴즈" },
+    ],
+  },
+  day20: {
+    kicker: "20일차 교재",
+    short: "20일차",
+    title: "CCNA 200-301 20일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "rules", label: "랩 규칙" },
+      { id: "switch", label: "스위칭 패턴" },
+      { id: "route", label: "라우팅 패턴" },
+      { id: "cli", label: "TFTP와 FTP" },
+      { id: "quiz", label: "20일차 퀴즈" },
+    ],
+  },
+  day21: {
+    kicker: "21일차 교재",
+    short: "21일차",
+    title: "CCNA 200-301 21일차",
+    sections: [
+      { id: "open", label: "오늘의 지도" },
+      { id: "ports", label: "포트" },
+      { id: "numbers", label: "AD와 타이머" },
+      { id: "subnet", label: "서브넷" },
+      { id: "cli", label: "마지막 함정" },
+      { id: "quiz", label: "21일차 퀴즈" },
+    ],
+  },
   quiz: {
     front: "앞면",
     back: "뒷면",
@@ -260,7 +400,25 @@ const ko: ShellCopy = {
     wrongOnly: "오답만 다시",
     best: (best, total) => `이 브라우저에서 가장 높았던 점수 ${best} / ${total}`,
     score: (day) =>
-      day === "day12"
+      day === "day21"
+        ? "21일차 점수"
+        : day === "day20"
+        ? "20일차 점수"
+        : day === "day19"
+        ? "19일차 점수"
+        : day === "day18"
+        ? "18일차 점수"
+        : day === "day17"
+        ? "17일차 점수"
+        : day === "day16"
+        ? "16일차 점수"
+        : day === "day15"
+        ? "15일차 점수"
+        : day === "day14"
+        ? "14일차 점수"
+        : day === "day13"
+        ? "13일차 점수"
+        : day === "day12"
         ? "12일차 점수"
         : day === "day11"
         ? "11일차 점수"
@@ -284,7 +442,25 @@ const ko: ShellCopy = {
                   ? "2일차 점수"
                   : "1일차 점수",
     perfect: (day) =>
-      day === "day12"
+      day === "day21"
+        ? "이번 라운드를 모두 맞혔다. SSH 22, TACACS+ 49, RADIUS 1812, OSPF AD 110, /23의 510, LPM, Stratum 16만 내일 한 번 더 말하면 된다."
+        :       day === "day20"
+        ? "이번 라운드를 모두 맞혔다. 저장, voice vlan, allowed vlan add, FE80 출구, overload, TFTP 69만 내일 한 번 더 말하면 된다."
+        :       day === "day19"
+        ? "이번 라운드를 모두 맞혔다. Type 1과 Type 2, 컨테이너, VRF, IaaS·SaaS, EXSTART의 MTU만 내일 한 번 더 말하면 된다."
+        :       day === "day18"
+        ? "이번 라운드를 모두 맞혔다. GET과 POST, 201·401·403, JSON 큰따옴표, Ansible push, Terraform state만 내일 한 번 더 말하면 된다."
+        :       day === "day17"
+        ? "이번 라운드를 모두 맞혔다. 데이터·컨트롤·관리, northbound REST, southbound NETCONF, VXLAN만 내일 한 번 더 말하면 된다."
+        :       day === "day16"
+        ? "이번 라운드를 모두 맞혔다. ESP와 AH, IKE 500, IDS와 IPS, WPA2 AES+CCMP, WPA3 SAE만 내일 한 번 더 말하면 된다."
+        :       day === "day15"
+        ? "이번 라운드를 모두 맞혔다. access 먼저, 기본 shutdown, restrict와 protect, snooping untrusted, DAI와 binding table만 내일 한 번 더 말하면 된다."
+        :       day === "day14"
+        ? "이번 라운드를 모두 맞혔다. 첫 일치, 숨은 deny, 표준은 목적지 가까이, 와일드카드 0.0.0.255, access-class만 내일 한 번 더 말하면 된다."
+        :       day === "day13"
+        ? "이번 라운드를 모두 맞혔다. CIA, SSH 22, enable secret, TACACS+ TCP 49 전체 암호화, RADIUS 1812만 내일 한 번 더 말하면 된다."
+        : day === "day12"
         ? "이번 라운드를 모두 맞혔다. Stratum 16, A와 AAAA, SNMP 161/162, Syslog 0~7, logging trap 4, EF 46, Policing과 Shaping만 내일 한 번 더 말하면 된다."
         : day === "day11"
         ? "이번 라운드를 모두 맞혔다. HSRP preempt는 기본 꺼짐, DORA와 67/68, helper는 클라이언트 포트, PAT overload, Inside Local/Global만 내일 한 번 더 말하면 된다."
@@ -322,6 +498,7 @@ const en: ShellCopy = {
   worksheet: "Sheet",
   lab: "Lab",
   print: "Print",
+  printPick: "Print selected days",
   printSheet: {
     title: "25 practice problems",
     how: "Circle one choice. If more than one answer is right, mark every one. Answers are on the next page.",
@@ -343,6 +520,15 @@ const en: ShellCopy = {
     { id: "day10", href: "/day/10", label: "Day 10" },
     { id: "day11", href: "/day/11", label: "Day 11" },
     { id: "day12", href: "/day/12", label: "Day 12" },
+    { id: "day13", href: "/day/13", label: "Day 13" },
+    { id: "day14", href: "/day/14", label: "Day 14" },
+    { id: "day15", href: "/day/15", label: "Day 15" },
+    { id: "day16", href: "/day/16", label: "Day 16" },
+    { id: "day17", href: "/day/17", label: "Day 17" },
+    { id: "day18", href: "/day/18", label: "Day 18" },
+    { id: "day19", href: "/day/19", label: "Day 19" },
+    { id: "day20", href: "/day/20", label: "Day 20" },
+    { id: "day21", href: "/day/21", label: "Day 21" },
   ],
   day1: {
     kicker: "Day 1 notes",
@@ -506,6 +692,126 @@ const en: ShellCopy = {
       { id: "review", label: "Mock miss review" },
     ],
   },
+  day13: {
+    kicker: "Day 13 notes",
+    short: "Day 13",
+    title: "CCNA 200-301 Day 13",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "cia", label: "CIA and attacks" },
+      { id: "ssh", label: "Telnet and SSH" },
+      { id: "aaa", label: "AAA" },
+      { id: "policy", label: "Passwords and doors" },
+      { id: "cli", label: "SSH commands" },
+      { id: "watch", label: "Lessons" },
+      { id: "quiz", label: "Day 13 quiz" },
+      { id: "review", label: "Mock miss review" },
+    ],
+  },
+  day14: {
+    kicker: "Day 14 notes",
+    short: "Day 14",
+    title: "CCNA 200-301 Day 14",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "rules", label: "ACL rules" },
+      { id: "kinds", label: "Standard and extended" },
+      { id: "wild", label: "Wildcards" },
+      { id: "cli", label: "ACL commands" },
+      { id: "quiz", label: "Day 14 quiz" },
+    ],
+  },
+  day15: {
+    kicker: "Day 15 notes",
+    short: "Day 15",
+    title: "CCNA 200-301 Day 15",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "portsec", label: "Port security" },
+      { id: "snoop", label: "Snooping and DAI" },
+      { id: "dot1x", label: "802.1X" },
+      { id: "cli", label: "Switch security commands" },
+      { id: "quiz", label: "Day 15 quiz" },
+    ],
+  },
+  day16: {
+    kicker: "Day 16 notes",
+    short: "Day 16",
+    title: "CCNA 200-301 Day 16",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "vpn", label: "VPN" },
+      { id: "fw", label: "Firewall and IPS" },
+      { id: "wlan", label: "WPA2 and WPA3" },
+      { id: "cli", label: "Check commands" },
+      { id: "quiz", label: "Day 16 quiz" },
+    ],
+  },
+  day17: {
+    kicker: "Day 17 notes",
+    short: "Day 17",
+    title: "CCNA 200-301 Day 17",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "planes", label: "Three planes" },
+      { id: "sdn", label: "Northbound and southbound" },
+      { id: "fabric", label: "Fabric" },
+      { id: "cli", label: "Check commands" },
+      { id: "quiz", label: "Day 17 quiz" },
+    ],
+  },
+  day18: {
+    kicker: "Day 18 notes",
+    short: "Day 18",
+    title: "CCNA 200-301 Day 18",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "rest", label: "REST" },
+      { id: "data", label: "JSON and YAML" },
+      { id: "tools", label: "Automation tools" },
+      { id: "cli", label: "Check commands" },
+      { id: "quiz", label: "Day 18 quiz" },
+    ],
+  },
+  day19: {
+    kicker: "Day 19 notes",
+    short: "Day 19",
+    title: "CCNA 200-301 Day 19",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "virt", label: "Virtualization" },
+      { id: "cloud", label: "Cloud" },
+      { id: "ai", label: "AI" },
+      { id: "cli", label: "Fault checks" },
+      { id: "quiz", label: "Day 19 quiz" },
+    ],
+  },
+  day20: {
+    kicker: "Day 20 notes",
+    short: "Day 20",
+    title: "CCNA 200-301 Day 20",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "rules", label: "Lab rules" },
+      { id: "switch", label: "Switching patterns" },
+      { id: "route", label: "Routing patterns" },
+      { id: "cli", label: "TFTP and FTP" },
+      { id: "quiz", label: "Day 20 quiz" },
+    ],
+  },
+  day21: {
+    kicker: "Day 21 notes",
+    short: "Day 21",
+    title: "CCNA 200-301 Day 21",
+    sections: [
+      { id: "open", label: "Today's map" },
+      { id: "ports", label: "Ports" },
+      { id: "numbers", label: "AD and timers" },
+      { id: "subnet", label: "Subnets" },
+      { id: "cli", label: "Last traps" },
+      { id: "quiz", label: "Day 21 quiz" },
+    ],
+  },
   quiz: {
     front: "Front",
     back: "Back",
@@ -519,7 +825,25 @@ const en: ShellCopy = {
     wrongOnly: "Retry missed",
     best: (best, total) => `Best score in this browser: ${best} / ${total}`,
     score: (day) =>
-      day === "day12"
+      day === "day21"
+        ? "Day 21 score"
+        : day === "day20"
+        ? "Day 20 score"
+        : day === "day19"
+        ? "Day 19 score"
+        : day === "day18"
+        ? "Day 18 score"
+        : day === "day17"
+        ? "Day 17 score"
+        : day === "day16"
+        ? "Day 16 score"
+        : day === "day15"
+        ? "Day 15 score"
+        : day === "day14"
+        ? "Day 14 score"
+        : day === "day13"
+        ? "Day 13 score"
+        : day === "day12"
         ? "Day 12 score"
         : day === "day11"
         ? "Day 11 score"
@@ -543,7 +867,25 @@ const en: ShellCopy = {
                     ? "Day 2 score"
                     : "Day 1 score",
     perfect: (day) =>
-      day === "day12"
+      day === "day21"
+        ? "You got this round. Say SSH 22, TACACS+ 49, RADIUS 1812, OSPF AD 110, 510 hosts in a /23, longest prefix, and stratum 16 once more tomorrow."
+        :       day === "day20"
+        ? "You got this round. Say save, voice vlan, allowed vlan add, the FE80 exit interface, overload, and TFTP 69 once more tomorrow."
+        :       day === "day19"
+        ? "You got this round. Say Type 1 versus Type 2, containers, VRF, IaaS versus SaaS, and MTU at EXSTART once more tomorrow."
+        :       day === "day18"
+        ? "You got this round. Say GET and POST, 201/401/403, JSON double quotes, Ansible push, and Terraform state once more tomorrow."
+        :       day === "day17"
+        ? "You got this round. Say data, control, management, northbound REST, southbound NETCONF, and VXLAN once more tomorrow."
+        :       day === "day16"
+        ? "You got this round. Say ESP versus AH, IKE 500, IDS versus IPS, WPA2 AES+CCMP, and WPA3 SAE once more tomorrow."
+        :       day === "day15"
+        ? "You got this round. Say access first, default shutdown, restrict versus protect, snooping untrusted, and DAI with the binding table once more tomorrow."
+        :       day === "day14"
+        ? "You got this round. Say first match, implicit deny, standard near the destination, wildcard 0.0.0.255, and access-class once more tomorrow."
+        :       day === "day13"
+        ? "You got this round. Say CIA, SSH 22, enable secret, TACACS+ TCP 49 whole-packet encryption, and RADIUS 1812 once more tomorrow."
+        : day === "day12"
         ? "You got this round. Say stratum 16, A versus AAAA, SNMP 161/162, syslog 0 through 7, logging trap 4, EF 46, and policing versus shaping once more tomorrow."
         : day === "day11"
         ? "You got this round. Say HSRP preempt is off, DORA with 67/68, helper on the client port, PAT overload, and Inside Local versus Inside Global once more tomorrow."

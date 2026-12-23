@@ -1,4 +1,4 @@
-export type SheetDay = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11" | "12";
+export type SheetDay = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "11" | "12" | "13" | "14" | "15" | "16" | "17" | "18" | "19" | "20" | "21";
 
 export type Lesson = {
   title: { ko: string; en: string };
@@ -660,6 +660,505 @@ export const lessons: Record<SheetDay, Lesson> = {
         ["DNS", "A IPv4 · AAAA IPv6 · UDP/TCP 53"],
         ["SNMP", "GET/SET 161 · TRAP 162 · v3 authPriv"],
         ["Syslog / QoS", "trap 4 sends 0–4 · voice EF 46 · policing drops"],
+      ],
+    },
+  },
+  "13": {
+    title: { ko: "일기장 자물쇠, 엽서와 금고, 중앙 경비실", en: "Diary lock, postcard and safe, central guard desk" },
+    bullets: {
+      ko: [
+        "CIA는 기밀성, 무결성, 가용성이다. 기밀성은 SSH·AES·VPN, 무결성은 SHA-256, 가용성은 HSRP와 DDoS 방어.",
+        "Vulnerability는 약점, Threat는 위험, Exploit는 그 약점을 실제로 쓰는 공격이다.",
+        "Phishing은 가짜 메일, Smishing은 문자, Vishing은 전화, Spear phishing은 특정 사람 표적이다.",
+        "MitM은 중간에서 훔쳐보거나 바꾼다. ARP spoofing이 대표다. DDoS는 가용성을 깬다.",
+        "Virus는 사람이 실행해야 퍼지고, Worm은 혼자 퍼지며, Trojan은 착한 척하다 뒷문을 연다.",
+        "Telnet은 TCP 23 평문, SSH는 TCP 22 암호화. SSH version 2를 쓴다.",
+        "enable secret은 해시이고 enable password보다 우선한다. service password-encryption은 약한 Type 7이다.",
+        "SSH 키 전에 hostname과 ip domain-name. RSA는 modulus 2048, ip ssh version 2.",
+        "VTY는 transport input ssh, login local, exec-timeout 5 0.",
+        "AAA는 Authentication 누구, Authorization 어디까지, Accounting 무엇을 했는지.",
+        "TACACS+는 Cisco, TCP 49, 패킷 전체 암호화, AAA를 나눈다. 장비 관리자용.",
+        "RADIUS는 공개 표준, UDP 1812/1813, 비밀번호만 암호화. Wi-Fi와 VPN 사용자용.",
+        "aaa new-model 뒤에는 group tacacs+ local처럼 끝에 local 백업을 둔다.",
+        "Dictionary는 사전 단어, Brute-force는 모든 조합이다.",
+        "show ip ssh는 버전, show ssh는 현재 세션이다.",
+        "배너와 유휴 타임아웃도 장비 접근 통제다.",
+        "보안 프로그램은 사용자 인식, 교육, 물리 접근 통제다. 비밀번호 정책은 복잡도와 만료를 정하고, 대안은 MFA, 인증서, 생체인식이다.",
+        "관리 접속은 콘솔, Telnet 23, SSH 22, HTTP 80, HTTPS 443, 클라우드 관리다. HTTP는 평문이고 HTTPS는 암호화다."
+      ],
+      en: [
+        "CIA is confidentiality, integrity, and availability. Confidentiality uses SSH, AES, and VPN. Integrity uses SHA-256. Availability uses HSRP and DDoS defense.",
+        "A vulnerability is a weakness, a threat is a danger, and an exploit is the attack that uses the weakness.",
+        "Phishing is a fake email, smishing is SMS, vishing is voice, and spear phishing targets one person.",
+        "A man-in-the-middle attack reads or changes traffic in the path. ARP spoofing is the usual example. DDoS breaks availability.",
+        "A virus needs a person to run the file. A worm spreads by itself. A Trojan looks friendly and opens a back door.",
+        "Telnet is TCP 23 clear text. SSH is TCP 22 encrypted. Use SSH version 2.",
+        "enable secret is hashed and wins over enable password. service password-encryption is weak Type 7.",
+        "Set hostname and ip domain-name before the SSH key. Use RSA modulus 2048 and ip ssh version 2.",
+        "On VTY use transport input ssh, login local, and exec-timeout 5 0.",
+        "AAA is authentication who, authorization what, and accounting what they did.",
+        "TACACS+ is Cisco, TCP 49, encrypts the whole packet, and separates AAA. It is for device admins.",
+        "RADIUS is an open standard, UDP 1812/1813, and encrypts only the password. It is for Wi-Fi and VPN users.",
+        "After aaa new-model, end the method list with local as the backup.",
+        "A dictionary attack tries word-list passwords. Brute force tries every combination.",
+        "show ip ssh shows the version. show ssh shows current sessions.",
+        "A login banner and an idle timeout are also device access control.",
+        "A security program uses awareness, training, and physical access control. A password policy sets complexity and expiry. Alternatives are MFA, certificates, and biometrics.",
+        "Management access includes console, Telnet 23, SSH 22, HTTP 80, HTTPS 443, and cloud management. HTTP is clear text and HTTPS is encrypted."
+      ],
+    },
+    rows: {
+      ko: [
+        ["CIA", "기밀·무결·가용"],
+        ["SSH", "TCP 22 · Telnet 23"],
+        ["TACACS+", "TCP 49 · 패킷 전체"],
+        ["RADIUS", "UDP 1812/1813 · 비밀번호만"]
+      ],
+      en: [
+        ["CIA", "Confidentiality, integrity, availability"],
+        ["SSH", "TCP 22 · Telnet 23"],
+        ["TACACS+", "TCP 49 · entire packet"],
+        ["RADIUS", "UDP 1812/1813 · password only"]
+      ],
+    },
+  },
+  "14": {
+    title: { ko: "출입 명부를 든 경비원, ACL", en: "The door guard with the guest list" },
+    bullets: {
+      ko: [
+        "ACL은 위에서 아래로 읽고 첫 일치에서 멈춘다.",
+        "끝에 숨은 deny any가 있다. deny만 있으면 전부 막힌다.",
+        "인터페이스 하나, 프로토콜 하나, 방향 하나에 ACL 하나.",
+        "표준 ACL은 1-99와 1300-1999, 출발지 IP만 본다.",
+        "표준 ACL은 목적지 가까이에 둔다.",
+        "확장 ACL은 100-199와 2000-2699, 출발지·목적지·프로토콜·포트를 본다.",
+        "확장 ACL은 출발지 가까이에 둔다.",
+        "와일드카드는 255.255.255.255에서 마스크를 뺀 값이다. 0은 검사, 1은 무시.",
+        "/24 와일드카드는 0.0.0.255, /26은 0.0.0.63.",
+        "host는 0.0.0.0, any는 255.255.255.255.",
+        "인터페이스 적용은 ip access-group, VTY는 access-class.",
+        "이름 있는 확장 ACL은 ip access-list extended 이름.",
+        "끝에 permit ip any any가 없으면 나머지 통신이 끊긴다.",
+        "확인은 show access-lists와 show ip interface.",
+        "VTY 제한은 표준 ACL로 관리자 출발지만 허용한다.",
+        "한 방향에 ACL을 두 개 붙일 수 없다."
+      ],
+      en: [
+        "An ACL is read top to bottom and stops at the first match.",
+        "A hidden deny any sits at the end. Deny-only lists drop everything.",
+        "One ACL per interface, per protocol, per direction.",
+        "Standard ACLs are 1-99 and 1300-1999 and check only the source IP.",
+        "Place a standard ACL near the destination.",
+        "Extended ACLs are 100-199 and 2000-2699 and can check source, destination, protocol, and port.",
+        "Place an extended ACL near the source.",
+        "A wildcard is 255.255.255.255 minus the mask. 0 checks, 1 ignores.",
+        "The /24 wildcard is 0.0.0.255. The /26 wildcard is 0.0.0.63.",
+        "host is 0.0.0.0 and any is 255.255.255.255.",
+        "Interfaces use ip access-group. VTY lines use access-class.",
+        "A named extended ACL starts with ip access-list extended.",
+        "Without permit ip any any, the remaining traffic is dropped.",
+        "Check with show access-lists and show ip interface.",
+        "A VTY limit uses a standard ACL that permits only the admin source.",
+        "One direction cannot hold two ACLs."
+      ],
+    },
+    rows: {
+      ko: [
+        ["첫 일치", "맞으면 멈춤"],
+        ["표준", "목적지 가까이"],
+        ["확장", "출발지 가까이"],
+        ["적용", "access-group / access-class"]
+      ],
+      en: [
+        ["First match", "Stop at the first hit"],
+        ["Standard", "Near the destination"],
+        ["Extended", "Near the source"],
+        ["Apply", "access-group / access-class"]
+      ],
+    },
+  },
+  "15": {
+    title: { ko: "스위치 문의 세 자물쇠", en: "Three locks on the switch door" },
+    bullets: {
+      ko: [
+        "포트 보안은 switchport mode access 다음에 켠다.",
+        "기본 최대 MAC은 1, 기본 위반은 shutdown, 포트는 err-disabled.",
+        "restrict는 버리고 로그와 카운터를 남기며 포트는 켜 둔다.",
+        "protect는 조용히 버리고 로그도 카운터도 없다.",
+        "sticky는 현재 MAC을 배우고, 재부팅 뒤에도 남기려면 저장한다.",
+        "DHCP snooping을 켜면 모든 포트가 untrusted다.",
+        "진짜 DHCP 서버 쪽 업링크만 ip dhcp snooping trust.",
+        "정상 임대는 binding table에 적힌다.",
+        "DAI는 binding table의 IP-MAC 짝을 검사한다.",
+        "DAI 전에 DHCP snooping이 켜져 있어야 한다.",
+        "업링크에는 ip arp inspection trust도 준다.",
+        "no ip dhcp snooping information option은 Option 82를 끈다.",
+        "802.1X에서 PC는 supplicant, 스위치는 authenticator, RADIUS는 서버다.",
+        "인증 전에는 포트가 사용자 트래픽을 넘기지 않는다.",
+        "RADIUS 인증은 UDP 1812다.",
+        "확인은 show port-security, show ip dhcp snooping binding, show ip arp inspection."
+      ],
+      en: [
+        "Enable port security only after switchport mode access.",
+        "The default maximum is one MAC and the default violation is shutdown, which err-disables the port.",
+        "Restrict drops, logs, counts, and leaves the port up.",
+        "Protect drops quietly with no log and no counter.",
+        "Sticky learns the current MAC. Save the config to keep it after a reload.",
+        "When DHCP snooping is enabled, every port is untrusted.",
+        "Trust only the uplink toward the real DHCP server.",
+        "A good lease is written in the binding table.",
+        "DAI checks the IP-to-MAC pair in the binding table.",
+        "DHCP snooping must be on before DAI can use that table.",
+        "Also trust the uplink with ip arp inspection trust.",
+        "no ip dhcp snooping information option disables option 82.",
+        "In 802.1X the PC is the supplicant, the switch is the authenticator, and RADIUS is the server.",
+        "User traffic stays blocked until authentication succeeds.",
+        "RADIUS authentication uses UDP 1812.",
+        "Check with show port-security, show ip dhcp snooping binding, and show ip arp inspection."
+      ],
+    },
+    rows: {
+      ko: [
+        ["포트 보안", "access · MAC 1 · shutdown"],
+        ["restrict", "로그 있음 · 포트 유지"],
+        ["protect", "조용히 버림"],
+        ["DAI", "snooping 표가 먼저"]
+      ],
+      en: [
+        ["Port security", "access · 1 MAC · shutdown"],
+        ["restrict", "Logs · port stays up"],
+        ["protect", "Quiet drop"],
+        ["DAI", "Snooping table first"]
+      ],
+    },
+  },
+  "16": {
+    title: { ko: "비밀 터널, 문지기, 와이파이 자물쇠", en: "Secret tunnel, gatekeeper, Wi-Fi lock" },
+    bullets: {
+      ko: [
+        "사이트 간 VPN은 라우터끼리 IPsec 터널을 유지한다.",
+        "원격 접속 VPN은 노트북 클라이언트가 필요하다.",
+        "ESP는 암호화와 인증, AH는 인증만 한다.",
+        "IKE는 UDP 500으로 키를 맞춘다.",
+        "GRE는 터널을 싸지만 암호화하지 않는다. 비밀이 필요하면 GRE over IPsec.",
+        "ACL은 stateless, 전통 방화벽은 stateful이다.",
+        "NGFW는 앱 식별, IPS, 악성코드 확인을 더한다.",
+        "IDS는 복사본을 보고 경고만 한다.",
+        "IPS는 inline에서 공격 패킷을 버린다.",
+        "WPA2는 AES와 CCMP다. TKIP는 구형 WPA다.",
+        "WPA2 Personal은 PSK, Enterprise는 802.1X와 RADIUS.",
+        "WPA3 Personal은 SAE이고 PMF가 필수다.",
+        "대칭키 AES는 빠르고, 비대칭키 RSA는 키 교환과 서명에 쓴다.",
+        "원격 접속 SSL VPN은 TCP 443을 자주 쓴다.",
+        "show crypto isakmp sa와 show crypto ipsec sa로 터널을 읽는다.",
+        "WEP는 폐기된 규격이다."
+      ],
+      en: [
+        "A site-to-site VPN keeps an IPsec tunnel between routers.",
+        "Remote-access VPN needs a client on the laptop.",
+        "ESP encrypts and authenticates. AH authenticates only.",
+        "IKE exchanges keys on UDP 500.",
+        "GRE wraps a tunnel but does not encrypt. A secret path uses GRE over IPsec.",
+        "An ACL is stateless. A classic firewall is stateful.",
+        "An NGFW adds application identity, IPS, and malware checks.",
+        "An IDS watches a copy and only alerts.",
+        "An IPS sits inline and drops the attack.",
+        "WPA2 uses AES and CCMP. TKIP belongs to older WPA.",
+        "WPA2 Personal uses a PSK. Enterprise uses 802.1X and RADIUS.",
+        "WPA3 Personal uses SAE, and PMF is required.",
+        "Symmetric AES is fast. Asymmetric RSA is used for key exchange and signatures.",
+        "Remote SSL VPN often uses TCP 443.",
+        "Read the tunnel with show crypto isakmp sa and show crypto ipsec sa.",
+        "WEP is retired."
+      ],
+    },
+    rows: {
+      ko: [
+        ["ESP", "암호화+인증"],
+        ["IKE", "UDP 500"],
+        ["IPS", "inline 차단"],
+        ["WPA2", "AES+CCMP"]
+      ],
+      en: [
+        ["ESP", "Encrypt and authenticate"],
+        ["IKE", "UDP 500"],
+        ["IPS", "Inline drop"],
+        ["WPA2", "AES+CCMP"]
+      ],
+    },
+  },
+  "17": {
+    title: { ko: "관제탑이 있는 네트워크", en: "A network with a control tower" },
+    bullets: {
+      ko: [
+        "데이터 평면은 패킷을 전달한다. CEF, MAC, ACL.",
+        "컨트롤 평면은 길을 계산한다. OSPF, STP, ARP.",
+        "관리 평면은 SSH, SNMP, Syslog, NETCONF다.",
+        "자동화는 관리 평면의 반복 작업을 줄인다.",
+        "전통 네트워크는 컨트롤 평면이 장비마다 있다.",
+        "SDN은 컨트롤 평면을 컨트롤러에 모은다.",
+        "Northbound는 앱에서 컨트롤러로, 대표는 REST.",
+        "Southbound는 컨트롤러에서 장비로, NETCONF·RESTCONF·OpenFlow.",
+        "Underlay는 실제 IP 도로다.",
+        "Overlay 데이터는 VXLAN, 위치는 LISP다.",
+        "Fabric은 underlay와 overlay를 합친 망이다.",
+        "TrustSec SGT가 그룹 정책을 붙인다.",
+        "Catalyst Center의 예전 이름은 DNA Center다.",
+        "컨트롤러가 죽어도 데이터 평면은 이미 받은 규칙으로 잠시 전달할 수 있다.",
+        "show ip cef와 show ip route로 전달과 경로를 읽는다.",
+        "방향 문제에서 north와 south를 바꾸면 틀린다."
+      ],
+      en: [
+        "The data plane forwards packets. CEF, MAC, and ACL.",
+        "The control plane calculates paths. OSPF, STP, and ARP.",
+        "The management plane is SSH, SNMP, syslog, and NETCONF.",
+        "Automation removes repeated management-plane work.",
+        "A traditional network keeps a control plane on each device.",
+        "SDN centralizes the control plane on the controller.",
+        "Northbound is the app talking to the controller, usually REST.",
+        "Southbound is the controller talking to devices with NETCONF, RESTCONF, or OpenFlow.",
+        "The underlay is the real IP road.",
+        "Overlay data uses VXLAN. Location uses LISP.",
+        "The fabric is underlay plus overlay.",
+        "TrustSec SGT tags carry group policy.",
+        "Catalyst Center was called DNA Center.",
+        "If the controller is down, the data plane can keep forwarding with the rules it already has.",
+        "Read forwarding and paths with show ip cef and show ip route.",
+        "Swapping northbound and southbound makes the answer wrong."
+      ],
+    },
+    rows: {
+      ko: [
+        ["Data", "전달"],
+        ["Control", "계산"],
+        ["Northbound", "REST"],
+        ["Overlay", "VXLAN"]
+      ],
+      en: [
+        ["Data", "Forward"],
+        ["Control", "Calculate"],
+        ["Northbound", "REST"],
+        ["Overlay", "VXLAN"]
+      ],
+    },
+  },
+  "18": {
+    title: { ko: "부탁하는 말, JSON, 설정 도구", en: "How to ask, JSON, and config tools" },
+    bullets: {
+      ko: [
+        "REST는 HTTP로 컨트롤러와 대화하고 이전 요청을 기억하지 않는다.",
+        "POST는 생성, GET은 조회, PUT은 전체 교체, PATCH는 일부 수정, DELETE는 삭제.",
+        "생성 성공은 흔히 201, 조회 성공은 200.",
+        "400은 잘못된 요청, 401은 인증 실패, 403은 권한 없음, 404는 없음, 500은 서버 오류.",
+        "REST 인증은 Basic, Bearer 토큰, API key가 나온다.",
+        "JSON 키와 문자열은 큰따옴표, 객체는 중괄호, 배열은 대괄호.",
+        "YAML은 들여쓰기와 하이픈, Ansible playbook.",
+        "XML은 여는 태그와 닫는 태그가 쌍이다.",
+        "Ansible은 agentless, push, YAML, SSH 또는 NETCONF.",
+        "Terraform은 agentless, push, HCL, state 파일.",
+        "Puppet과 Chef는 기본적으로 agent가 설정을 pull한다.",
+        "Puppet은 TCP 8140, Chef 서버는 TCP 10002.",
+        "자동화 전에 장비 SSH와 로컬 계정을 확인한다.",
+        "GET은 상태를 바꾸지 않는다.",
+        "JSON 예: {\"interface\":\"Gi0/1\",\"vlans\":[10,20]}.",
+        "Terraform은 인프라를 만들고 Ansible은 주로 설정을 맞춘다."
+      ],
+      en: [
+        "REST talks to a controller with HTTP and does not remember the previous request.",
+        "POST creates, GET reads, PUT replaces, PATCH changes part, DELETE removes.",
+        "Create often returns 201. A successful read returns 200.",
+        "400 is a bad request, 401 is unauthenticated, 403 is forbidden, 404 is missing, 500 is a server error.",
+        "REST authentication types are Basic, a Bearer token, and an API key.",
+        "JSON keys and strings use double quotes. Objects use braces. Arrays use brackets.",
+        "YAML uses indentation and hyphens. Ansible playbooks are YAML.",
+        "XML pairs an opening tag with a closing tag.",
+        "Ansible is agentless push with YAML over SSH or NETCONF.",
+        "Terraform is agentless push with HCL and a state file.",
+        "Puppet and Chef normally use an agent that pulls config.",
+        "Puppet uses TCP 8140. The Chef server uses TCP 10002.",
+        "Check SSH and the local user before automation logs in.",
+        "GET does not change state.",
+        "JSON example: {\"interface\":\"Gi0/1\",\"vlans\":[10,20]}.",
+        "Terraform builds infrastructure. Ansible mainly keeps configuration in the desired state."
+      ],
+    },
+    rows: {
+      ko: [
+        ["CRUD", "POST GET PUT PATCH DELETE"],
+        ["코드", "201 · 401 · 403"],
+        ["Ansible", "YAML · push"],
+        ["Terraform", "HCL · state"]
+      ],
+      en: [
+        ["CRUD", "POST GET PUT PATCH DELETE"],
+        ["Codes", "201 · 401 · 403"],
+        ["Ansible", "YAML · push"],
+        ["Terraform", "HCL · state"]
+      ],
+    },
+  },
+  "19": {
+    title: { ko: "여러 대의 컴퓨터, 빌린 피자, 고장 찾기", en: "Many computers, rented pizza, and fault finding" },
+    bullets: {
+      ko: [
+        "Type 1 하이퍼바이저는 하드웨어 바로 위다. ESXi, KVM.",
+        "Type 2는 일반 OS 위의 앱이다. VirtualBox.",
+        "컨테이너는 호스트 커널을 같이 쓰고 손님 OS가 없다.",
+        "VRF는 라우터 하나에 라우팅 테이블을 여러 개 둔다.",
+        "IaaS는 사용자가 OS와 앱을 관리한다. EC2.",
+        "PaaS는 사용자가 코드와 데이터를 올린다.",
+        "SaaS는 로그인해서 쓴다. Webex, Gmail.",
+        "예측 AI는 지난 로그로 장애나 이상을 찾는다.",
+        "생성 AI는 질문으로 설정 초안이나 요약을 만든다.",
+        "지도학습은 라벨이 있고, 비지도학습은 라벨 없이 이상한 묶음을 찾는다.",
+        "OSPF EXSTART 정지는 MTU 불일치를 먼저 본다.",
+        "EtherChannel은 모드, 속도, 듀플렉스, native, 허용 VLAN을 본다. channel-group 번호는 달라도 된다.",
+        "SVI 라우팅은 전역 ip routing과 그 VLAN의 up 포트가 필요하다.",
+        "물리 L3 포트는 no switchport 다음에 IP를 넣는다.",
+        "NAT 실패는 inside/outside, overload, ACL permit을 본다.",
+        "확인 명령은 show ip ospf neighbor, show etherchannel summary, show ip nat translations."
+      ],
+      en: [
+        "A Type 1 hypervisor runs on the hardware. ESXi and KVM.",
+        "A Type 2 hypervisor is an app on a normal OS. VirtualBox.",
+        "A container shares the host kernel and has no guest OS.",
+        "A VRF keeps several routing tables in one router.",
+        "In IaaS the customer manages the OS and apps. EC2.",
+        "In PaaS the customer brings code and data.",
+        "SaaS is used by logging in. Webex and Gmail.",
+        "Predictive AI uses past logs to find a failure or an anomaly.",
+        "Generative AI drafts a config or a summary from a question.",
+        "Supervised learning uses labels. Unsupervised learning finds odd groups without labels.",
+        "OSPF stuck in EXSTART: check MTU first.",
+        "EtherChannel: check mode, speed, duplex, native VLAN, and allowed VLANs. Channel-group numbers may differ.",
+        "SVI routing needs global ip routing and an up port in that VLAN.",
+        "A routed Layer 3 port needs no switchport before the IP.",
+        "NAT failure: check inside and outside, overload, and the ACL permit.",
+        "Check with show ip ospf neighbor, show etherchannel summary, and show ip nat translations."
+      ],
+    },
+    rows: {
+      ko: [
+        ["Type 1", "하드웨어 위"],
+        ["Container", "손님 OS 없음"],
+        ["SaaS", "로그인만"],
+        ["EXSTART", "MTU"]
+      ],
+      en: [
+        ["Type 1", "On the hardware"],
+        ["Container", "No guest OS"],
+        ["SaaS", "Login only"],
+        ["EXSTART", "MTU"]
+      ],
+    },
+  },
+  "20": {
+    title: { ko: "시험 랩의 여덟 패턴", en: "Eight lab patterns" },
+    bullets: {
+      ko: [
+        "끝나면 copy running-config startup-config 또는 wr로 저장한다.",
+        "Tab과 ?를 쓰고, 다음 문제로 가기 전에 show로 확인한다.",
+        "액세스 포트는 access vlan과 voice vlan을 같이 줄 수 있다.",
+        "PortFast와 BPDU Guard는 액세스 포트에 둔다.",
+        "트렁크 VLAN을 더할 때는 allowed vlan add.",
+        "LACP는 active와 passive가 묶인다. 트렁크 설정은 port-channel에 한다.",
+        "RoAS는 물리 포트 no shutdown, 서브인터페이스 encapsulation dot1q 다음 IP.",
+        "OSPF 백업 정적 경로 AD는 120이다.",
+        "IPv6 다음 홉이 FE80이면 출구 인터페이스를 같이 적는다.",
+        "OSPF는 router-id, passive-interface, 필요하면 default-information originate.",
+        "PAT는 overload가 필요하다. DHCP relay는 ip helper-address.",
+        "SSH는 domain, RSA modulus 2048, ip ssh version 2, transport input ssh, login local.",
+        "TFTP는 UDP 69이고 인증이 없다.",
+        "FTP는 제어 TCP 21, 데이터 TCP 20이고 로그인이 있다.",
+        "copy running-config tftp로 설정을 파일 서버에 보낸다.",
+        "저장과 확인을 빼먹으면 랩 점수를 잃는다."
+      ],
+      en: [
+        "Save with copy running-config startup-config or wr.",
+        "Use Tab and ?, and verify with show before the next question.",
+        "An access port can carry an access VLAN and a voice VLAN.",
+        "PortFast and BPDU Guard belong on access ports.",
+        "Add a trunk VLAN with allowed vlan add.",
+        "LACP bundles active with passive. Put trunk commands on the port-channel.",
+        "Router-on-a-stick: no shutdown on the physical port, then encapsulation dot1q, then the IP.",
+        "A floating static that backs up OSPF uses AD 120.",
+        "An IPv6 next hop of FE80 also needs the exit interface.",
+        "OSPF uses router-id, passive-interface, and default-information originate when needed.",
+        "PAT needs overload. DHCP relay uses ip helper-address.",
+        "SSH needs a domain, RSA modulus 2048, ip ssh version 2, transport input ssh, and login local.",
+        "TFTP is UDP 69 and has no login.",
+        "FTP control is TCP 21, data is TCP 20, and login is required.",
+        "copy running-config tftp sends the config to a file server.",
+        "Skipping save or verify loses lab points."
+      ],
+    },
+    rows: {
+      ko: [
+        ["저장", "copy run start"],
+        ["Voice", "voice vlan"],
+        ["IPv6", "FE80 + 출구"],
+        ["TFTP", "UDP 69"]
+      ],
+      en: [
+        ["Save", "copy run start"],
+        ["Voice", "voice vlan"],
+        ["IPv6", "FE80 plus exit"],
+        ["TFTP", "UDP 69"]
+      ],
+    },
+  },
+  "21": {
+    title: { ko: "시험장 들어가기 전 마지막 숫자", en: "The last numbers before the exam" },
+    bullets: {
+      ko: [
+        "SSH 22, Telnet 23, TACACS+ TCP 49, RADIUS UDP 1812/1813.",
+        "DNS 53, DHCP 67/68, TFTP 69, NTP 123, SNMP 161/162, Syslog 514.",
+        "HTTP 80, HTTPS 443, FTP 20/21, HSRP UDP 1985, CAPWAP 5246/5247.",
+        "AD: Connected 0, Static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120, iBGP 200.",
+        "가장 긴 프리픽스가 AD보다 먼저다.",
+        "OSPF 224.0.0.5, DR/BDR 224.0.0.6, EIGRP 224.0.0.10, HSRPv2 224.0.0.102.",
+        "OSPF Hello 10 Dead 40. HSRP Hello 3 Hold 10. CDP 60/180. LLDP 30/120. MAC aging 300.",
+        "802.1D 간접 장애는 50초. STP cost 1G는 4.",
+        "/23 유효 호스트 510, /24 254, /26 62, /30 2.",
+        "물리 L3 포트는 no switchport, SVI 라우팅은 ip routing.",
+        "트렁크 VLAN 추가에는 add. Root Guard는 root-inconsistent. BPDU Guard는 err-disabled.",
+        "WPA2는 AES+CCMP. CAPWAP control DTLS 기본, data는 기본 꺼짐.",
+        "Stratum 0은 원자시계, 16은 동기화 실패.",
+        "Shaping은 버퍼, Policing은 폐기.",
+        "IPv6 :: 는 한 번만. EUI-64는 FF:FE와 U/L 비트.",
+        "Floating static에 AD 255를 쓰지 않는다."
+      ],
+      en: [
+        "SSH 22, Telnet 23, TACACS+ TCP 49, RADIUS UDP 1812/1813.",
+        "DNS 53, DHCP 67/68, TFTP 69, NTP 123, SNMP 161/162, syslog 514.",
+        "HTTP 80, HTTPS 443, FTP 20/21, HSRP UDP 1985, CAPWAP 5246/5247.",
+        "AD: Connected 0, Static 1, eBGP 20, EIGRP 90, OSPF 110, RIP 120, iBGP 200.",
+        "Longest prefix match is checked before AD.",
+        "OSPF 224.0.0.5, DR/BDR 224.0.0.6, EIGRP 224.0.0.10, HSRPv2 224.0.0.102.",
+        "OSPF hello 10 dead 40. HSRP hello 3 hold 10. CDP 60/180. LLDP 30/120. MAC aging 300.",
+        "Classic STP indirect failure takes 50 seconds. STP cost for 1G is 4.",
+        "Usable hosts: /23 510, /24 254, /26 62, /30 2.",
+        "A routed Layer 3 port needs no switchport. SVI routing needs ip routing.",
+        "Adding a trunk VLAN needs add. Root Guard means root-inconsistent. BPDU Guard means err-disabled.",
+        "WPA2 is AES+CCMP. CAPWAP control uses DTLS by default. Data does not.",
+        "Stratum 0 is an atomic clock. Stratum 16 is unsynchronized.",
+        "Shaping buffers. Policing drops.",
+        "IPv6 :: may appear only once. EUI-64 inserts FF:FE and flips the U/L bit.",
+        "Do not use AD 255 on a floating static route."
+      ],
+    },
+    rows: {
+      ko: [
+        ["SSH", "22"],
+        ["OSPF AD", "110"],
+        ["/23", "510"],
+        ["Stratum 16", "동기화 실패"]
+      ],
+      en: [
+        ["SSH", "22"],
+        ["OSPF AD", "110"],
+        ["/23", "510"],
+        ["Stratum 16", "Unsynchronized"]
       ],
     },
   },

@@ -15,6 +15,16 @@ export type InterfaceConfig = {
   accessGroupIn?: string;
   accessGroupOut?: string;
   channelGroup?: { id: number; mode: "active" | "passive" | "on" };
+  voiceVlan?: number;
+  portfast?: boolean;
+  bpduguard?: boolean;
+  portSecurity?: boolean;
+  portSecurityMax?: number;
+  portSecuritySticky?: boolean;
+  portSecurityViolation?: "shutdown" | "restrict" | "protect";
+  dhcpSnoopingTrust?: boolean;
+  arpInspectionTrust?: boolean;
+  ospfNetwork?: "point-to-point" | "broadcast";
 };
 
 export type AclEntry = {
@@ -33,7 +43,19 @@ export type DeviceConfig = {
   domainName?: string;
   username?: { name: string; secret: string };
   rsaBits?: number;
-  vty?: { transportInput?: string; loginLocal?: boolean; password?: string };
+  sshVersion?: number;
+  enableSecret?: string;
+  passwordEncryption?: boolean;
+  banner?: string;
+  aaaNewModel?: boolean;
+  aaaLogin?: string;
+  dhcpSnooping?: boolean;
+  dhcpSnoopingVlans?: number[];
+  dhcpSnoopingInfo?: boolean;
+  arpInspectionVlans?: number[];
+  ipv6UnicastRouting?: boolean;
+  ipv6Routes?: Array<{ prefix: string; exit?: string; nextHop?: string }>;
+  vty?: { transportInput?: string; loginLocal?: boolean; password?: string; accessClass?: string; execTimeout?: string };
   vlans: Record<number, { name: string }>;
   interfaces: Record<string, InterfaceConfig>;
   staticRoutes: Array<{ network: string; mask: string; nextHop: string; ad?: number }>;
@@ -64,7 +86,8 @@ export type IosMode =
   | "config-vlan"
   | "config-router"
   | "config-line"
-  | "config-dhcp";
+  | "config-dhcp"
+  | "config-ext-nacl";
 
 export type DeviceRuntime = {
   id: string;

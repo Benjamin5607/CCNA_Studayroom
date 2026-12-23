@@ -169,4 +169,94 @@ R1(config)# logging trap 4
 R1(config)# service timestamps log datetime msec`,
     },
   ],
+  "13": [
+    {
+      title: { ko: "SSH와 AAA", en: "SSH and AAA" },
+      note: {
+        ko: "도메인, RSA 2048, version 2, VTY SSH, TACACS+ local 백업.",
+        en: "Domain, RSA 2048, version 2, VTY SSH, and a TACACS+ local backup.",
+      },
+      code: "R1(config)# ip domain-name cisco.local\nR1(config)# crypto key generate rsa modulus 2048\nR1(config)# ip ssh version 2\nR1(config)# username admin privilege 15 secret StrongPass123!\nR1(config)# line vty 0 15\nR1(config-line)# transport input ssh\nR1(config-line)# login local\nR1(config)# aaa new-model\nR1(config)# aaa authentication login default group tacacs+ local",
+    },
+  ],
+  "14": [
+    {
+      title: { ko: "ACL", en: "ACL" },
+      note: {
+        ko: "이름 있는 확장 ACL은 출발지 가까이, VTY는 access-class.",
+        en: "Named extended ACL near the source. VTY uses access-class.",
+      },
+      code: "R1(config)# ip access-list extended BLOCK_WEB\nR1(config-ext-nacl)# deny tcp 192.168.10.0 0.0.0.255 host 10.1.1.50 eq 80\nR1(config-ext-nacl)# permit ip any any\nR1(config-if)# ip access-group BLOCK_WEB in\nR1(config-line)# access-class 10 in",
+    },
+  ],
+  "15": [
+    {
+      title: { ko: "스위치 보안", en: "Switch security" },
+      note: {
+        ko: "access 먼저, 업링크만 trust, DAI 전에 snooping.",
+        en: "Access first, trust only the uplink, snooping before DAI.",
+      },
+      code: "SW1(config-if)# switchport mode access\nSW1(config-if)# switchport port-security\nSW1(config)# ip dhcp snooping\nSW1(config)# ip dhcp snooping vlan 10\nSW1(config)# ip arp inspection vlan 10\nSW1(config-if)# ip dhcp snooping trust\nSW1(config-if)# ip arp inspection trust",
+    },
+  ],
+  "16": [
+    {
+      title: { ko: "VPN 확인", en: "VPN checks" },
+      note: {
+        ko: "터널이 올라왔는지 읽는다. ESP, IKE 500, WPA2 AES+CCMP.",
+        en: "Read whether the tunnel is up. ESP, IKE 500, WPA2 AES+CCMP.",
+      },
+      code: "R1# show crypto isakmp sa\nR1# show crypto ipsec sa",
+    },
+  ],
+  "17": [
+    {
+      title: { ko: "평면 확인", en: "Plane checks" },
+      note: {
+        ko: "전달은 CEF, 경로는 라우팅 테이블, 관리는 SSH.",
+        en: "Forwarding is CEF, paths are the routing table, management is SSH.",
+      },
+      code: "R1# show ip cef\nR1# show ip route\nR1# show ip ssh",
+    },
+  ],
+  "18": [
+    {
+      title: { ko: "자동화 전 확인", en: "Before automation" },
+      note: {
+        ko: "도구가 들어오기 전에 SSH와 로컬 계정을 본다.",
+        en: "Check SSH and the local user before a tool logs in.",
+      },
+      code: "R1# show ip ssh\nR1# show running-config | include username",
+    },
+  ],
+  "19": [
+    {
+      title: { ko: "장애 확인", en: "Fault checks" },
+      note: {
+        ko: "OSPF, EtherChannel, 라우팅, NAT를 show로 좁힌다.",
+        en: "Narrow OSPF, EtherChannel, routing, and NAT with show commands.",
+      },
+      code: "R1# show ip ospf neighbor\nSW1# show etherchannel summary\nSW1# show ip route\nR1# show ip nat translations",
+    },
+  ],
+  "20": [
+    {
+      title: { ko: "랩 저장과 파일", en: "Lab save and files" },
+      note: {
+        ko: "저장, IPv6 link-local, TFTP 69.",
+        en: "Save, IPv6 link-local, TFTP 69.",
+      },
+      code: "copy running-config startup-config\nipv6 route 2001:DB8:20::/64 g0/0 FE80::2\ncopy running-config tftp",
+    },
+  ],
+  "21": [
+    {
+      title: { ko: "마지막 확인", en: "Last checks" },
+      note: {
+        ko: "시험 직전에 상태와 이웃을 다시 본다.",
+        en: "Recheck status and neighbors just before the exam.",
+      },
+      code: "show ip interface brief\nshow ip route\nshow ip ospf neighbor\nshow etherchannel summary",
+    },
+  ],
 };
