@@ -1,99 +1,224 @@
 [
   {
     "name": "enable",
-    "help": "Turn on privileged commands",
-    "modes": ["user"]
+    "help": "Turn on privileged commands, or set the enable secret",
+    "modes": [
+      "user",
+      "config"
+    ]
   },
   {
     "name": "disable",
     "help": "Turn off privileged commands",
-    "modes": ["priv"]
+    "modes": [
+      "priv"
+    ]
   },
   {
     "name": "configure",
     "help": "Enter configuration mode",
-    "modes": ["priv"],
+    "modes": [
+      "priv"
+    ],
     "children": [
-      { "name": "terminal", "help": "Configure from the terminal" }
+      {
+        "name": "terminal",
+        "help": "Configure from the terminal"
+      }
     ]
   },
   {
     "name": "exit",
     "help": "Exit from the current mode",
-    "modes": ["user", "priv", "config", "config-if", "config-vlan", "config-router", "config-line", "config-dhcp"]
+    "modes": [
+      "user",
+      "priv",
+      "config",
+      "config-if",
+      "config-vlan",
+      "config-router",
+      "config-line",
+      "config-dhcp",
+      "config-ext-nacl"
+    ]
   },
   {
     "name": "end",
     "help": "Exit to privileged EXEC",
-    "modes": ["config", "config-if", "config-vlan", "config-router", "config-line", "config-dhcp"]
+    "modes": [
+      "config",
+      "config-if",
+      "config-vlan",
+      "config-router",
+      "config-line",
+      "config-dhcp",
+      "config-ext-nacl"
+    ]
   },
   {
     "name": "write",
     "help": "Write running configuration",
-    "modes": ["priv"],
-    "children": [{ "name": "memory", "help": "Write to NVRAM" }]
+    "modes": [
+      "priv"
+    ],
+    "children": [
+      {
+        "name": "memory",
+        "help": "Write to NVRAM"
+      }
+    ]
   },
   {
     "name": "copy",
     "help": "Copy configuration",
-    "modes": ["priv"],
+    "modes": [
+      "priv"
+    ],
     "children": [
       {
         "name": "running-config",
         "help": "Source running-config",
-        "children": [{ "name": "startup-config", "help": "Destination startup-config" }]
+        "children": [
+          {
+            "name": "startup-config",
+            "help": "Destination startup-config"
+          }
+        ]
       }
     ]
   },
   {
     "name": "hostname",
     "help": "Set system's network name",
-    "modes": ["config"]
+    "modes": [
+      "config"
+    ]
   },
   {
     "name": "vlan",
     "help": "VLAN commands",
-    "modes": ["config", "config-vlan"]
+    "modes": [
+      "config",
+      "config-vlan"
+    ]
   },
   {
     "name": "name",
     "help": "Ascii name of the VLAN",
-    "modes": ["config-vlan"]
+    "modes": [
+      "config-vlan"
+    ]
   },
   {
     "name": "interface",
     "help": "Select an interface to configure",
-    "modes": ["config", "config-if", "config-vlan", "config-router"]
+    "modes": [
+      "config",
+      "config-if",
+      "config-vlan",
+      "config-router"
+    ]
   },
   {
     "name": "ip",
     "help": "Interface Internet Protocol config",
-    "modes": ["config", "config-if", "config-router"],
+    "modes": [
+      "config",
+      "config-if",
+      "config-router"
+    ],
     "children": [
-      { "name": "address", "help": "Set the IP address of an interface", "modes": ["config-if"] },
-      { "name": "route", "help": "Establish static routes", "modes": ["config"] },
-      { "name": "domain-name", "help": "Configure IP domain name", "modes": ["config"] },
+      {
+        "name": "address",
+        "help": "Set the IP address of an interface",
+        "modes": [
+          "config-if"
+        ]
+      },
+      {
+        "name": "route",
+        "help": "Establish static routes",
+        "modes": [
+          "config"
+        ]
+      },
+      {
+        "name": "domain-name",
+        "help": "Configure IP domain name",
+        "modes": [
+          "config"
+        ]
+      },
       {
         "name": "nat",
         "help": "NAT configuration",
         "children": [
-          { "name": "inside", "help": "Inside interface / source" },
-          { "name": "outside", "help": "Outside interface" }
+          {
+            "name": "inside",
+            "help": "Inside interface / source"
+          },
+          {
+            "name": "outside",
+            "help": "Outside interface"
+          }
         ]
       },
-      { "name": "helper-address", "help": "DHCP relay helper", "modes": ["config-if"] },
+      {
+        "name": "helper-address",
+        "help": "DHCP relay helper",
+        "modes": [
+          "config-if"
+        ]
+      },
       {
         "name": "access-group",
         "help": "Apply ACL to interface",
-        "modes": ["config-if"]
+        "modes": [
+          "config-if"
+        ]
       },
       {
         "name": "dhcp",
         "help": "DHCP server commands",
-        "modes": ["config"],
+        "modes": [
+          "config"
+        ],
         "children": [
-          { "name": "excluded-address", "help": "Exclude addresses from pools" },
-          { "name": "pool", "help": "Configure DHCP address pool" }
+          {
+            "name": "excluded-address",
+            "help": "Exclude addresses from pools"
+          },
+          {
+            "name": "pool",
+            "help": "Configure DHCP address pool"
+          },
+          {
+            "name": "snooping",
+            "help": "DHCP snooping"
+          }
+        ]
+      },
+      {
+        "name": "ssh",
+        "help": "SSH server"
+      },
+      {
+        "name": "access-list",
+        "help": "Named access list"
+      },
+      {
+        "name": "arp",
+        "help": "ARP inspection"
+      },
+      {
+        "name": "routing",
+        "help": "Enable IP routing"
+      },
+      {
+        "name": "ospf",
+        "help": "OSPF interface commands",
+        "modes": [
+          "config-if"
         ]
       }
     ]
@@ -101,23 +226,36 @@
   {
     "name": "encapsulation",
     "help": "Set encapsulation for subinterface",
-    "modes": ["config-if"],
-    "children": [{ "name": "dot1Q", "help": "IEEE 802.1Q" }]
+    "modes": [
+      "config-if"
+    ],
+    "children": [
+      {
+        "name": "dot1Q",
+        "help": "IEEE 802.1Q"
+      }
+    ]
   },
   {
     "name": "access-list",
     "help": "Named or numbered ACL",
-    "modes": ["config"]
+    "modes": [
+      "config"
+    ]
   },
   {
     "name": "username",
     "help": "Establish local user name",
-    "modes": ["config"]
+    "modes": [
+      "config"
+    ]
   },
   {
     "name": "crypto",
     "help": "Encryption module",
-    "modes": ["config"],
+    "modes": [
+      "config"
+    ],
     "children": [
       {
         "name": "key",
@@ -126,7 +264,12 @@
           {
             "name": "generate",
             "help": "Generate keys",
-            "children": [{ "name": "rsa", "help": "Generate RSA keys" }]
+            "children": [
+              {
+                "name": "rsa",
+                "help": "Generate RSA keys"
+              }
+            ]
           }
         ]
       }
@@ -135,76 +278,133 @@
   {
     "name": "line",
     "help": "Configure a terminal line",
-    "modes": ["config"]
+    "modes": [
+      "config"
+    ]
   },
   {
     "name": "login",
     "help": "Enable password checking",
-    "modes": ["config-line"],
-    "children": [{ "name": "local", "help": "Local username authentication" }]
+    "modes": [
+      "config-line"
+    ],
+    "children": [
+      {
+        "name": "local",
+        "help": "Local username authentication"
+      }
+    ]
   },
   {
     "name": "transport",
     "help": "Define transport protocols",
-    "modes": ["config-line"],
-    "children": [{ "name": "input", "help": "Incoming protocols" }]
+    "modes": [
+      "config-line"
+    ],
+    "children": [
+      {
+        "name": "input",
+        "help": "Incoming protocols"
+      }
+    ]
   },
   {
     "name": "password",
     "help": "Set a password",
-    "modes": ["config-line"]
+    "modes": [
+      "config-line"
+    ]
   },
   {
     "name": "network",
     "help": "Network number and mask",
-    "modes": ["config-dhcp", "config-router"]
+    "modes": [
+      "config-dhcp",
+      "config-router"
+    ]
   },
   {
     "name": "default-router",
     "help": "Default routers for pool",
-    "modes": ["config-dhcp"]
+    "modes": [
+      "config-dhcp"
+    ]
   },
   {
     "name": "dns-server",
     "help": "DNS servers for pool",
-    "modes": ["config-dhcp"]
+    "modes": [
+      "config-dhcp"
+    ]
   },
   {
     "name": "no",
     "help": "Negate a command",
-    "modes": ["config", "config-if", "config-vlan", "config-router"],
+    "modes": [
+      "config",
+      "config-if",
+      "config-vlan",
+      "config-router",
+      "config-line"
+    ],
     "children": [
-      { "name": "shutdown", "help": "Enable the interface", "modes": ["config-if"] },
-      { "name": "ip", "help": "Negate IP configuration" }
+      {
+        "name": "shutdown",
+        "help": "Enable the interface",
+        "modes": [
+          "config-if"
+        ]
+      },
+      {
+        "name": "ip",
+        "help": "Negate IP configuration"
+      }
     ]
   },
   {
     "name": "shutdown",
     "help": "Shutdown the selected interface",
-    "modes": ["config-if"]
+    "modes": [
+      "config-if"
+    ]
   },
   {
     "name": "description",
     "help": "Interface specific description",
-    "modes": ["config-if"]
+    "modes": [
+      "config-if"
+    ]
   },
   {
     "name": "switchport",
     "help": "Set switching mode characteristics",
-    "modes": ["config-if"],
+    "modes": [
+      "config-if"
+    ],
     "children": [
       {
         "name": "mode",
         "help": "Set trunking mode",
         "children": [
-          { "name": "access", "help": "Set trunking mode to ACCESS" },
-          { "name": "trunk", "help": "Set trunking mode to TRUNK" }
+          {
+            "name": "access",
+            "help": "Set trunking mode to ACCESS"
+          },
+          {
+            "name": "trunk",
+            "help": "Set trunking mode to TRUNK"
+          }
         ]
       },
       {
         "name": "access",
         "help": "Set access mode characteristics",
-        "children": [{ "name": "vlan", "help": "Set VLAN when interface is in access mode" }]
+        "children": [
+          {
+            "name": "vlan",
+            "help": "Set VLAN when interface is in access mode"
+          }
+        ]
       },
       {
         "name": "trunk",
@@ -213,49 +413,104 @@
           {
             "name": "native",
             "help": "Set trunking native characteristics",
-            "children": [{ "name": "vlan", "help": "Set native VLAN" }]
+            "children": [
+              {
+                "name": "vlan",
+                "help": "Set native VLAN"
+              }
+            ]
           },
           {
             "name": "allowed",
             "help": "Set allowed VLAN characteristics",
-            "children": [{ "name": "vlan", "help": "Set allowed VLANs" }]
+            "children": [
+              {
+                "name": "vlan",
+                "help": "Set allowed VLANs"
+              }
+            ]
           }
         ]
+      },
+      {
+        "name": "port-security",
+        "help": "Port security"
+      },
+      {
+        "name": "voice",
+        "help": "Voice VLAN",
+        "children": [
+          {
+            "name": "vlan",
+            "help": "Voice VLAN id"
+          }
+        ]
+      },
+      {
+        "name": "nonegotiate",
+        "help": "Disable DTP"
       }
     ]
   },
   {
     "name": "channel-group",
     "help": "Etherchannel/port bundling",
-    "modes": ["config-if"]
+    "modes": [
+      "config-if"
+    ]
   },
   {
     "name": "router",
     "help": "Enable a routing process",
-    "modes": ["config"],
-    "children": [{ "name": "ospf", "help": "Open Shortest Path First (OSPF)" }]
+    "modes": [
+      "config"
+    ],
+    "children": [
+      {
+        "name": "ospf",
+        "help": "Open Shortest Path First (OSPF)"
+      }
+    ]
   },
   {
     "name": "router-id",
     "help": "router-id for this OSPF process",
-    "modes": ["config-router"]
+    "modes": [
+      "config-router"
+    ]
   },
   {
     "name": "passive-interface",
     "help": "Suppress routing updates on an interface",
-    "modes": ["config-router"]
+    "modes": [
+      "config-router"
+    ]
   },
   {
     "name": "show",
     "help": "Show running system information",
-    "modes": ["user", "priv"],
+    "modes": [
+      "user",
+      "priv"
+    ],
     "children": [
-      { "name": "running-config", "help": "Current operating configuration" },
-      { "name": "startup-config", "help": "Contents of startup configuration" },
+      {
+        "name": "running-config",
+        "help": "Current operating configuration"
+      },
+      {
+        "name": "startup-config",
+        "help": "Contents of startup configuration"
+      },
       {
         "name": "vlan",
         "help": "VTP VLAN status",
-        "children": [{ "name": "brief", "help": "VTP all VLAN status in brief" }]
+        "children": [
+          {
+            "name": "brief",
+            "help": "VTP all VLAN status in brief"
+          }
+        ]
       },
       {
         "name": "ip",
@@ -264,21 +519,138 @@
           {
             "name": "interface",
             "help": "IP interface status",
-            "children": [{ "name": "brief", "help": "Brief summary of IP status" }]
+            "children": [
+              {
+                "name": "brief",
+                "help": "Brief summary of IP status"
+              }
+            ]
           },
-          { "name": "route", "help": "IP routing table" }
+          {
+            "name": "route",
+            "help": "IP routing table"
+          },
+          {
+            "name": "ssh",
+            "help": "SSH server status"
+          },
+          {
+            "name": "dhcp",
+            "help": "DHCP snooping",
+            "children": [
+              {
+                "name": "snooping",
+                "help": "DHCP snooping"
+              }
+            ]
+          },
+          {
+            "name": "arp",
+            "help": "ARP inspection",
+            "children": [
+              {
+                "name": "inspection",
+                "help": "Dynamic ARP inspection"
+              }
+            ]
+          }
         ]
       },
       {
         "name": "interfaces",
         "help": "Interface status and configuration",
-        "children": [{ "name": "trunk", "help": "Show interface trunk information" }]
+        "children": [
+          {
+            "name": "trunk",
+            "help": "Show interface trunk information"
+          }
+        ]
       },
       {
         "name": "etherchannel",
         "help": "EtherChannel information",
-        "children": [{ "name": "summary", "help": "One-line summary per channel-group" }]
+        "children": [
+          {
+            "name": "summary",
+            "help": "One-line summary per channel-group"
+          }
+        ]
+      },
+      {
+        "name": "ssh",
+        "help": "SSH sessions"
+      },
+      {
+        "name": "access-lists",
+        "help": "Access lists"
+      },
+      {
+        "name": "port-security",
+        "help": "Port security"
       }
+    ]
+  },
+  {
+    "name": "aaa",
+    "help": "Authentication, authorization, accounting",
+    "modes": [
+      "config"
+    ]
+  },
+  {
+    "name": "service",
+    "help": "System services",
+    "modes": [
+      "config"
+    ]
+  },
+  {
+    "name": "banner",
+    "help": "Login banner",
+    "modes": [
+      "config"
+    ]
+  },
+  {
+    "name": "exec-timeout",
+    "help": "Idle timeout",
+    "modes": [
+      "config-line"
+    ]
+  },
+  {
+    "name": "access-class",
+    "help": "Filter VTY access",
+    "modes": [
+      "config-line"
+    ]
+  },
+  {
+    "name": "spanning-tree",
+    "help": "Spanning tree",
+    "modes": [
+      "config-if"
+    ]
+  },
+  {
+    "name": "ipv6",
+    "help": "IPv6",
+    "modes": [
+      "config"
+    ]
+  },
+  {
+    "name": "permit",
+    "help": "Permit matching traffic",
+    "modes": [
+      "config-ext-nacl"
+    ]
+  },
+  {
+    "name": "deny",
+    "help": "Deny matching traffic",
+    "modes": [
+      "config-ext-nacl"
     ]
   }
 ]

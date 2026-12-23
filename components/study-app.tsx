@@ -1,10 +1,10 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { Chapter } from "@/components/chapter";
-import { PrintDrills, runChapterPrint } from "@/components/print-drills";
+import { PrintDrills } from "@/components/print-drills";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { shellCopy } from "@/lib/i18n/shell";
@@ -40,13 +40,12 @@ export function StudyApp({
   day = "day1",
   children,
 }: {
-  day?: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8" | "day9" | "day10" | "day11" | "day12";
+  day?: "day1" | "day2" | "day3" | "day4" | "day5" | "day6" | "day7" | "day8" | "day9" | "day10" | "day11" | "day12" | "day13" | "day14" | "day15" | "day16" | "day17" | "day18" | "day19" | "day20" | "day21";
   children?: ReactNode;
 }) {
   const { locale } = useLocale();
   const copy = shellCopy(locale);
   const page = copy[day];
-  const [printing, setPrinting] = useState(false);
   const sheetHref = {
     day1: "/day/1/sheet",
     day2: "/day/2/sheet",
@@ -60,6 +59,15 @@ export function StudyApp({
     day10: "/day/10/sheet",
     day11: "/day/11/sheet",
     day12: "/day/12/sheet",
+    day13: "/day/13/sheet",
+    day14: "/day/14/sheet",
+    day15: "/day/15/sheet",
+    day16: "/day/16/sheet",
+    day17: "/day/17/sheet",
+    day18: "/day/18/sheet",
+    day19: "/day/19/sheet",
+    day20: "/day/20/sheet",
+    day21: "/day/21/sheet",
   }[day];
   const store = progressStore(day);
   const seen = useSyncExternalStore(store.subscribe, store.getSeen, store.getServerSeen);
@@ -123,16 +131,9 @@ export function StudyApp({
               <Link href="/lab" className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
                 {copy.lab}
               </Link>
-              <button
-                type="button"
-                disabled={printing}
-                onClick={() => {
-                  void runChapterPrint();
-                }}
-                className="rounded-full bg-paper px-3 py-1 text-sm font-semibold disabled:opacity-60"
-              >
-                {printing ? copy.printSheet.waiting : copy.print}
-              </button>
+              <Link href="/print" className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
+                {copy.printPick}
+              </Link>
             </nav>
             <LanguageSwitch locale={locale} label={copy.language} />
             <Progress value={progress} aria-label={copy.progress}>
@@ -190,16 +191,9 @@ export function StudyApp({
                 <Link href="/lab" className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
                   {copy.lab}
                 </Link>
-                <button
-                  type="button"
-                  disabled={printing}
-                  onClick={() => {
-                    void runChapterPrint();
-                  }}
-                  className="rounded-full bg-paper px-3 py-1 text-sm font-semibold disabled:opacity-60"
-                >
-                  {printing ? copy.printSheet.waiting : copy.print}
-                </button>
+                <Link href="/print" className="rounded-full bg-paper px-3 py-1 text-sm font-semibold">
+                  {copy.printPick}
+                </Link>
               </nav>
               <LanguageSwitch locale={locale} label={copy.language} />
             </div>
@@ -218,7 +212,7 @@ export function StudyApp({
             </nav>
           </div>
           {children ?? <Chapter />}
-          <PrintDrills day={day} onBusy={setPrinting} />
+          <PrintDrills day={day} onBusy={() => undefined} />
           <div className="no-print mt-10 flex justify-end">
             <Button type="button" variant="ghost" onClick={() => store.clearSeen()}>
               {copy.clear}

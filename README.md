@@ -24,7 +24,27 @@
 
 12일차는 NTP Stratum, DNS 레코드, SNMP GET/SET/TRAP, Syslog 0~7, QoS의 LLQ·Policing·Shaping이다. 주소는 `/day/12/`다. 모의 오답 10줄과 영문 5문항은 화면에서만 보이고 인쇄에서 빠진다.
 
-1일차 장비 비교, OSI, 캡슐화는 눌러 보며 읽고 카드와 12문제로 닫는다. 2일차는 프레임 칸, ARP 단계, 스위치 다섯 동작, 케이블 종류, 인터페이스 오류를 같은 방식으로 눌러 본다. 3일차는 주소 종류, CIDR 블록, VLSM 순서를 눌러 본다. 4일차는 주소 축약, 프리픽스, EUI-64 세 단계를 눌러 본다. 5일차는 Access·Trunk·Native, DTP 조합, RoAS와 SVI 함정을 눌러 본다. 6일차는 Root BID, Cost, Discarding, Access Guard 콤보를 눌러 본다. 7일차는 LACP·PAgP 조합, 멤버 일치 규칙, CDP/LLDP 타이머를 눌러 본다. 8일차는 1·6·11, CAPWAP 포트, FlexConnect, WPA3를 눌러 보고 WLC 코드랩으로 확인한다. 9일차는 LPM·AD·Metric, 정적 종류, Next-Hop을 눌러 본다. 10일차는 Cost, Router ID 순서, DR 선출을 눌러 본다. 11일차는 FHRP, DORA, NAT 주소 이름을 눌러 본다. 12일차는 Stratum, DNS 레코드, SNMP 동작, Syslog 등급, QoS 도구를 눌러 본다.
+13일차는 CIA, 주요 공격, Telnet과 SSH, 비밀번호 저장, TACACS+와 RADIUS다. 주소는 `/day/13/`다. 모의 오답 10줄과 영문 5문항은 화면에서만 보이고 인쇄에서 빠진다.
+
+14일차는 ACL의 첫 일치, 숨은 deny, 표준과 확장, 와일드카드, access-group과 access-class다. 주소는 `/day/14/`다.
+
+15일차는 포트 보안, DHCP snooping, DAI, 802.1X다. 주소는 `/day/15/`다.
+
+16일차는 VPN, ESP와 AH, IDS와 IPS, WPA2와 WPA3다. 주소는 `/day/16/`다.
+
+17일차는 데이터·컨트롤·관리 평면, SDN, northbound와 southbound, underlay와 overlay다. 주소는 `/day/17/`다.
+
+18일차는 REST, JSON·YAML·XML, Ansible과 Terraform이다. 주소는 `/day/18/`다.
+
+19일차는 하이퍼바이저, 컨테이너, VRF, 클라우드 모델, AI, 네 가지 장애다. 주소는 `/day/19/`다.
+
+20일차는 CLI 랩 여덟 패턴과 TFTP·FTP다. 주소는 `/day/20/`다.
+
+21일차는 포트, AD, 타이머, 서브넷, 마지막 함정이다. 주소는 `/day/21/`다.
+
+인쇄는 각 장의 단추가 아니라 `/print/`에서 필요한 일차를 고른 뒤 한 번에 한다.
+
+1일차 장비 비교, OSI, 캡슐화는 눌러 보며 읽고 카드와 12문제로 닫는다. 2일차는 프레임 칸, ARP 단계, 스위치 다섯 동작, 케이블 종류, 인터페이스 오류를 같은 방식으로 눌러 본다. 3일차는 주소 종류, CIDR 블록, VLSM 순서를 눌러 본다. 4일차는 주소 축약, 프리픽스, EUI-64 세 단계를 눌러 본다. 5일차는 Access·Trunk·Native, DTP 조합, RoAS와 SVI 함정을 눌러 본다. 6일차는 Root BID, Cost, Discarding, Access Guard 콤보를 눌러 본다. 7일차는 LACP·PAgP 조합, 멤버 일치 규칙, CDP/LLDP 타이머를 눌러 본다. 8일차는 1·6·11, CAPWAP 포트, FlexConnect, WPA3를 눌러 보고 WLC 코드랩으로 확인한다. 9일차는 LPM·AD·Metric, 정적 종류, Next-Hop을 눌러 본다. 10일차는 Cost, Router ID 순서, DR 선출을 눌러 본다. 11일차는 FHRP, DORA, NAT 주소 이름을 눌러 본다. 12일차는 Stratum, DNS 레코드, SNMP 동작, Syslog 등급, QoS 도구를 눌러 본다. 13일차부터 21일차도 같은 방식으로 눌러 보고 카드와 12문제로 닫는다. 랩은 SSH, 이름 있는 ACL, 포트 보안과 스누핑, 음성 VLAN과 IPv6 정적 경로를 포함한다.
 
 ## 실행
 

@@ -41,6 +41,15 @@ const FIGURE_SIZE: Record<string, [number, number]> = {
   "/figures/hsrp-dhcp.jpg": [1024, 576],
   "/figures/nat-pat.jpg": [1024, 576],
   "/figures/ip-services.jpg": [1024, 576],
+  "/figures/security-cia.jpg": [1024, 576],
+  "/figures/acl-guard.jpg": [1280, 720],
+  "/figures/l2-security.jpg": [1280, 720],
+  "/figures/vpn-firewall.jpg": [1280, 720],
+  "/figures/sdn-planes.jpg": [1280, 720],
+  "/figures/rest-json.jpg": [1280, 720],
+  "/figures/cloud-ai.jpg": [1280, 720],
+  "/figures/cli-lab-patterns.jpg": [1280, 720],
+  "/figures/exam-cheatsheet.jpg": [1280, 720],
 };
 
 export function Figure({
